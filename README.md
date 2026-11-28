@@ -1,5 +1,10 @@
 # Agentic Weight-Space Transplantation (AWST)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24638586.svg)](https://doi.org/10.5281/zenodo.24638586)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Paper: LaTeX](https://img.shields.io/badge/Paper-LaTeX-008080.svg)](paper/main.tex)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
+
 **Paper:** *Agentic Weight-Space Transplantation on Language Models*  
 **Author:** Kaiwen Du (College of Arts and Sciences, Santa Clara University)  
 **Manuscript:** [`paper/main.tex`](paper/main.tex) · [`paper/awst_paper.md`](paper/awst_paper.md) · [`paper/figures/`](paper/figures/)
@@ -88,6 +93,7 @@ Held-out confirmatory test splits (`gsm8k_test`, `synthetic_test`, `synthetic_oo
   author={Du, Kaiwen},
   year={2026},
   note={College of Arts and Sciences, Santa Clara University},
+  doi={10.5281/zenodo.24638586},
   url={https://github.com/ItsKaiwenDu/awst}
 }
 ```

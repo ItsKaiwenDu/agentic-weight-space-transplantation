@@ -61,6 +61,6 @@ Project AWST is a non-commercial academic feasibility study operating strictly o
 
 ## 5. Git Remote and Repository Access
 
-- **Remote:** `origin` = `https://github.com/ItsKaiwenDu/awst.git`
+- **Remote:** `origin` = `https://github.com/ItsKaiwenDu/agentic-weight-space-transplantation.git`
 - **Branch:** `main` (tracking `origin/main`)
 - **Visibility:** Not queried via GitHub API (`gh` CLI not installed); per protocol, do **not** create a public repository or modify repository visibility without researcher approval.

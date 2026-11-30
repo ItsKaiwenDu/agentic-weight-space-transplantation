@@ -30,7 +30,7 @@
 - **Model Licenses:** `Qwen/Qwen3.5-0.8B`, `Qwen/Qwen3.5-2B`, `Qwen/Qwen3.5-9B`, and `google/gemma-4-E2B-it` verified **Apache 2.0**. `moonshotai/Kimi-K3.1-Pro` uses custom `kimi-k3.1-pro` license (research/modification allowed; MaaS restrictions; Stage 4 gated, NO download).
 - **Academic Scope:** Non-commercial open-weight research disclaimer recorded in `README.md`.
 - **Checkpoint Downloads:** Pinned `Qwen/Qwen3.5-0.8B` and `Qwen/Qwen3.5-2B` downloaded locally (`7.9G` total in `hf_cache/`).
-- **Git Remote:** `origin = https://github.com/ItsKaiwenDu/awst.git`, branch `main` (visibility not modified).
+- **Git Remote:** `origin = https://github.com/ItsKaiwenDu/agentic-weight-space-transplantation.git`, branch `main` (visibility not modified).
 
 ---
 
@@ -179,3 +179,9 @@
   - **`[BLOCKING]` Calibration:** Replaced uncalibrated null-confirmation phrasing across M4 docs and paper; accurately report that neither frozen Stage 1 checkpoint met preregistered joint success criteria, distinguishing `T1 - C0` (`+3.0 pp [-2.0, +8.0]`, spans `+5 pp` while failing Holm and `C5`) from `T2 - C0` (`0.0 pp [-3.5, +3.5]`, excludes `+5 pp` on these 200 items) under `N=1` single-session constraints.
   - **`[MAJOR]` Scope & Power Disclosures:** Integrated into paper Section 6 (`Analysis`) and Section 7 (`Limitations`): McNemar power at `n=200` (`~40%/30%` at `14%` discordance, `~26%/18%` at `23.5%` discordance for `+5 pp`), sparse-flip CI vs. exact `p` reporting (`T2` OOD `0/5`: `[-10, -1] pp`, `p = .0625`), `T1 - C4_weights` decomposition (`+3.0 pp` vs `-4.5 pp`), control asymmetries (`C1`, `C2`, `C4` param scale, single-seed/conditional `C5`), procedural isolation vs. GSM8K/template exposure, parser fallback/truncation/loop diagnostics, `H3` secondary scoping, `21/30` retention resolution (`1` flip = `3.33 pp`), and post-eval MPS memory sampling vs. mid-generation peak.
   - **`[SUGGESTION]` Audit Trail Cleanup:** Resolved duplicate `D010` in [`docs/decisions.md`](decisions.md) by moving `H003 activation localization` chronologically to `D010` and renumbering `Skip Stage 2 & Freeze M3 Confirmatory Scope` to `D011` with explicit cross-references in [`docs/preregistration.md`](preregistration.md) and [`docs/progress.md`](progress.md).
+
+## 13. Repository Rename & Concept DOI Alignment, 2026-11-29
+
+- **GitHub Repository Slug & Remote:** Updated `origin` remote and all repository links across `README.md`, `paper/main.tex`, `paper/awst_paper.md`, `awst_overleaf.zip`, `docs/permissions.md`, and `docs/progress.md` to `https://github.com/ItsKaiwenDu/agentic-weight-space-transplantation` while retaining the `AWST` method acronym in prose and preserving historical manifests and external `~/.awst_isolated_eval/`.
+- **Zenodo Concept DOI Alignment:** Switched the `README.md` Zenodo badge and BibTeX `doi` field from the `v1.0.0`-pinned version DOI (`10.5281/zenodo.24638586`) to the overarching Concept DOI (`10.5281/zenodo.24638585`) so `README.md` resolves automatically to the latest Zenodo release (`v1.0.1`) once published after pushing.
+- **Verification & Spend:** Verified via `make check` (`pytest -q` + `src/paper/verify_paper_numbers.py`), stale-URL `git grep`, and `awst_overleaf.zip` content check; `$0.00` spend.

@@ -1,6 +1,6 @@
 # Agentic Weight-Space Transplantation (AWST)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24638586.svg)](https://doi.org/10.5281/zenodo.24638586)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24638585.svg)](https://doi.org/10.5281/zenodo.24638585)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Paper: LaTeX](https://img.shields.io/badge/Paper-LaTeX-008080.svg)](paper/main.tex)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
@@ -60,7 +60,7 @@ make overleaf   # Rebuild awst_overleaf.zip from paper/
 ## Repository Layout
 
 ```text
-awst/
+agentic-weight-space-transplantation/
   Makefile                        # Convenience targets for tests, verification, figures, Overleaf zip
   requirements.txt                # Pinned Python dependencies
   AWST_Research_Protocol_v0.3.md  # Canonical research protocol
@@ -93,8 +93,8 @@ Held-out confirmatory test splits (`gsm8k_test`, `synthetic_test`, `synthetic_oo
   author={Du, Kaiwen},
   year={2026},
   note={College of Arts and Sciences, Santa Clara University},
-  doi={10.5281/zenodo.24638586},
-  url={https://github.com/ItsKaiwenDu/awst}
+  doi={10.5281/zenodo.24638585},
+  url={https://github.com/ItsKaiwenDu/agentic-weight-space-transplantation}
 }
 ```
 

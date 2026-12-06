@@ -5,9 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import torch
+
 from src.evaluation.metrics import compute_eval_metrics, detect_repetition_loop
 from src.evaluation.parser import answers_match, extract_numeric_answer
-from src.evaluation.runner import load_dataset_rows
+from src.evaluation.runner import PresencePenaltyLogitsProcessor, load_dataset_rows
 
 
 def test_extract_numeric_answer_formats() -> None:
@@ -71,3 +73,25 @@ def test_load_dataset_rows_unicode_separator_and_stratification(tmp_path: Path) 
 
     strat = load_dataset_rows(p, per_subskill_limit=1)
     assert [r["id"] for r in strat] == ["1", "3"]
+
+
+def test_presence_penalty_logits_processor() -> None:
+    input_ids = torch.tensor([[10, 11, 20, 21, 21]], dtype=torch.long)
+    base_scores = torch.zeros((1, 30), dtype=torch.float32)
+
+    noop = PresencePenaltyLogitsProcessor(prompt_length=2, presence_penalty=0.0)
+    out_noop = noop(input_ids, base_scores)
+    assert torch.equal(out_noop, base_scores)
+
+    proc = PresencePenaltyLogitsProcessor(prompt_length=2, presence_penalty=1.5)
+    out = proc(input_ids, base_scores)
+    # Prompt tokens (< prompt_length) must remain untouched
+    assert float(out[0, 10]) == 0.0
+    assert float(out[0, 11]) == 0.0
+    # Generated tokens appearing once or multiple times get flat -1.5 penalty
+    assert float(out[0, 20]) == -1.5
+    assert float(out[0, 21]) == -1.5
+    # Unseen token remains untouched
+    assert float(out[0, 25]) == 0.0
+    # Input scores tensor should not be mutated in place
+    assert torch.equal(base_scores, torch.zeros((1, 30), dtype=torch.float32))

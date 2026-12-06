@@ -1,0 +1,80 @@
+{
+  "title": "Measured Local Compute and Token-Length Barrier for Thinking-Mode p50c Replication",
+  "date": "2026-12-06",
+  "local_gsm8k_val_2048_presence_penalty_1_5": {
+    "decoding": {
+      "enable_thinking": true,
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_p": 0.95,
+      "top_k": 20,
+      "presence_penalty": 1.5,
+      "max_new_tokens": 2048,
+      "seed": 42,
+      "device": "mps",
+      "dtype": "bfloat16"
+    },
+    "c0_raw_n30": {
+      "n": 30,
+      "pass_at_1": 0.16666666666666666,
+      "correct_count": 5,
+      "completion_rate": 0.03333333333333333,
+      "truncation_rate": 0.9666666666666667,
+      "repetition_loop_rate": 0.7,
+      "avg_output_tokens": 2018.57,
+      "tokens_per_sec": 62.48,
+      "eval_sec": 969.18
+    },
+    "c0_loopfixed_partial_n7_before_cancel": {
+      "n": 7,
+      "correct_count": 0,
+      "truncation_count": 7,
+      "truncation_rate": 1.0,
+      "repetition_loop_count": 3,
+      "avg_output_tokens": 2048.0,
+      "avg_sec_per_item": 32.6
+    }
+  },
+  "local_word_2step_1536_presence_penalty_1_5": {
+    "n": 6,
+    "max_new_tokens": 1536,
+    "c0_raw": {
+      "correct_count": 3,
+      "closed_think_count": 0,
+      "repetition_loop_count": 2,
+      "truncation_count": 6,
+      "avg_output_tokens": 1536.0,
+      "tokens_per_sec": 102.1,
+      "eval_sec": 90.3
+    },
+    "c0_loopfixed": {
+      "correct_count": 3,
+      "closed_think_count": 1,
+      "repetition_loop_count": 0,
+      "truncation_count": 6,
+      "avg_output_tokens": 1536.0,
+      "tokens_per_sec": 103.2,
+      "eval_sec": 89.3
+    }
+  },
+  "takehi_et_al_reference": {
+    "source_files": [
+      "hf_cache/lm_understand-logs/exp8_math/eval/unedited/merged.json",
+      "hf_cache/lm_understand-logs/exp8_math/eval/p50c/merged.json",
+      "hf_cache/lm_understand-logs/exp8_math/runs/p50c/final_answer.md",
+      "hf_cache/lm_understand-logs/exp8_math/README.md"
+    ],
+    "max_tokens": 32768,
+    "unedited_gsm8k_acc": 0.13836239575435935,
+    "unedited_gsm8k_cut_share": 0.8749052312357847,
+    "unedited_gsm8k_mean_tokens": 29288.65,
+    "p50c_gsm8k_acc": 0.6709628506444276,
+    "p50c_gsm8k_cut_share": 0.07240333586050038,
+    "p50c_gsm8k_mean_tokens": 11993.4,
+    "p50c_practice_median_tokens": 9172,
+    "p50c_agent_turns": 158,
+    "p50c_conversations": 4,
+    "p50c_forward_passes": 50,
+    "p50c_wall_hours": 20.3
+  }
+}

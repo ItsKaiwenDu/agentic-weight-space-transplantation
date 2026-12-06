@@ -9,6 +9,7 @@ import torch
 from safetensors.torch import save_file
 
 from src.interventions.patch_applier import apply_tensor_patches, verify_exact_reversion
+from src.interventions.plant_wsp_defect import sign_flip_columns, verify_norm_preserving_sign_flip
 
 
 def test_patch_apply_and_exact_reversion(tmp_path: Path) -> None:
@@ -49,3 +50,24 @@ def test_patch_apply_and_exact_reversion(tmp_path: Path) -> None:
 
     rev_inv = verify_exact_reversion(base_dir=base, edited_dir=edited, reverted_dir=reverted)
     assert rev_inv["changed_params"] == 0
+
+
+def test_norm_preserving_sign_flip_invariants() -> None:
+    w = torch.tensor(
+        [
+            [0.5, -1.25, 0.75, -0.25],
+            [-0.5, 0.25, 1.5, 2.0],
+            [1.0, 0.75, -0.5, 0.5],
+        ],
+        dtype=torch.bfloat16,
+    )
+    cols = [1, 3]
+    edited = sign_flip_columns(w, cols)
+    assert not torch.equal(w, edited)
+    check = verify_norm_preserving_sign_flip(w, edited, cols)
+    assert check["dtype_preserved"] is True
+    assert check["shape_preserved"] is True
+    assert check["max_col_norm_diff"] == 0.0
+    assert check["frobenius_norm_diff"] == 0.0
+    assert check["singular_value_max_diff"] < 1e-4
+    assert check["self_inversion_exact"] is True

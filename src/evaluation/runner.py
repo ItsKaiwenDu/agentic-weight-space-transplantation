@@ -12,10 +12,26 @@ from pathlib import Path
 from typing import Any
 
 import torch
-from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, LogitsProcessor, LogitsProcessorList
 
 from src.evaluation.metrics import compute_eval_metrics, detect_repetition_loop
 from src.evaluation.parser import answers_match
+
+
+class PresencePenaltyLogitsProcessor(LogitsProcessor):
+    """Apply flat additive presence penalty to tokens generated after the prompt."""
+
+    def __init__(self, prompt_length: int, presence_penalty: float) -> None:
+        self.prompt_length = int(prompt_length)
+        self.presence_penalty = float(presence_penalty)
+
+    def __call__(self, input_ids: torch.LongTensor, scores: torch.FloatTensor) -> torch.FloatTensor:
+        if self.presence_penalty == 0.0 or input_ids.shape[1] <= self.prompt_length:
+            return scores
+        gen_ids = input_ids[:, self.prompt_length :]
+        seen = torch.zeros_like(scores, dtype=torch.bool)
+        seen.scatter_(1, gen_ids, True)
+        return scores - seen.to(scores.dtype) * self.presence_penalty
 
 
 PROMPT_INSTRUCTION = (
@@ -131,6 +147,7 @@ def evaluate_jsonl(
     top_p: float | None = None,
     top_k: int | None = None,
     seed: int = 42,
+    presence_penalty: float = 0.0,
 ) -> dict[str, Any]:
     """Evaluate a local checkpoint deterministically (or with seeded sampling) on a JSONL dataset."""
     rows = load_dataset_rows(
@@ -175,8 +192,19 @@ def evaluate_jsonl(
             inputs = tokenizer(prompt_text, return_tensors="pt").to(dev)
             input_len = int(inputs["input_ids"].shape[1])
 
+            call_kwargs = dict(gen_kwargs)
+            if presence_penalty != 0.0:
+                call_kwargs["logits_processor"] = LogitsProcessorList(
+                    [
+                        PresencePenaltyLogitsProcessor(
+                            prompt_length=input_len,
+                            presence_penalty=presence_penalty,
+                        )
+                    ]
+                )
+
             t0 = time.perf_counter()
-            out_ids = model.generate(**inputs, **gen_kwargs)
+            out_ids = model.generate(**inputs, **call_kwargs)
             elapsed = time.perf_counter() - t0
 
             gen_ids = out_ids[0][input_len:]
@@ -233,6 +261,7 @@ def evaluate_jsonl(
         "top_p": top_p if do_sample else None,
         "top_k": top_k if do_sample else None,
         "seed": seed if do_sample else None,
+        "presence_penalty": presence_penalty,
         "load_sec": round(load_sec, 3),
         "eval_sec": round(eval_sec, 3),
         "total_generated_tokens": total_gen_tokens,
@@ -267,6 +296,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--device", default="auto")
     parser.add_argument("--dtype", default="bfloat16")
+    parser.add_argument("--presence-penalty", type=float, default=0.0)
     args = parser.parse_args()
 
     res = evaluate_jsonl(
@@ -280,6 +310,7 @@ def main() -> None:
         limit=args.limit,
         device=args.device,
         dtype_name=args.dtype,
+        presence_penalty=args.presence_penalty,
     )
     print(json.dumps({k: v for k, v in res.items() if k != "log_path"}, indent=2))
 

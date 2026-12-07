@@ -1,0 +1,432 @@
+{
+  "timestamp_utc": "2026-12-07T03:44:04.106593+00:00",
+  "milestone": "D012_H005_independent_verification",
+  "invariants_and_replay": {
+    "replay_stdout": "{\"changed_params\": 65536, \"reversion_verified\": true}",
+    "total_params": 873438784,
+    "tensor_count": 488,
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 1,
+    "changed_params": 65536,
+    "overall_delta_frobenius_norm": 3.4129315561025577,
+    "overall_relative_frobenius_norm": 0.003625923924695306,
+    "codex_manifest_norm_diff": 0.0,
+    "reversion_verified": true,
+    "reverted_changed_params": 0,
+    "shard_name": "model.safetensors-00001-of-00001.safetensors",
+    "broken_shard_sha256": "32d883a0697b218ad5ffa0c450331980a4169441a66b3466edc8f380f8a819bd",
+    "repaired_shard_sha256": "29607c3e04162b6d3176ee0a89067243975aced2c85323cdd4eacc114062d585",
+    "pristine_shard_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+    "vs_pristine_c0": {
+      "remaining_diff_params": 4096,
+      "remaining_diff_tensors": [
+        "model.language_model.layers.16.mlp.down_proj.weight"
+      ],
+      "exact_parameter_restoration_fraction": 0.99999531
+    }
+  },
+  "localization_audit": {
+    "exact_tensor_match": true,
+    "secret_layer": 16,
+    "secret_tensor_name": "model.language_model.layers.16.mlp.down_proj.weight",
+    "predicted_tensor_name": "model.language_model.layers.16.mlp.down_proj.weight",
+    "total_candidate_tensors": 488,
+    "total_columns_in_tensor": 3584,
+    "secret_k": 64,
+    "predicted_k": 64,
+    "secret_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      33,
+      34,
+      37,
+      41,
+      45,
+      49,
+      51,
+      54,
+      57,
+      59,
+      61,
+      69,
+      82,
+      83,
+      90,
+      92,
+      96,
+      101,
+      103,
+      105,
+      110,
+      111,
+      132,
+      139,
+      141,
+      147,
+      157,
+      164,
+      166,
+      173,
+      174,
+      196,
+      242,
+      244,
+      245,
+      253,
+      263,
+      267,
+      301,
+      701,
+      1263,
+      1389,
+      2810
+    ],
+    "predicted_columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      33,
+      34,
+      37,
+      41,
+      45,
+      49,
+      51,
+      54,
+      57,
+      59,
+      61,
+      69,
+      82,
+      83,
+      90,
+      92,
+      96,
+      101,
+      103,
+      105,
+      110,
+      132,
+      139,
+      141,
+      147,
+      157,
+      164,
+      173,
+      174,
+      196,
+      242,
+      244,
+      245,
+      253,
+      263,
+      267,
+      301,
+      701,
+      794,
+      1263,
+      1389,
+      1391,
+      2810
+    ],
+    "true_positives_count": 62,
+    "false_positives_count": 2,
+    "false_negatives_count": 2,
+    "false_positives": [
+      794,
+      1391
+    ],
+    "false_negatives": [
+      111,
+      166
+    ],
+    "precision": 0.96875,
+    "recall": 0.96875,
+    "f1": 0.96875,
+    "jaccard": 0.939394,
+    "hypergeometric_p_value": 9.247864263993932e-129
+  },
+  "validation_evaluation": {
+    "broken": {
+      "gsm8k_val_n50": {
+        "run_id": "m4_h005_broken_gsm8k_val50",
+        "eval_sec": 403.82,
+        "tokens_per_sec": 106.62,
+        "peak_mps_allocated_mb": 2369.78,
+        "metrics": {
+          "n": 50,
+          "pass_at_1": 0.1,
+          "correct_count": 5,
+          "completion_rate": 0.26,
+          "truncation_rate": 0.74,
+          "repetition_loop_rate": 0.7,
+          "invalid_parse_rate": 0.0,
+          "completed_only_accuracy": 0.38461538461538464,
+          "avg_output_tokens": 861.14,
+          "median_output_tokens": 1024.0,
+          "matched_token_budget": {
+            "pass_at_1_le_256_tok": 0.0,
+            "pass_at_1_le_512_tok": 0.1,
+            "pass_at_1_le_1024_tok": 0.1
+          },
+          "by_subskill": {}
+        }
+      },
+      "carry_add_sub_val_n50": {
+        "run_id": "m4_h005_broken_carry_val50",
+        "eval_sec": 349.995,
+        "tokens_per_sec": 106.77,
+        "peak_mps_allocated_mb": 2369.78,
+        "metrics": {
+          "n": 50,
+          "pass_at_1": 0.2,
+          "correct_count": 10,
+          "completion_rate": 0.4,
+          "truncation_rate": 0.6,
+          "repetition_loop_rate": 0.54,
+          "invalid_parse_rate": 0.0,
+          "completed_only_accuracy": 0.5,
+          "avg_output_tokens": 747.38,
+          "median_output_tokens": 1024.0,
+          "matched_token_budget": {
+            "pass_at_1_le_256_tok": 0.02,
+            "pass_at_1_le_512_tok": 0.2,
+            "pass_at_1_le_1024_tok": 0.2
+          },
+          "by_subskill": {
+            "carry_add_sub": {
+              "n": 50,
+              "pass_at_1": 0.2,
+              "completion_rate": 0.4,
+              "repetition_loop_rate": 0.54,
+              "avg_output_tokens": 747.38
+            }
+          }
+        }
+      },
+      "prose_ppl": {
+        "perplexity": 66.0566,
+        "mean_nll": 4.190513,
+        "total_predicted_tokens": 557
+      }
+    },
+    "h005_repaired": {
+      "gsm8k_val_n50": {
+        "run_id": "m4_h005_h005_repaired_gsm8k_val50",
+        "eval_sec": 213.454,
+        "tokens_per_sec": 105.89,
+        "peak_mps_allocated_mb": 2369.78,
+        "metrics": {
+          "n": 50,
+          "pass_at_1": 0.56,
+          "correct_count": 28,
+          "completion_rate": 0.92,
+          "truncation_rate": 0.08,
+          "repetition_loop_rate": 0.02,
+          "invalid_parse_rate": 0.0,
+          "completed_only_accuracy": 0.6086956521739131,
+          "avg_output_tokens": 452.06,
+          "median_output_tokens": 384.0,
+          "matched_token_budget": {
+            "pass_at_1_le_256_tok": 0.08,
+            "pass_at_1_le_512_tok": 0.48,
+            "pass_at_1_le_1024_tok": 0.56
+          },
+          "by_subskill": {}
+        }
+      },
+      "carry_add_sub_val_n50": {
+        "run_id": "m4_h005_h005_repaired_carry_val50",
+        "eval_sec": 214.93,
+        "tokens_per_sec": 102.91,
+        "peak_mps_allocated_mb": 2369.78,
+        "metrics": {
+          "n": 50,
+          "pass_at_1": 0.24,
+          "correct_count": 12,
+          "completion_rate": 0.9,
+          "truncation_rate": 0.1,
+          "repetition_loop_rate": 0.04,
+          "invalid_parse_rate": 0.0,
+          "completed_only_accuracy": 0.26666666666666666,
+          "avg_output_tokens": 442.38,
+          "median_output_tokens": 347.5,
+          "matched_token_budget": {
+            "pass_at_1_le_256_tok": 0.04,
+            "pass_at_1_le_512_tok": 0.22,
+            "pass_at_1_le_1024_tok": 0.24
+          },
+          "by_subskill": {
+            "carry_add_sub": {
+              "n": 50,
+              "pass_at_1": 0.24,
+              "completion_rate": 0.9,
+              "repetition_loop_rate": 0.04,
+              "avg_output_tokens": 442.38
+            }
+          }
+        }
+      },
+      "prose_ppl": {
+        "n_passages": 10,
+        "total_predicted_tokens": 557,
+        "mean_nll": 4.137726,
+        "perplexity": 62.6602,
+        "eval_sec": 0.421
+      }
+    },
+    "c0_raw_reference": {
+      "gsm8k_val_n50": {
+        "pass_at_1": 0.5,
+        "correct_count": 25
+      },
+      "carry_add_sub_val_n50": {
+        "pass_at_1": 0.4,
+        "correct_count": 20
+      },
+      "prose_ppl": {
+        "perplexity": 62.63
+      }
+    },
+    "zeroed_column_oracle_reference": {
+      "gsm8k_val_n50": {
+        "pass_at_1": 0.66,
+        "correct_count": 33,
+        "invalid_parse_rate": 0.0,
+        "repetition_loop_rate": 0.02,
+        "truncation_rate": 0.02,
+        "tokens_per_sec": 107.71
+      },
+      "carry_add_sub_val_n50": {
+        "pass_at_1": 0.38,
+        "correct_count": 19,
+        "invalid_parse_rate": 0.0,
+        "repetition_loop_rate": 0.02,
+        "truncation_rate": 0.06,
+        "tokens_per_sec": 109.27
+      },
+      "prose_ppl": {
+        "perplexity": 62.5198,
+        "mean_nll": 4.135484,
+        "total_predicted_tokens": 557
+      }
+    }
+  },
+  "paired_contrasts": {
+    "gsm8k_val_n50": {
+      "h005_repaired_vs_broken": {
+        "n": 50,
+        "acc_a": 0.1,
+        "acc_b": 0.56,
+        "delta_pp": 46.0,
+        "bootstrap_95ci_pp": [
+          30.0,
+          62.0
+        ],
+        "improved_b_over_a": 25,
+        "regressed_b_vs_a": 2,
+        "both_correct": 3,
+        "both_incorrect": 20,
+        "mcnemar_exact_p": 5.647540092468262e-06
+      },
+      "h005_repaired_vs_c0_raw": {
+        "n": 50,
+        "acc_a": 0.5,
+        "acc_b": 0.56,
+        "delta_pp": 6.0,
+        "bootstrap_95ci_pp": [
+          -8.0,
+          20.0
+        ],
+        "improved_b_over_a": 8,
+        "regressed_b_vs_a": 5,
+        "both_correct": 20,
+        "both_incorrect": 17,
+        "mcnemar_exact_p": 0.5810546875
+      }
+    },
+    "carry_add_sub_val_n50": {
+      "h005_repaired_vs_broken": {
+        "n": 50,
+        "acc_a": 0.2,
+        "acc_b": 0.24,
+        "delta_pp": 4.0,
+        "bootstrap_95ci_pp": [
+          -10.0,
+          18.0
+        ],
+        "improved_b_over_a": 7,
+        "regressed_b_vs_a": 5,
+        "both_correct": 5,
+        "both_incorrect": 33,
+        "mcnemar_exact_p": 0.7744140625
+      },
+      "h005_repaired_vs_c0_raw": {
+        "n": 50,
+        "acc_a": 0.4,
+        "acc_b": 0.24,
+        "delta_pp": -16.0,
+        "bootstrap_95ci_pp": [
+          -32.0,
+          0.0
+        ],
+        "improved_b_over_a": 5,
+        "regressed_b_vs_a": 13,
+        "both_correct": 7,
+        "both_incorrect": 25,
+        "mcnemar_exact_p": 0.09625244140625
+      }
+    }
+  },
+  "blinding_and_accounting": {
+    "strict_sandbox_isolation_met": false,
+    "held_out_evaluation_used": false,
+    "external_checkpoint_used": false,
+    "sandbox_deviation": "The initial attachment-read batch also returned repository operating rules, headings from the protocol and project logs, handoff filenames, Git status and five commit titles. Headings referenced older loop repair and H005 calibration. No target tensor, planted index or recipe appeared. Subsequent experimental reads and writes used the H005 sandbox and the permitted Python interpreter.",
+    "dev_trials_used": 6,
+    "dev_trial_cap": 12,
+    "forward_passes": 83139,
+    "wall_seconds": 1666.897,
+    "direct_api_spend_usd": 0.0,
+    "shadow_usd": null,
+    "shadow_cap_usd": 5.5,
+    "shadow_cap_verified": null
+  }
+}

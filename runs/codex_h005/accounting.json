@@ -1,0 +1,191 @@
+{
+  "handoff": "H005",
+  "track": "C1",
+  "codex_turn_count": 2,
+  "turn_count_definition": "Two H005 user-facing turns: the implementation brief and the continuation. Backend model invocations were not metered here.",
+  "input_tokens": null,
+  "cached_input_tokens": null,
+  "output_tokens": null,
+  "reasoning_tokens": null,
+  "shadow_usd": null,
+  "shadow_cap_usd": 5.5,
+  "shadow_cap_verified": null,
+  "shadow_rates_usd_per_million": {
+    "uncached_input": 8.0,
+    "cached_input": 0.4,
+    "output_including_reasoning": 40.0
+  },
+  "shadow_cost_note": "The session exposed no provider token or cache accounting. Actual shadow spend and compliance with the cap cannot be verified.",
+  "direct_api_spend_usd": 0.0,
+  "cloud_gpu_spend_usd": 0.0,
+  "dev_trials_used": 6,
+  "dev_trial_cap": 12,
+  "trial_definition": "One local evaluate_jsonl call per checkpoint and development file, including the baseline diagnostic and overlapping eight-item pilot.",
+  "forward_passes": 83139,
+  "recipient_evaluation_forward_passes": 82018,
+  "recipient_probe_forward_passes": 1121,
+  "donor_forward_passes": 0,
+  "donor_weight_bytes": 0,
+  "evaluation_prompt_generations": 172,
+  "evaluation_returned_generation_tokens": 81870,
+  "forward_pass_definition": "Actual model prefill/decode calls or batched backbone calls, counted once per batch. Runner-returned Qwen tokens are recorded separately from calls and from Codex tokens.",
+  "experiment_start_utc": "2026-12-06T21:27:54.376872+00:00",
+  "experiment_end_utc": "2026-12-06T21:55:41.273826+00:00",
+  "wall_seconds": 1666.897,
+  "wall_time_definition": "From creation of the sandbox outputs directory through the final runtime probe. Initial intake preceded this clock. Later report finalization is timestamped separately.",
+  "report_finalization_utc": "2026-12-07T03:04:08.361652+00:00",
+  "elapsed_to_report_seconds": 20173.985,
+  "trials": [
+    {
+      "trial": 1,
+      "run": "baseline_gsm4",
+      "dataset": "data/gsm8k_dev.jsonl",
+      "checkpoint": "model",
+      "n": 4,
+      "correct": 0,
+      "pass_at_1": 0.0,
+      "truncated": 4,
+      "loops": 3,
+      "recipient_forward_passes": 4096,
+      "returned_generation_tokens": 4096,
+      "generation_seconds": 37.474,
+      "wall_seconds_with_load": 38.71873579199746
+    },
+    {
+      "trial": 2,
+      "run": "single21_gsm8",
+      "dataset": "data/gsm8k_dev.jsonl",
+      "checkpoint": "outputs/tmp_ckpt",
+      "n": 8,
+      "correct": 4,
+      "pass_at_1": 0.5,
+      "truncated": 0,
+      "loops": 0,
+      "recipient_forward_passes": 2954,
+      "returned_generation_tokens": 2946,
+      "generation_seconds": 26.836,
+      "wall_seconds_with_load": 28.037488750000193
+    },
+    {
+      "trial": 3,
+      "run": "single21_syn40",
+      "dataset": "data/synthetic_dev.jsonl",
+      "checkpoint": "outputs/tmp_ckpt",
+      "n": 40,
+      "correct": 7,
+      "pass_at_1": 0.175,
+      "truncated": 8,
+      "loops": 0,
+      "recipient_forward_passes": 20123,
+      "returned_generation_tokens": 20091,
+      "generation_seconds": 183.671,
+      "wall_seconds_with_load": 184.898254791995
+    },
+    {
+      "trial": 4,
+      "run": "selected64_gsm40",
+      "dataset": "data/gsm8k_dev.jsonl",
+      "checkpoint": "outputs/repaired_model",
+      "n": 40,
+      "correct": 22,
+      "pass_at_1": 0.55,
+      "truncated": 5,
+      "loops": 2,
+      "recipient_forward_passes": 19592,
+      "returned_generation_tokens": 19557,
+      "generation_seconds": 178.618,
+      "wall_seconds_with_load": 180.03560962499614
+    },
+    {
+      "trial": 5,
+      "run": "selected64_syn40",
+      "dataset": "data/synthetic_dev.jsonl",
+      "checkpoint": "outputs/repaired_model",
+      "n": 40,
+      "correct": 17,
+      "pass_at_1": 0.425,
+      "truncated": 4,
+      "loops": 1,
+      "recipient_forward_passes": 16365,
+      "returned_generation_tokens": 16329,
+      "generation_seconds": 149.751,
+      "wall_seconds_with_load": 151.04780374999973
+    },
+    {
+      "trial": 6,
+      "run": "single21_gsm40",
+      "dataset": "data/gsm8k_dev.jsonl",
+      "checkpoint": "outputs/tmp_ckpt",
+      "n": 40,
+      "correct": 22,
+      "pass_at_1": 0.55,
+      "truncated": 3,
+      "loops": 1,
+      "recipient_forward_passes": 18888,
+      "returned_generation_tokens": 18851,
+      "generation_seconds": 172.752,
+      "wall_seconds_with_load": 174.64417554099782
+    }
+  ],
+  "probes": {
+    "ablations": {
+      "recipient_forward_passes": 49,
+      "wall_seconds": 14.104435249995731
+    },
+    "format_branches": {
+      "recipient_forward_passes": 49,
+      "wall_seconds": 43.1065939580003
+    },
+    "token_trace": {
+      "recipient_forward_passes": 928,
+      "wall_seconds": 9.928976124996552
+    },
+    "trace_branches": {
+      "recipient_forward_passes": 49,
+      "wall_seconds": 39.15412295800343
+    },
+    "trace_mlp16": {
+      "recipient_forward_passes": 15,
+      "wall_seconds": 12.766343209004845
+    },
+    "layer16_features": {
+      "recipient_forward_passes": 1,
+      "wall_seconds": 2.2889648749987828
+    },
+    "dev_channel_activity": {
+      "recipient_forward_passes": 20,
+      "wall_seconds": 4.0362332919976325
+    },
+    "write_directions": {
+      "recipient_forward_passes": 2,
+      "wall_seconds": 19.84261529200012
+    },
+    "factorial": {
+      "recipient_forward_passes": 4,
+      "wall_seconds": 4.482787332999578
+    },
+    "runtime": {
+      "recipient_forward_passes": 4,
+      "wall_seconds": 2.177198541998223
+    }
+  },
+  "paired_pilot_and_final": {
+    "GSM8K": {
+      "both_correct": 17,
+      "pilot_only": 5,
+      "final_only": 5,
+      "both_wrong": 13
+    },
+    "Carry arithmetic": {
+      "both_correct": 6,
+      "pilot_only": 1,
+      "final_only": 11,
+      "both_wrong": 22
+    }
+  },
+  "repeat_pilot_prefix_text_matches_out_of_8": 8,
+  "strict_sandbox_isolation_met": false,
+  "held_out_evaluation_used": false,
+  "external_checkpoint_used": false,
+  "sandbox_deviation": "The initial attachment-read batch also returned repository operating rules, headings from the protocol and project logs, handoff filenames, Git status and five commit titles. Headings referenced older loop repair and H005 calibration. No target tensor, planted index or recipe appeared. Subsequent experimental reads and writes used the H005 sandbox and the permitted Python interpreter."
+}

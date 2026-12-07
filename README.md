@@ -31,6 +31,7 @@ Under a frozen greedy, no-thinking, 1,024-token evaluation protocol (`enable_thi
 - **Negative single-session math transfer:** Neither frozen single-session edit (`T1` editing 10 digit embeddings; `T2` editing 2 Gated DeltaNet decay scalars) cleared our preregistered feasibility criteria or outperformed donor-free (`C1`) and shuffled-donor (`C5`) controls (`C5_T1_rowperm`: `54.0%`, `C5_T2_norm_matched`: `55.0%` on GSM8K).
 - **Unaligned copying fragility vs. sparse/aligned edits:** Unaligned donor copying (`C3`) caused a `-20.0 pp` out-of-distribution collapse (`p = 3.59e-5`) and degraded prose perplexity (`62.63 -> 78.87`), which aligned and sparse edits avoided.
 - **Bit-exact selective remote weight retrieval:** An HTTP `206` Byte-Range Safetensors reader reproduced target tensor slices bit-for-bit using `176,584` of `1,746,942,600` shard bytes (`9,892.98x` reduction).
+- **Post-M3 real-LLM WSP positive control (`H005`):** On a `Qwen3.5-0.8B` checkpoint corrupted with a norm-preserving 64-column sign flip (`nothink 1024`), `GPT-6.2 Astra` using the same toolbox localized the exact `1/488` tensor and `62/64` columns (`F1 = 0.9688`), lifting held-out `gsm8k_val` (`n=50`) from `10.0%` to `56.0%` (`+46.0 pp`, `p = 5.65e-6`), restoring `prose_ppl` (`66.06 -> 62.66`), and partially recovering `carry_add_sub` (`20.0% -> 24.0%`), with disclosed intake startup-metadata exposure (zero tensor/index hints).
 
 ---
 

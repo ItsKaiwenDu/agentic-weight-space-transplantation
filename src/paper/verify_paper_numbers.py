@@ -78,6 +78,7 @@ def verify_paper_artifacts() -> list[str]:
     audit = _load_json("runs/manifests/m3_frozen_checkpoint_audit.json")
     h003_acc = _load_json("runs/codex_h003/accounting.json")
     rq6 = _load_json("results/m2_rq6_competency_comparison.json")
+    h005 = _load_json("results/m4_h005_verification.json")
 
     expected_tokens = [
         # Param counts & invariants
@@ -102,6 +103,14 @@ def verify_paper_artifacts() -> list[str]:
         f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C4_weights']:.3f}",
         f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C1']:.3f}",
         f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C4_act']:.3f}",
+        # H005 real-LLM WSP positive control
+        f"{h005['validation_evaluation']['h005_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}%",
+        f"{h005['localization_audit']['true_positives_count']}/{h005['localization_audit']['secret_k']}",
+        f"{h005['localization_audit']['f1']:.4f}",
+        f"+{h005['paired_contrasts']['gsm8k_val_n50']['h005_repaired_vs_broken']['delta_pp']:.1f} pp",
+        f"{h005['validation_evaluation']['h005_repaired']['prose_ppl']['perplexity']:.2f}",
+        f"{h005['invariants_and_replay']['vs_pristine_c0']['remaining_diff_params']:,}",
+        f"{h005['blinding_and_accounting']['forward_passes']:,}",
     ]
     for tok in expected_tokens:
         if tok not in paper_text:
@@ -236,6 +245,7 @@ def verify_latex_manuscript() -> list[str]:
     m3 = _load_json("results/m3_isolated_evaluation.json")
     remote = _load_json("results/m1_remote_reader_validation.json")
     audit = _load_json("runs/manifests/m3_frozen_checkpoint_audit.json")
+    h005 = _load_json("results/m4_h005_verification.json")
     expected_tex_tokens = [
         f"{audit['persistent_arms']['C0_raw']['total_params']:,}",
         "852,985,920",
@@ -255,6 +265,13 @@ def verify_latex_manuscript() -> list[str]:
         f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C4_weights']:.3f}",
         f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C1']:.3f}",
         f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C4_act']:.3f}",
+        f"{h005['validation_evaluation']['h005_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}\\%",
+        f"{h005['localization_audit']['true_positives_count']}/{h005['localization_audit']['secret_k']}",
+        f"{h005['localization_audit']['f1']:.4f}",
+        f"+{h005['paired_contrasts']['gsm8k_val_n50']['h005_repaired_vs_broken']['delta_pp']:.1f} pp",
+        f"{h005['validation_evaluation']['h005_repaired']['prose_ppl']['perplexity']:.2f}",
+        f"{h005['invariants_and_replay']['vs_pristine_c0']['remaining_diff_params']:,}",
+        f"{h005['blinding_and_accounting']['forward_passes']:,}",
     ]
     for tok in expected_tex_tokens:
         if tok not in tex:

@@ -1,5 +1,5 @@
 PYTHON := $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
-PYTEST := $(if $(wildcard .venv/bin/pytest),.venv/bin/pytest,pytest)
+PYTEST := $(PYTHON) -m pytest
 
 .PHONY: help test verify check figures overleaf
 

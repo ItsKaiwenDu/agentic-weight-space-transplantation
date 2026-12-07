@@ -1,9 +1,9 @@
 # Project AWST — Final Artifact Manifest & Expense Summary (Milestone M4)
 
-**Date:** 2026-11-27  
-**Repository:** `/Users/kaiwendu/Documents/GitHub/awst` (`origin/main`)  
-**Freeze Reference Commit:** `d12e8fb` (M3 evaluation `42b859b`, `H004` review `9c975e9`)  
-**Release Status:** **M0–M4 Approved as Complete & Archived Privately (2026-11-27)** — `D011` stop retained; repository remains private with no public release or checkpoint distribution.
+**Date:** 2026-12-06  
+**Repository:** `agentic-weight-space-transplantation` (`origin/main`)  
+**Freeze Reference Commit:** `d12e8fb` (M3 evaluation `42b859b`, `H004` review `9c975e9`, `H005` verification `0f9b235`)  
+**Release Status:** **M0–M4 + Post-M3 `H005` Positive Control Complete & Archived Privately (2026-12-06)** — `D011` stop retained; repository remains private with no public release or checkpoint distribution.
 
 ---
 
@@ -22,8 +22,8 @@
 | | [`src/paper/verify_paper_numbers.py`](../src/paper/verify_paper_numbers.py) | Programmatic claim, citation, figure, and hidden-data hygiene auditor |
 | | [`tests/test_paper_verification.py`](../tests/test_paper_verification.py) | Automated `pytest` enforcement of paper/manifest numeric & citation integrity |
 | **Protocol & Audit Docs** | [`AWST_Research_Protocol_v0.3.md`](../AWST_Research_Protocol_v0.3.md) | Canonical project protocol |
-| | [`docs/preregistration.md`](../docs/preregistration.md) | Frozen Pilot Protocol v1.0 & M3 confirmatory freeze addendum (§8) |
-| | [`docs/decisions.md`](../docs/decisions.md) | Numbered decision log `D001`–`D011` (`H004` duplicate `D010` resolved) |
+| | [`docs/preregistration.md`](../docs/preregistration.md) | Frozen Pilot Protocol v1.0, M3 confirmatory freeze (§8), & `H005` positive-control addendum (§9) |
+| | [`docs/decisions.md`](../docs/decisions.md) | Numbered decision log `D001`–`D012` (`H004` duplicate `D010` resolved; `D012` `H005` verified) |
 | | [`docs/progress.md`](../docs/progress.md) | Complete chronological milestone log (`M0`–`M4`) & ledger |
 | | [`docs/permissions.md`](../docs/permissions.md) | Model licenses, provider usage terms, pricing, and Apple M4 Max audit |
 | | [`docs/literature_review.md`](../docs/literature_review.md) | Literature synthesis across 9 core WSP / alignment papers |
@@ -31,10 +31,12 @@
 | | [`docs/handoffs/H002_stage1_awst_t1.md`](../docs/handoffs/H002_stage1_awst_t1.md) | Stage 1 weights-only `C1` + `T1` (`runs/codex_h002/report.md`) |
 | | [`docs/handoffs/H003_stage1_awst_t2.md`](../docs/handoffs/H003_stage1_awst_t2.md) | Stage 1 activation-assisted `T2` (`runs/codex_h003/report.md`) |
 | | [`docs/handoffs/H004_m3_independent_review.md`](../docs/handoffs/H004_m3_independent_review.md) | Independent M3 statistical/methodology review (`runs/codex_h004/review.md`) |
+| | [`docs/handoffs/H005_wsp_planted_control.md`](../docs/handoffs/H005_wsp_planted_control.md) | Post-M3 real-LLM WSP positive control (`runs/codex_h005/report.md`, `62/64` cols) |
 | **Stored Empirical Outputs (`results/`)** | `m1_stage0_baselines.json`, `m1_remote_reader_validation.json`, `m1_micro_benchmark.json` | Stage 0 baselines (`nothink`/`think`), HTTP `206` reader (`9,892.98x`), M4 Max speed |
 | | `m2_rq6_competency_comparison.json`, `m2_conventional_baselines.json`, `m2_h002_verification.json`, `m2_h003_verification.json` | `RQ6` comparison, `C2`/`C3`/`C4` validation, independent `H002`/`H003` verification |
 | | `m3_isolated_evaluation.json` | M3 isolated 10-arm confirmatory scorecard, paired CIs, McNemar & Holm statistics |
-| **Research Harness (`src/`)** | `src/data/`, `src/weight_io/`, `src/interventions/`, `src/evaluation/`, `src/baselines/`, `src/agent_interface/`, `src/paper/` | Full evaluation, HTTP `206` Safetensors reader, invariant checks, baselines, figures |
+| | `h005_think_mode_barrier.json`, `h005_planted_calibration.json`, `m4_h005_verification.json` | Thinking-mode compute barrier, redacted `H005` defect calibration, & independent `H005` verification |
+| **Research Harness (`src/`)** | `src/data/`, `src/weight_io/`, `src/interventions/`, `src/evaluation/`, `src/baselines/`, `src/agent_interface/`, `src/paper/` | Full evaluation, HTTP `206` Safetensors reader, invariant checks, defect planter (`plant_wsp_defect.py`), `verify_h005.py`, figures |
 | **Isolated Test Logs (External)** | `/Users/kaiwendu/.awst_isolated_eval/` | Hidden test splits & raw M3 logs (`gsm8k_test`, `synthetic_test`, `synthetic_ood_test`, `m3_logs/`) kept strictly outside repo |
 
 ---
@@ -56,7 +58,8 @@
 | **`H002` (Stage 1 `C1` + `T1`)** | Codex (`GPT-6.2 Astra`, `max`) | `$0.00` | `$6.041536` | Closed receipt (`runs/codex_h003/accounting.json`); 6.85M in / 50.0K out |
 | **`H003` (Stage 1 `T2`)** | Codex (`GPT-6.2 Astra`, `max`) | `$0.00` | `$5.988440` | Cutoff receipt (`runs/codex_h003/accounting.json`); 56/64 donor forwards |
 | **`H004` (M3 Independent Review)** | Codex (`GPT-6.2 Astra`, `high`) | `$0.00` | `$1.161018` | In-turn receipt (`runs/codex_h004/review.md`); 0 model runs |
-| **Total Across Initial Study** | **`$20.00` M2 pilot gate / `$200.00` ceiling** | **`$0.00`** | **`$14.2912484`** | **`$5.71` unused pilot shadow headroom; `$0.00` direct spend; `18 GB` cache (`< 30 GB`)** |
+| **`H005` (Post-M3 Real-LLM WSP)** | Codex (`GPT-6.2 Astra`, `max`) | `$0.00` | `unmetered` | `runs/codex_h005/accounting.json` (`6/12` trials, `83,139` forwards; client tokens unavailable) |
+| **Metered Total (`H001`–`H004` + `H005` direct)** | **`$20.00` M2 pilot gate / `$200.00` ceiling** | **`$0.00`** | **`$14.2912484`** | **`$5.71` unused metered pilot headroom (`H005` shadow unmetered); `$0.00` direct spend; `18 GB` cache (`< 30 GB`)** |
 
 *Reconciliation note:* `H002` + `H003` (`$12.029976`) exceeded the initial `$12.00` Astra pilot sub-cap by `$0.029976`, transparently reconciled within the `$3.00` contingency reserve inside `D005`.
 
@@ -66,7 +69,7 @@
 
 ```sh
 # 1. Run full automated suite (unit tests + paper/artifact numeric verification)
-.venv/bin/pytest -q
+.venv/bin/python -m pytest -q
 
 # 2. Verify all manuscript claims, citations, figures, and hygiene checks directly
 .venv/bin/python src/paper/verify_paper_numbers.py

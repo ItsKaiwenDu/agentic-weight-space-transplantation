@@ -34,7 +34,7 @@ Kaiwen Du\\
 College of Arts and Sciences, Santa Clara University
 }
 
-\date{November 27, 2026}
+\date{December 6, 2026}
 
 \begin{document}
 
@@ -43,7 +43,7 @@ College of Arts and Sciences, Santa Clara University
 \begin{abstract}
 Recent work shows that AI agents can inspect a language model's weights and make targeted edits without training. We test whether an agent can go further and \emph{transplant} a learned capability from a larger donor model (\texttt{Qwen/Qwen3.5-2B}) into a smaller, fixed-architecture recipient (\texttt{Qwen/Qwen3.5-0.8B}) with zero gradient updates. We call this \textbf{Agentic Weight-Space Transplantation (AWST)}.
 
-In this preregistered feasibility study targeting grade-school math, we compare two separate approaches: a \textbf{weights-only track} (\texttt{T1}, no donor forward passes) and an \textbf{activation-assisted track} (\texttt{T2}, bounded donor probing). We evaluate both against unedited, donor-free, random, conventional algorithmic, and shuffled-donor controls under a loop-free evaluation protocol. On isolated held-out benchmarks (GSM8K, synthetic arithmetic, and out-of-distribution templates), neither frozen single-session edit met our preregistered success criteria. \texttt{T1} (editing 10 digit embeddings) reached 54.5\% on GSM8K versus 51.5\% for the unedited model ($p = 0.345$) and did not outperform donor-free or shuffled-donor controls; \texttt{T2} (editing 2 Gated DeltaNet decay scalars) stayed at 51.5\% ($p = 1.000$) and dropped on out-of-distribution items. In contrast, unaligned donor copying caused a sharp 20-point out-of-distribution collapse and worse prose perplexity, whereas aligned or sparse edits avoided this damage. We also verify bit-exact selective weight fetching over HTTP 206 byte-range requests (a 9,893$\times$ reduction in downloaded bytes). Overall, these single-session strategies fell short of genuine math transfer, though our findings do not rule out future multi-session or denser methods.
+In this preregistered feasibility study targeting grade-school math, we compare two separate approaches: a \textbf{weights-only track} (\texttt{T1}, no donor forward passes) and an \textbf{activation-assisted track} (\texttt{T2}, bounded donor probing). We evaluate both against unedited, donor-free, random, conventional algorithmic, and shuffled-donor controls under a loop-free evaluation protocol. On isolated held-out benchmarks (GSM8K, synthetic arithmetic, and out-of-distribution templates), neither frozen single-session edit met our preregistered success criteria. \texttt{T1} (editing 10 digit embeddings) reached 54.5\% on GSM8K versus 51.5\% for the unedited model ($p = 0.345$) and did not outperform donor-free or shuffled-donor controls; \texttt{T2} (editing 2 Gated DeltaNet decay scalars) stayed at 51.5\% ($p = 1.000$) and dropped on out-of-distribution items. In contrast, unaligned donor copying caused a sharp 20-point out-of-distribution collapse and worse prose perplexity, whereas aligned or sparse edits avoided this damage. In a post-confirmatory real-LLM positive control (\texttt{H005}) on a secretly corrupted \texttt{Qwen/Qwen3.5-0.8B} checkpoint (a norm-preserving 64-column sign flip), the same agent toolbox and single-session budget localized the exact 1/488 tensor and 62/64 columns ($F_1 = 0.9688$) and raised held-out GSM8K accuracy from 10.0\% to 56.0\% (+46.0 pp, $p = 5.65 \times 10^{-6}$, with partial carry-arithmetic recovery and disclosed intake metadata exposure), showing that single-session AWST failure reflects cross-model transfer difficulty rather than basic harness incapacity. We also verify bit-exact selective weight fetching over HTTP 206 byte-range requests (a 9,893$\times$ reduction in downloaded bytes). Overall, these single-session strategies fell short of genuine math transfer, though our findings do not rule out future multi-session or denser methods.
 \end{abstract}
 
 \section{Introduction}
@@ -65,7 +65,7 @@ We investigate five research questions for AWST:
 To pass our preregistered feasibility bar, a transplanted checkpoint had to gain at least +5 percentage points (pp) over the unedited baseline on isolated GSM8K (and improve on multi-digit carry arithmetic), statistically beat both donor-free and conventional algorithmic controls, outperform shuffled-donor controls, generalize to out-of-distribution (OOD) word problems, preserve non-math instruction-following within 3 pp, and keep the recipient architecture completely unchanged. We also evaluated whether aligned or sparse edits avoid the damage caused by unaligned donor copying and whether selective HTTP range requests can materialize exact weights at minimal bandwidth.
 
 \paragraph{Contributions and Scope.}
-This study makes four contributions: (1) a preregistered experimental and statistical protocol separating weights-only (\texttt{T1}) and activation-assisted (\texttt{T2}) AWST from reasoning-loop confounds, matched controls (\texttt{C0}--\texttt{C5}), and external hidden test sets; (2) an empirical evaluation showing that neither frozen single-session AWST checkpoint improved held-out math performance over unedited or shuffled-donor controls, exposing a sharp development-to-validation generalization mirage; (3) evidence that unaligned donor copying (\texttt{C3}) causes a $-$20.0 pp OOD collapse and +16.24 perplexity increase that aligned or sparse edits avoid, alongside a verified 9,892.98$\times$ byte reduction via HTTP 206 reads; and (4) an open, auditable failure analysis incorporating an independent statistical audit. Because we evaluated one frozen session ($N=1$) per agent track and stopped once our feasibility gate was missed, our findings provide negative evidence for these concrete single-session strategies rather than proving impossibility across future multi-session or denser methods.
+This study makes four contributions: (1) a preregistered experimental and statistical protocol separating weights-only (\texttt{T1}) and activation-assisted (\texttt{T2}) AWST from reasoning-loop confounds, matched controls (\texttt{C0}--\texttt{C5}), and external hidden test sets; (2) an empirical evaluation showing that neither frozen single-session AWST checkpoint improved held-out math performance over unedited or shuffled-donor controls, exposing a sharp development-to-validation generalization mirage; (3) evidence that unaligned donor copying (\texttt{C3}) causes a $-$20.0 pp OOD collapse and +16.24 perplexity increase that aligned or sparse edits avoid, alongside a verified 9,892.98$\times$ byte reduction via HTTP 206 reads; and (4) an open, auditable failure analysis incorporating an independent statistical audit and a post-M3 real-LLM WSP positive control (\texttt{H005}) validating agent localization and repair on an 873M-parameter checkpoint. Because we evaluated one frozen session ($N=1$) per agent track and stopped once our feasibility gate was missed, our findings provide negative evidence for these concrete single-session strategies rather than proving impossibility across future multi-session or denser methods.
 
 \section{Related Work}
 
@@ -128,7 +128,7 @@ Research coordination, evaluation infrastructure, baseline and control implement
 All inference and evaluation ran locally on an Apple M4 Max (36 GiB unified memory, 14 CPU cores) in PyTorch MPS \texttt{bfloat16}, using 18 GB total local cache ($< 30$ GB cap). Both \codepath{Qwen/Qwen3.5-0.8B} and \codepath{Qwen/Qwen3.5-2B} share 24 text layers (3:1 Gated DeltaNet + Full Attention, \texttt{head\_dim=256}, \texttt{vocab\_size=248320}, tied embeddings), differing in hidden width (1024 vs.\ 2048) and MLP width (3584 vs.\ 6144). Pinned commit revisions, SHA-256 digests, software versions, and stored-vs.-runtime parameter counts (873,438,784 stored vs.\ 852,985,920 active runtime parameters, omitting 15 unused multi-token-prediction tensors) are recorded in Appendix~A.
 
 \paragraph{Eliminating Reasoning-Loop Confounds.}
-In calibration tests, enabling thinking mode (\texttt{enable\_thinking=True}, 2,048 tokens, sampling without \texttt{presence\_penalty=1.5} or 32K context) caused severe repetitive looping in 0.8B (95.0\% loops in \texttt{C0\_raw} and 75.0\% in \texttt{C0\_loopfixed}, with 25.0\% and 30.0\% GSM8K accuracy and 100\% truncation). Switching to greedy no-thinking decoding (\texttt{enable\_thinking=False}, \texttt{max\_new\_tokens=1024}) cut \texttt{C0\_raw} GSM8K loops to 2.0\%, lifted validation accuracy to 62.0\% (beating \texttt{C0\_loopfixed}'s 56.0\%), ran roughly $5\times$ faster (109.4 tok/s), and preserved a large donor lead (+20.0 pp GSM8K, +38.0 pp carry arithmetic). We therefore froze this greedy no-thinking protocol for all main experiments.
+In calibration tests, enabling thinking mode (\texttt{enable\_thinking=True}, 2,048 tokens, sampling without \texttt{presence\_penalty=1.5} or 32K context) caused severe repetitive looping in 0.8B (95.0\% loops in \texttt{C0\_raw} and 75.0\% in \texttt{C0\_loopfixed}, with 25.0\% and 30.0\% GSM8K accuracy and 100\% truncation). Switching to greedy no-thinking decoding (\texttt{enable\_thinking=False}, \texttt{max\_new\_tokens=1024}) cut \texttt{C0\_raw} GSM8K loops to 2.0\%, lifted validation accuracy to 62.0\% (beating \texttt{C0\_loopfixed}'s 56.0\%), ran roughly $5\times$ faster (109.4 tok/s), and preserved a large donor lead (+20.0 pp GSM8K, +38.0 pp carry arithmetic). Even with \texttt{presence\_penalty=1.5} enabled locally in thinking mode (2,048 tokens), \texttt{C0\_raw} ($n=30$) truncated on 96.7\% of items (16.7\% accuracy, 70.0\% loops, 969.2~s) and \texttt{C0\_loopfixed} truncated on 7/7 items (6/6 at 1,536 tokens on \texttt{word\_2step}), reflecting Takehi et al.'s \texttt{p50c} averaging 11,993.4 GSM8K tokens (median 9,172, 32K cap) across 158 turns / 20.3 GPU-hours and precluding interactive local thinking-mode rediscovery on MPS. We therefore froze this greedy no-thinking protocol for all main experiments.
 
 \paragraph{Datasets and External Test Isolation.}
 Our deterministic synthetic arithmetic suite tests three sub-skills (\texttt{carry\_add\_sub}: 3--5 digit addition and subtraction with $\ge 2$ carries/borrows; \texttt{mult\_2x2\_3x1}; \texttt{word\_2step}) alongside 6 disjoint held-out OOD phrasing templates ($n=100$). Public GSM8K training items formed our development and validation splits (500 and 200 items). Before running the final evaluation, all 10 checkpoints and evaluation settings were frozen in git while the final test data remained strictly outside the agent-readable workspace: a seeded 200-item GSM8K test subset, a balanced 150-item synthetic test set (50 per sub-skill), all 100 OOD items, a 30-item non-math instruction-following suite (6 categories $\times$ 5 items), and teacher-forced perplexity across 10 original English prose passages (557 predicted tokens).
@@ -280,7 +280,37 @@ Device efficiency ($\le 10\%$ of \texttt{C0\_raw} 106.5 tok/s) & 100.9 tok/s (0.
 \end{tabularx}
 \end{table}
 
-All local experiments and confirmatory evaluations ran at \textbf{\$0.00 in direct paid API or cloud GPU charges} within our \$200.00 ceiling, keeping local disk storage at \textbf{18 GB} ($< 30$ GB cap) (Table~\ref{tab:criteria}). Shadow-billed Codex usage (\texttt{GPT-6.2 Astra}, metered at live API rates of \$8/\$0.40/\$40 per million uncached input, cached input, and output/reasoning tokens) totaled \textbf{\$14.2912} across all agent runs, staying within the \$20.00 pilot gate.
+All local experiments and confirmatory evaluations ran at \textbf{\$0.00 in direct paid API or cloud GPU charges} within our \$200.00 ceiling, keeping local disk storage at \textbf{18 GB} ($< 30$ GB cap) (Table~\ref{tab:criteria}). Metered shadow-billed Codex usage (\texttt{GPT-6.2 Astra}, at live API rates of \$8/\$0.40/\$40 per million uncached input, cached input, and output/reasoning tokens) totaled \textbf{\$14.2912} across \texttt{H001}--\texttt{H004}, staying within the \$20.00 pilot gate (post-M3 \texttt{H005} also incurred \$0.00 direct API charges, though client shadow token counts were unavailable).
+
+\subsection{Post-M3 Real-LLM WSP Positive Control (\texttt{H005})}
+
+As a post-M3 diagnostic addendum (\texttt{D012}) leaving all frozen M3 confirmatory results untouched, we tested whether \texttt{GPT-6.2 Astra} using the identical \texttt{AgentWeightToolbox}, \texttt{apply\_tensor\_patches}, and single-session budget ($\le 12$ dev trials, 0 gradient steps) can localize and repair a genuine, uncontaminated weight defect in a full 873M-parameter \codepath{Qwen/Qwen3.5-0.8B} checkpoint under \texttt{nothink 1024} greedy decoding. To eliminate naive outlier-norm cues, we planted a \textbf{norm-preserving sparse defect} (65,536 \texttt{bfloat16} column sign flips, 0.0075\% of parameters; \texttt{max\_col\_norm\_diff} $= 0.0$, \texttt{frobenius\_norm\_diff} $= 0.0$, \texttt{singular\_value\_max\_diff} $= 0.0$) inside an isolated sandbox containing only the broken checkpoint, development prompts, and \texttt{toolbox/} (ground-truth coordinates locked externally).
+
+Using logit-margin trace ablations on six looping LaTeX failures, Codex isolated an extra-backslash defect to channel~21 (22/40 on \texttt{gsm8k\_dev} alone) and expanded via development activation magnitude ranking to 64 columns in \codepath{model.language_model.layers.16.mlp.down_proj.weight} (6/12 dev trials, 83,139 recipient forward passes, 1,666.9~s). Against external ground truth:
+
+\begin{itemize}
+\item \textbf{Exact Localization \& Invariants:} Codex matched the \textbf{exact 1/488 tensor} and recovered \textbf{62/64 exact columns} out of 3,584 (2 false positives: \texttt{[794, 1391]}; 2 false negatives: \texttt{[111, 166]}; $\text{precision} = \text{recall} = F_1 = 0.9688$ [0.96875], $\text{Jaccard} = 0.9394$, exact hypergeometric $p = 9.25 \times 10^{-129}$), matching pristine \texttt{C0\_raw} across 99.9995\% of parameters (4,096 remaining differing entries) with bit-exact \texttt{float64} reversion (0 differing params) and 153/153 frozen vision tensors.
+\item \textbf{Held-Out Validation Recovery (Table~\ref{tab:h005}):} On blinded \texttt{gsm8k\_val} ($n=50$), \texttt{H005} repaired accuracy from 10.0\% (70.0\% loops, 74.0\% truncations) to \textbf{56.0\%} (2.0\% loops, 8.0\% truncations)---a \textbf{+46.0 pp} gain ([+30.0, +62.0] pp, 25 gained / 2 lost, exact McNemar $p = 5.65 \times 10^{-6}$), restoring pristine \texttt{C0\_raw} (50.0\%, +6.0 pp [$-$8.0, +20.0], $p = 0.581$) and restoring prose perplexity (66.06 $\rightarrow$ 62.66 vs.\ 62.63). On \texttt{carry\_add\_sub} ($n=50$), \texttt{H005} eliminated most loops (54.0\% $\rightarrow$ 4.0\%) and improved dev accuracy (12.5\% $\rightarrow$ 42.5\%), yet recovered only \textbf{24.0\%} vs.\ 20.0\% broken (+4.0 pp [$-$10.0, +18.0], $p = 0.774$; $-$16.0 pp [$-$32.0, 0.0] vs.\ 40.0\% \texttt{C0\_raw}, $p = 0.096$), showing sensitivity to the 4 remaining boundary columns.
+\item \textbf{Disclosed Operational Caveats:} First, at session intake Codex ran repository startup metadata checks (\texttt{AGENTS.md}, protocol/log headings, handoff filenames, Git status, and five commit titles), breaching strict sandbox-only isolation while revealing zero defective tensor, channel index, or planting recipe hints (\texttt{held\_out\_evaluation\_used: false}, \texttt{external\_checkpoint\_used: false}). Second, \$0.00 direct API spend was confirmed, whereas client per-turn Codex token counts were unavailable (\texttt{shadow\_usd: null}, \$5.50 cap unverified).
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Post-M3 real-LLM WSP positive control (\texttt{H005}): held-out validation recovery under greedy \texttt{nothink 1024} decoding (\texttt{H005} $-$ \texttt{Broken} on \texttt{gsm8k\_val}: +46.0 pp [+30.0, +62.0], $p = 5.65 \times 10^{-6}$).}
+\label{tab:h005}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Checkpoint (\texttt{nothink 1024}, MPS) & \texttt{gsm8k\_val} ($n=50$) & \texttt{carry\_add\_sub} ($n=50$) & GSM8K Loops & \texttt{prose\_ppl} & Diff Params vs.\ \texttt{C0\_raw} \\
+\midrule
+\texttt{Broken Baseline} (planted defect) & 10.0\% (5/50) & 20.0\% (10/50) & 70.0\% & 66.06 & 65,536 (0.0075\%) \\
+\textbf{\texttt{H005} Repaired (Codex)} & \textbf{56.0\%} (28/50) & 24.0\% (12/50) & \textbf{2.0\%} & \textbf{62.66} & \textbf{4,096} (4 cols) \\
+\texttt{C0\_raw} (pristine reference) & 50.0\% (25/50) & 40.0\% (20/50) & --- & 62.63 & 0 (0\%) \\
+\texttt{Zeroed-Column Oracle} (64 cols) & 66.0\% (33/50) & 38.0\% (19/50) & 2.0\% & 62.52 & 65,536 (zeroed) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \section{Analysis}
 
@@ -291,7 +321,7 @@ An independent statistical and methodological audit highlighted several constrai
 \begin{enumerate}
 \item \textbf{Shallow Input-Layer Anchoring (\texttt{T1}) vs.\ Distributed Arithmetic Computation:} Consistent with Goworek et al.'s~\cite{goworek2026replicating} observation that LLM programmers disproportionately anchor on input/embedding layers when donor activations are forbidden, \texttt{T1} localized its entire edit to 10 digit token rows (\codepath{embed_tokens.weight}). Multi-digit carry arithmetic and GSM8K word-problem reasoning require multi-step state propagation across middle-to-late DeltaNet, attention, and SwiGLU MLP blocks (layers 8--23), where donor and recipient widths (2048 vs.\ 1024) and representation bases diverge. Nudging digit rows by 1/32 (9,050 entries) barely shifted output logits, fitting noise on development prompts (+4.0 pp GSM8K remainder) that vanished on validation ($-$5.0 pp) and stayed indistinguishable from \texttt{C5\_T1\_rowperm} (+0.5 pp) on test.
 \item \textbf{Lack of Causal Necessity in Localized Heads (\texttt{T2}):} In \texttt{T2}, routing correlation (0.9327) and numeric-token selectivity pointed to \codepath{layers.13.linear_attn} head~12, yet ablating that head in the 2B donor slightly \emph{increased} the first-digit logit margin (+0.0208 on GSM8K probes, 0.0 on carry probes). Transplanting two decay scalars (\texttt{A\_log}, \texttt{dt\_bias}) at a non-necessary site reduced OOD accuracy (0 gains, 5 losses, $-$5.0 pp [$-$10.0, $-$1.0]) and trailed \texttt{C5\_T2\_norm\_matched} ($-$3.5 pp).
-\item \textbf{The Perturbation Scale Chasm (Ultra-Sparse Agent Edits vs.\ Dense Alignment):} Comparing \texttt{T1}/\texttt{T2} against \texttt{C4} reveals an extreme gap in edit size: the agent edited 9,050 (0.0010\%) or 2 ($2.3\times 10^{-7}$\%) parameters, avoiding collateral fluency damage (\texttt{prose\_ppl} 62.47--62.62 vs.\ 62.63), whereas algorithmic baselines \texttt{C4\_weights}/\texttt{C4\_act} edited 168M--172M parameters ($\sim 19\%$ of the model) and degraded GSM8K ($-$4.5 pp, $-$4.0 pp) and perplexity (73.86, 66.50). Standard ERM \texttt{Qwen3.5-0.8B} weights~\cite{ropinski2026editready} appear too distributed and coupled for either 2-scalar surgical edits or naive 16-layer linear projections to unlock 2B reasoning without gradient adaptation.
+\item \textbf{The Perturbation Scale Chasm (Ultra-Sparse Agent Edits vs.\ Dense Alignment):} Comparing \texttt{T1}/\texttt{T2} against \texttt{C4} reveals an extreme gap in edit size: the agent edited 9,050 (0.0010\%) or 2 ($2.3\times 10^{-7}$\%) parameters, avoiding collateral fluency damage (\texttt{prose\_ppl} 62.47--62.62 vs.\ 62.63), whereas algorithmic baselines \texttt{C4\_weights}/\texttt{C4\_act} edited 168M--172M parameters ($\sim 19\%$ of the model) and degraded GSM8K ($-$4.5 pp, $-$4.0 pp) and perplexity (73.86, 66.50). Standard ERM \texttt{Qwen3.5-0.8B} weights~\cite{ropinski2026editready} appear too distributed and coupled for either 2-scalar surgical edits or naive 16-layer linear projections to unlock 2B reasoning without gradient adaptation. Crucially, the post-M3 \texttt{H005} control rules out basic harness incapacity---using the same toolbox, \texttt{GPT-6.2 Astra} localized 1/488 tensors and 62/64 exact columns ($F_1 = 0.9688$), restoring GSM8K (10.0\% $\rightarrow$ 56.0\%)---while the 4-column residual lag on \texttt{carry\_add\_sub} (24.0\% vs.\ 40.0\%) underscores how sensitive multi-digit arithmetic remains to exact channel boundaries in ERM checkpoints.
 \end{enumerate}
 
 \subsection{Statistical Uncertainty at $n = 200$}
@@ -334,7 +364,7 @@ Promising next directions include: (1) investigating the intermediate regime bet
 
 Across a preregistered, controlled evaluation of \codepath{Qwen/Qwen3.5-2B} $\rightarrow$ \codepath{Qwen/Qwen3.5-0.8B}, neither single-session AWST track achieved genuine gradient-free transfer of mathematical reasoning. Weights-only \texttt{T1} (+3.0 pp on GSM8K, $-$2.0 pp on carry arithmetic) remained inconclusive on absolute effect size while failing to beat donor-free, algorithmic, or shuffled-donor controls, and activation-assisted \texttt{T2} (0.0 pp on GSM8K, $-$5.0 pp on OOD) produced a clear negative outcome on the evaluated checkpoint. Meanwhile, dense algorithmic alignment (\texttt{C4}) slightly hurt GSM8K and prose fluency, and naive unaligned donor copying (\texttt{C3}) triggered a severe $-$20.0 pp OOD collapse and +16.24 perplexity rise that aligned and sparse edits avoided.
 
-On the infrastructure side, selective HTTP 206 byte-range retrieval reliably fetched target tensors bit-for-bit with a 9,892.98$\times$ reduction in downloaded bytes, and while both frontier harnesses passed our synthetic toy-network competency check, toy-network competence did not generalize to real-LLM circuit transplantation in our Codex trials. Together, these findings show that shallow embedding nudges and non-necessary scalar decay transfers fall short in standard ERM language models, pointing future work toward causally verified intermediate-rank circuit edits and edit-ready model pretraining.
+On the infrastructure side, selective HTTP 206 byte-range retrieval reliably fetched target tensors bit-for-bit with a 9,892.98$\times$ reduction in downloaded bytes, and while both frontier harnesses passed our synthetic toy-network check and \texttt{GPT-6.2 Astra} localized 62/64 norm-preserving corrupted columns in a real 0.8B checkpoint (+46.0 pp held-out GSM8K recovery, $F_1 = 0.9688$, with partial carry recovery and disclosed intake metadata exposure), single-model repair capability did not translate into cross-model circuit transplantation in our Codex trials. Together, these findings show that shallow embedding nudges and non-necessary scalar decay transfers fall short in standard ERM language models, pointing future work toward causally verified intermediate-rank circuit edits and edit-ready model pretraining.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
@@ -352,7 +382,8 @@ On the infrastructure side, selective HTTP 206 byte-range retrieval reliably fet
   \texttt{T1}: \codehash{da9ad05f9c4931477197b46581ed83653485f16763eeb7197bb9aaead2f81414};
   \texttt{T2}: \codehash{ea5c744fe4d6627c2faefee13e2c2ad97c44f3ad012c7adc491d60290f6bb732};
   \texttt{C4\_weights}: \codehash{1ecd31aab734047054734dd4ffb3ad7a97f1464cb92531d0d23419928fa0fc8d};
-  \texttt{C4\_act}: \codehash{2814219eb02445e4e74afad31d38fb0f8536be93d07b597dd2444698b6792491}.
+  \texttt{C4\_act}: \codehash{2814219eb02445e4e74afad31d38fb0f8536be93d07b597dd2444698b6792491};
+  \texttt{H005} broken / repaired (\codepath{model.safetensors-00001-of-00001.safetensors}): \codehash{32d883a0697b218ad5ffa0c450331980a4169441a66b3466edc8f380f8a819bd} / \codehash{29607c3e04162b6d3176ee0a89067243975aced2c85323cdd4eacc114062d585}.
 \item \textbf{Dataset Digests (\codepath{data/dataset_manifest.json}):} \texttt{synthetic\_dev} (900, \texttt{c2e41927...}), \texttt{synthetic\_val} (300, \texttt{cd5e3b7f...}), \texttt{gsm8k\_dev} (500, \texttt{6e2fbfa1...}), \texttt{gsm8k\_val} (200, \texttt{4aa4ef28...}); external isolated \codepath{<external_eval_dir>/}: \texttt{synthetic\_test} (300, \texttt{c81c7414...}), \texttt{synthetic\_ood\_test} (100, \texttt{4904d73b...}), \texttt{gsm8k\_test} (1,319, \texttt{5315f256...}, test subset sampled $n=200$ via \texttt{Random(20261126)}).
 \end{itemize}
 
@@ -364,7 +395,8 @@ On the infrastructure side, selective HTTP 206 byte-range retrieval reliably fet
   \codepath{docs/handoffs/H001_rq6_competency_pilot.md},
   \codepath{docs/handoffs/H002_stage1_awst_t1.md},
   \codepath{docs/handoffs/H003_stage1_awst_t2.md},
-  \codepath{docs/handoffs/H004_m3_independent_review.md};
+  \codepath{docs/handoffs/H004_m3_independent_review.md},
+  \codepath{docs/handoffs/H005_wsp_planted_control.md};
   Antigravity independent reports
   \codepath{results/m1_stage0_baselines.json},
   \codepath{results/m1_remote_reader_validation.json},
@@ -372,12 +404,16 @@ On the infrastructure side, selective HTTP 206 byte-range retrieval reliably fet
   \codepath{results/m2_conventional_baselines.json},
   \codepath{results/m2_h002_verification.json},
   \codepath{results/m2_h003_verification.json},
-  \codepath{results/m3_isolated_evaluation.json};
+  \codepath{results/m3_isolated_evaluation.json},
+  \codepath{results/h005_think_mode_barrier.json},
+  \codepath{results/h005_planted_calibration.json},
+  \codepath{results/m4_h005_verification.json};
   Codex reports
   \codepath{runs/competency_astra/report.md},
   \codepath{runs/codex_h002/report.md},
   \codepath{runs/codex_h003/report.md},
-  \codepath{runs/codex_h004/review.md}.
+  \codepath{runs/codex_h004/review.md},
+  \codepath{runs/codex_h005/report.md}.
 \end{itemize}
 
 \end{document}

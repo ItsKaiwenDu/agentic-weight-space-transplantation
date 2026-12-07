@@ -208,3 +208,8 @@
   - **`prose_ppl` (`10` passages):** `66.06` (broken) → **`62.66`** (repaired vs. `62.63` `C0_raw`).
 - **Disclosed Operational Caveats & Accounting:** `direct_api_spend_usd = $0.00`; Codex client did not expose per-turn token counts (`shadow_usd: null` unverified against `$5.50` cap). At intake, Codex ran repository startup checks (`AGENTS.md`, protocol/log headings, handoff filenames, Git status/commit titles), breaching strict sandbox-only isolation while revealing zero tensor, channel, or planting-recipe hints.
 - **Next Action:** Integrate verified `H005` positive-control results and caveats into the v1 manuscript (`paper/awst_paper.md`, `paper/main.tex`, `src/paper/verify_paper_numbers.py`, `README.md`, and `awst_overleaf.zip`).
+
+## 16. Manuscript & Release Artifact Integration of `H005`, 2026-12-06
+
+- **Manuscript & Verifier Sync:** Integrated verified `H005` real-LLM WSP positive-control findings (`1/488` exact tensor, `62/64` exact columns, `F1 = 0.9688`, `gsm8k_val` `10.0% -> 56.0%`, `prose_ppl` `66.06 -> 62.66`, `carry_add_sub` `20.0% -> 24.0%`, plus intake metadata and unmetered-shadow caveats) and the `presence_penalty=1.5` thinking-mode compute barrier into [`paper/awst_paper.md`](../paper/awst_paper.md) (Section 5.5 + Table 5), [`paper/main.tex`](../paper/main.tex), [`src/paper/verify_paper_numbers.py`](../src/paper/verify_paper_numbers.py), [`paper/artifact_manifest.md`](../paper/artifact_manifest.md), [`README.md`](../README.md), and [`Makefile`](../Makefile) (`$(PYTHON) -m pytest`).
+- **Overleaf Bundle & Checks:** Rebuilt [`awst_overleaf.zip`](../awst_overleaf.zip) and verified `make check` (`20/20` unit tests + LaTeX/JSON/citation/figure verification) at `$0.00` spend.

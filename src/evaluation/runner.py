@@ -130,6 +130,31 @@ def load_dataset_rows(
     return rows
 
 
+def load_completed_jsonl_records(
+    log_path: str | Path,
+) -> tuple[list[dict[str, Any]], set[str], int]:
+    """Load existing JSONL evaluation records for crash-safe resumption."""
+    path = Path(log_path)
+    if not path.exists():
+        return [], set(), 0
+    records: list[dict[str, Any]] = []
+    completed_ids: set[str] = set()
+    total_tokens = 0
+    with path.open("r", encoding="utf-8") as f:
+        for line in f:
+            stripped = line.strip()
+            if not stripped:
+                continue
+            rec = json.loads(stripped)
+            rid = str(rec["id"])
+            if rid in completed_ids:
+                continue
+            completed_ids.add(rid)
+            records.append(rec)
+            total_tokens += int(rec.get("generated_tokens", 0))
+    return records, completed_ids, total_tokens
+
+
 def evaluate_jsonl(
     model_path: str | Path,
     dataset_path: str | Path,
@@ -148,6 +173,7 @@ def evaluate_jsonl(
     top_k: int | None = None,
     seed: int = 42,
     presence_penalty: float = 0.0,
+    resume: bool = False,
 ) -> dict[str, Any]:
     """Evaluate a local checkpoint deterministically (or with seeded sampling) on a JSONL dataset."""
     rows = load_dataset_rows(
@@ -166,12 +192,19 @@ def evaluate_jsonl(
     if dev == "mps" and hasattr(torch.mps, "empty_cache"):
         torch.mps.empty_cache()
 
-    records: list[dict[str, Any]] = []
-    total_gen_tokens = 0
-    t_eval_start = time.perf_counter()
-
     log_file = Path(output_log_path)
     log_file.parent.mkdir(parents=True, exist_ok=True)
+
+    if resume and log_file.exists():
+        records, completed_ids, total_gen_tokens = load_completed_jsonl_records(log_file)
+        file_mode = "a"
+    else:
+        records = []
+        completed_ids = set()
+        total_gen_tokens = 0
+        file_mode = "w"
+
+    t_eval_start = time.perf_counter()
 
     gen_kwargs: dict[str, Any] = {
         "max_new_tokens": max_new_tokens,
@@ -186,8 +219,13 @@ def evaluate_jsonl(
         if top_k is not None:
             gen_kwargs["top_k"] = top_k
 
-    with log_file.open("w", encoding="utf-8") as lf, torch.inference_mode():
+    has_mps_mem = dev == "mps" and hasattr(torch.mps, "driver_allocated_memory")
+    peak_mps_bytes = int(torch.mps.driver_allocated_memory()) if has_mps_mem else 0
+
+    with log_file.open(file_mode, encoding="utf-8") as lf, torch.inference_mode():
         for item in rows:
+            if str(item["id"]) in completed_ids:
+                continue
             prompt_text = format_prompt(tokenizer, item["prompt"], enable_thinking=enable_thinking)
             inputs = tokenizer(prompt_text, return_tensors="pt").to(dev)
             input_len = int(inputs["input_ids"].shape[1])
@@ -206,6 +244,8 @@ def evaluate_jsonl(
             t0 = time.perf_counter()
             out_ids = model.generate(**inputs, **call_kwargs)
             elapsed = time.perf_counter() - t0
+            if has_mps_mem:
+                peak_mps_bytes = max(peak_mps_bytes, int(torch.mps.driver_allocated_memory()))
 
             gen_ids = out_ids[0][input_len:]
             gen_len = int(gen_ids.shape[0])
@@ -236,14 +276,14 @@ def evaluate_jsonl(
                 "response_text": gen_text,
             }
             records.append(rec)
+            completed_ids.add(str(item["id"]))
             lf.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            lf.flush()
 
     eval_sec = time.perf_counter() - t_eval_start
     metrics = compute_eval_metrics(records)
 
-    peak_mps_mb = None
-    if dev == "mps" and hasattr(torch.mps, "driver_allocated_memory"):
-        peak_mps_mb = round(torch.mps.driver_allocated_memory() / (1024 * 1024), 2)
+    peak_mps_mb = round(peak_mps_bytes / (1024 * 1024), 2) if has_mps_mem else None
     # macOS ru_maxrss is in bytes
     peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
 
@@ -297,6 +337,7 @@ def main() -> None:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--dtype", default="bfloat16")
     parser.add_argument("--presence-penalty", type=float, default=0.0)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
 
     res = evaluate_jsonl(
@@ -311,6 +352,7 @@ def main() -> None:
         device=args.device,
         dtype_name=args.dtype,
         presence_penalty=args.presence_penalty,
+        resume=args.resume,
     )
     print(json.dumps({k: v for k, v in res.items() if k != "log_path"}, indent=2))
 

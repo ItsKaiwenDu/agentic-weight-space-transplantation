@@ -87,6 +87,23 @@ def compute_eval_metrics(
             "avg_output_tokens": sum(int(x["generated_tokens"]) for x in items) / m,
         }
 
+    # Per-parse-method breakdown
+    parse_groups: dict[str, list[dict[str, Any]]] = {}
+    for r in records:
+        pm = str(r.get("parse_method") or "unknown")
+        parse_groups.setdefault(pm, []).append(r)
+    parse_summary: dict[str, Any] = {}
+    for pm, items in sorted(parse_groups.items()):
+        m = len(items)
+        ok_m = sum(1 for x in items if x["correct"])
+        parse_summary[pm] = {
+            "n": m,
+            "fraction": m / n,
+            "correct_count": ok_m,
+            "pass_at_1": ok_m / m,
+            "truncation_rate": sum(1 for x in items if x["truncated"]) / m,
+        }
+
     return {
         "n": n,
         "pass_at_1": correct_all / n,
@@ -102,4 +119,5 @@ def compute_eval_metrics(
         "median_output_tokens": float(statistics.median(gen_tokens)),
         "matched_token_budget": budget_acc,
         "by_subskill": subskill_summary,
+        "by_parse_method": parse_summary,
     }

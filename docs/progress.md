@@ -213,3 +213,25 @@
 
 - **Manuscript & Verifier Sync:** Integrated verified `H005` real-LLM WSP positive-control findings (`1/488` exact tensor, `62/64` exact columns, `F1 = 0.9688`, `gsm8k_val` `10.0% -> 56.0%`, `prose_ppl` `66.06 -> 62.66`, `carry_add_sub` `20.0% -> 24.0%`, plus intake metadata and unmetered-shadow caveats) and the `presence_penalty=1.5` thinking-mode compute barrier into [`paper/awst_paper.md`](../paper/awst_paper.md) (Section 5.5 + Table 5), [`paper/main.tex`](../paper/main.tex), [`src/paper/verify_paper_numbers.py`](../src/paper/verify_paper_numbers.py), [`paper/artifact_manifest.md`](../paper/artifact_manifest.md), [`README.md`](../README.md), and [`Makefile`](../Makefile) (`$(PYTHON) -m pytest`).
 - **Overleaf Bundle & Checks:** Rebuilt [`awst_overleaf.zip`](../awst_overleaf.zip) and verified `make check` (`20/20` unit tests + LaTeX/JSON/citation/figure verification) at `$0.00` spend.
+
+## 17. Full-Benchmark Confirmatory Power Upgrade (`D013`: `n=1,319` GSM8K & `n=100` Carry), 2026-12-07
+
+- **Runner & Report:** [`src/evaluation/run_full_gsm8k_eval.py`](../src/evaluation/run_full_gsm8k_eval.py) · [`results/m3_full_gsm8k_evaluation.json`](../results/m3_full_gsm8k_evaluation.json) · External raw logs strictly outside repo at `/Users/kaiwendu/.awst_isolated_eval/m3_full_logs/` (`0` hidden strings in repo).
+- **Runtime, Storage, & Spend:** `51,778.6 s` (`14.38 h`) local M4 Max MPS `bfloat16` (`106.34–107.48 tok/s` across `0.8B` arms; `62.71 tok/s` for `Qwen3.5-2B`), **`$0.00` direct spend**, `18G` in `hf_cache/` (`< 30 GB` cap).
+- **Full `gsm8k_test` (`n=1,319`), Unseen `gsm8k_test_rest` (`n=1,119`), & `carry_add_sub` (`n=100`) Scorecard (`nothink 1024` greedy):**
+  - `C0_raw`: `55.72%` (`735/1,319`) full / `56.48%` unseen / `38.0%` carry (`2377.8 MB` mid-gen peak MPS).
+  - `Qwen3.5-2B` (donor): `77.56%` (`1,023/1,319`, `+21.83 pp [+19.03, +24.64]`, $p = 1.99 \times 10^{-50}$) / `78.37%` unseen / `67.0%` carry (`+29.0 pp`, $p = 8.17 \times 10^{-5}$, `4801.78 MB` mid-gen peak MPS).
+  - `C1`: `56.48%` (`745/1,319`, `+0.76 pp`) / `57.10%` unseen / `28.0%` carry (`-10.0 pp`).
+  - `C3` (random `2B` slice): `51.86%` (`684/1,319`, `-3.87 pp [-6.52, -1.21]`, $p = 0.00477$) / `52.28%` unseen (`-4.20 pp`, $p = 0.00374$) / `25.0%` carry (`-13.0 pp`, $p = 0.0410$).
+  - `C4_weights`: `53.98%` (`712/1,319`, `-1.74 pp`) / `55.23%` unseen / `23.0%` carry (`-15.0 pp`, $p = 0.0107$).
+  - `C4_act`: `53.60%` (`707/1,319`, `-2.12 pp`) / `54.69%` unseen / `30.0%` carry (`-8.0 pp`).
+  - **`T1` (`H002` weights-only):** `55.72%` (`735/1,319`, **`0.00 pp [-1.82, +1.82]`**, $p = 1.000$) / `55.94%` unseen (`-0.54 pp`, $p = 0.6536$) / `30.0%` carry (`-8.0 pp`, $p = 0.0574$).
+  - **`C5_T1_rowperm`:** `55.57%` (`733/1,319`) / `55.85%` unseen / `37.0%` carry.
+  - **`T2` (`H003` act-assisted):** `55.12%` (`727/1,319`, **`-0.61 pp [-2.20, +0.99]`**, $p = 0.5159$) / `55.76%` unseen (`-0.71 pp`, $p = 0.4926$) / `35.0%` carry (`-3.0 pp`, $p = 0.6636$).
+  - **`C5_T2_norm_matched`:** `56.03%` (`739/1,319`) / `56.21%` unseen / `31.0%` carry.
+- **Holm-Bonferroni & Achieved Power (`+5.0 pp` target):**
+  - **Track `T1` (`n=1,319`):** `T1 vs C1 = -0.76 pp [-2.73, +1.21]` (Holm $p = 0.5048$); `T1 vs C4_weights = +1.74 pp [-0.99, +4.40]` (Holm $p = 0.4331$); `T1 vs C5_T1_rowperm = +0.15 pp [-1.59, +1.90]` ($p = 0.9317$). Both `T1 - C0_raw` and `T1 - C4_weights` now cleanly exclude `+5.0 pp`.
+  - **Track `T2` (`n=1,319`):** `T2 vs C1 = -1.36 pp [-3.34, +0.61]` (Holm $p = 0.3843$); `T2 vs C4_act = +1.52 pp [-0.91, +3.94]` (Holm $p = 0.3843$); `T2 vs C5_T2_norm_matched = -0.91 pp [-2.65, +0.91]` ($p = 0.3627$).
+  - **Achieved Connor McNemar Power (`+5.0 pp`):** `96.0%–100.0%` at $\alpha = 0.05$ (`92.9%–100.0%` at Holm $\alpha = 0.025$) on full `n=1,319`, and `88.0%–99.97%` at Holm $\alpha = 0.025$ on the strictly unseen `n=1,119` split alone (up from `21.1%–55.8%` Holm at `n=200`).
+- **`H004` Measurement Upgrades:** `\boxed{}` extraction accounts for `90.4%–92.3%` (`1,193–1,218/1,319`) of `0.8B` outputs (`56.4%–61.1%` accuracy) vs. `7.0%–8.8%` `last_number` fallback (`1.9%–8.2%` accuracy); true mid-generation peak MPS memory is `2377.78–2377.80 MB` across all `0.8B` arms (`1.000x` of `C0_raw`).
+- **Next Action:** Proceed to multi-session dual-editor replication (`GPT-6.2 Astra` + `Gemini 4 Neon` via isolated external sandboxes) pending researcher confirmation of `N=4` vs. `N=3` replicates.

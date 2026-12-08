@@ -151,3 +151,15 @@ Following M3 (`n=200` GSM8K, `n=50` `carry_add_sub`) and `H004`/`H005`, `D013` a
   - `carry_add_sub_full` (`n=100`): union of frozen M3 `n=50` + newly evaluated disjoint `carry_add_sub_rest` (`n=50`), both reported separately.
 - **Frozen Continuity & Measurement Upgrades:** Exact `batch_size=1`, `enable_thinking=False`, greedy, `max_new_tokens=1024`, `bfloat16` MPS decoding verified against `runs/manifests/m3_<arm>_summary.json` shard SHA-256 digests; `compute_eval_metrics()` adds `by_parse_method` accuracy stratification; evaluation loop tracks mid-generation peak MPS allocation.
 - **Statistical Power & Inference:** `10,000`-resample paired bootstrap 95% CIs (`default_rng(42)`), exact two-sided McNemar `p`-values, separate per-track Holm-Bonferroni corrections (`{T1 vs C1, T1 vs C4_weights}` and `{T2 vs C1, T2 vs C4_act}`), and Connor paired McNemar power estimates (`+5.0 pp` target at `alpha=0.05` and Holm `alpha=0.025`). Raw logs remain strictly external at `/Users/kaiwendu/.awst_isolated_eval/m3_full_logs/`.
+
+---
+
+## 11. Multi-Session Dual-Editor Replication Addendum (`D014`, 2026-12-07)
+
+To measure cross-session variance (`N=4` per track) and test cross-editor generalization (`GPT-6.2 Astra` vs. `Gemini 4 Neon`, extending `RQ6` from toy MLPs to real LLMs), `D014` registers a balanced `2 x 2` replication on `Qwen/Qwen3.5-2B -> Qwen/Qwen3.5-0.8B` (`nothink 1024`, greedy, MPS `bfloat16`) prior to any `Qwen/Qwen3.5-9B` checkpoint download:
+
+- **Replicate Matrix (`N=4` per track):**
+  - Track `T1` (weights-only, `0` donor forwards, `<= 200 MB` donor bytes, `<= 12` dev trials): `H002` (`Astra` S1), `H006` (`Astra` S2), `N001` (`Neon` S3, plus donor-free `C1`), `N002` (`Neon` S4).
+  - Track `T2` (activation-assisted, `<= 64` donor forwards, `<= 12` dev trials): `H003` (`Astra` S1), `H007` (`Astra` S2), `N003` (`Neon` S3), `N004` (`Neon` S4).
+- **Hardened Blinding & Neutral Prompts:** New sessions execute strictly inside standalone external sandboxes with strategy-neutral `BRIEF.md` templates disclosing only pre-AWST M1/M2a baselines (`C0_raw`, `Qwen3.5-2B`, `C2`, `C3`, `C4_weights`/`C4_act`) and forbidding access to repository logs, prior sessions, validation sets, or `/Users/kaiwendu/.awst_isolated_eval/`.
+- **Verification & Hierarchical Inference:** Every finalist must pass `873,438,784` param and `153/153` frozen vision invariants, `0` gradient steps, deterministic `float64` reversion, and 3-seed (`42, 43, 44`) `C5` shuffled-donor controls. Confirmatory scoring uses full `n=1,319` GSM8K, `n=100` `carry_add_sub`, `n=100` `synthetic_ood_test`, retention, and `10,000`-resample hierarchical bootstrap clustering by session and item.

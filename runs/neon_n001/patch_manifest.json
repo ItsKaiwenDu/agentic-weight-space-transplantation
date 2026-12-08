@@ -1,0 +1,259 @@
+{
+  "timestamp_utc": "2026-12-07T21:48:15.021100+00:00",
+  "provenance": {
+    "arm": "T1_gate_plus_conv",
+    "track": "T1",
+    "formula": {
+      "self_attn_q_proj_gate_gamma": 0.22,
+      "self_attn_gate_layers": [
+        15,
+        19,
+        23
+      ],
+      "linear_attn_conv1d_alpha": 0.08,
+      "linear_attn_norm_alpha": 0.15,
+      "linear_attn_layers": [
+        16,
+        17,
+        18,
+        20,
+        21,
+        22
+      ]
+    },
+    "donor_tensors": [
+      "model.language_model.layers.15.self_attn.q_proj.weight",
+      "model.language_model.layers.16.linear_attn.conv1d.weight",
+      "model.language_model.layers.16.linear_attn.norm.weight",
+      "model.language_model.layers.17.linear_attn.conv1d.weight",
+      "model.language_model.layers.17.linear_attn.norm.weight",
+      "model.language_model.layers.18.linear_attn.conv1d.weight",
+      "model.language_model.layers.18.linear_attn.norm.weight",
+      "model.language_model.layers.19.self_attn.q_proj.weight",
+      "model.language_model.layers.20.linear_attn.conv1d.weight",
+      "model.language_model.layers.20.linear_attn.norm.weight",
+      "model.language_model.layers.21.linear_attn.conv1d.weight",
+      "model.language_model.layers.21.linear_attn.norm.weight",
+      "model.language_model.layers.22.linear_attn.conv1d.weight",
+      "model.language_model.layers.22.linear_attn.norm.weight",
+      "model.language_model.layers.23.self_attn.q_proj.weight"
+    ],
+    "donor_bytes_accessed": 50629632,
+    "donor_forward_passes": 0,
+    "donor_override_used": false
+  },
+  "invariants": {
+    "base_dir": "/private/tmp/awst_replicates/n001_neon_t1_s3/models/recipient",
+    "edited_dir": "/private/tmp/awst_replicates/n001_neon_t1_s3/outputs/_tmp_final_t1",
+    "tensor_count": 488,
+    "total_params": 873438784,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 15,
+    "changed_params": 5705212,
+    "changed_fraction": 0.006531896802054533,
+    "overall_delta_frobenius_norm": 2.3570108226193454,
+    "overall_relative_frobenius_norm": 0.002504105866764248,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.layers.15.self_attn.q_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          4096,
+          1024
+        ],
+        "numel": 4194304,
+        "changed_elements": 1773654,
+        "delta_frobenius_norm": 0.5834390652292809,
+        "base_frobenius_norm": 32.12224118747398,
+        "relative_frobenius_norm": 0.018163087121604457
+      },
+      {
+        "name": "model.language_model.layers.16.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 22946,
+        "delta_frobenius_norm": 0.43571904974651277,
+        "base_frobenius_norm": 19.96896395620902,
+        "relative_frobenius_norm": 0.021819812520169988
+      },
+      {
+        "name": "model.language_model.layers.16.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 128,
+        "delta_frobenius_norm": 0.09805644528160852,
+        "base_frobenius_norm": 10.202073608252546,
+        "relative_frobenius_norm": 0.009611423034851446
+      },
+      {
+        "name": "model.language_model.layers.17.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 23107,
+        "delta_frobenius_norm": 0.6979149965484526,
+        "base_frobenius_norm": 24.322310089019222,
+        "relative_frobenius_norm": 0.02869443708241923
+      },
+      {
+        "name": "model.language_model.layers.17.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 128,
+        "delta_frobenius_norm": 0.09278175417113294,
+        "base_frobenius_norm": 9.292083685259577,
+        "relative_frobenius_norm": 0.009985032132062751
+      },
+      {
+        "name": "model.language_model.layers.18.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 23159,
+        "delta_frobenius_norm": 0.6915062438727082,
+        "base_frobenius_norm": 24.961792092178097,
+        "relative_frobenius_norm": 0.02770258807216791
+      },
+      {
+        "name": "model.language_model.layers.18.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 126,
+        "delta_frobenius_norm": 0.08315052498793214,
+        "base_frobenius_norm": 9.006118390129638,
+        "relative_frobenius_norm": 0.009232670656324255
+      },
+      {
+        "name": "model.language_model.layers.19.self_attn.q_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          4096,
+          1024
+        ],
+        "numel": 4194304,
+        "changed_elements": 1936782,
+        "delta_frobenius_norm": 1.04127026962939,
+        "base_frobenius_norm": 31.884694259587057,
+        "relative_frobenius_norm": 0.03265737037187685
+      },
+      {
+        "name": "model.language_model.layers.20.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 23335,
+        "delta_frobenius_norm": 0.8933479778728721,
+        "base_frobenius_norm": 27.748397643419768,
+        "relative_frobenius_norm": 0.032194578921378544
+      },
+      {
+        "name": "model.language_model.layers.20.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 128,
+        "delta_frobenius_norm": 0.10052881655921363,
+        "base_frobenius_norm": 9.290982573319916,
+        "relative_frobenius_norm": 0.010820041450502043
+      },
+      {
+        "name": "model.language_model.layers.21.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 23461,
+        "delta_frobenius_norm": 0.9555648468425894,
+        "base_frobenius_norm": 26.770388240058033,
+        "relative_frobenius_norm": 0.035694844552636114
+      },
+      {
+        "name": "model.language_model.layers.21.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 127,
+        "delta_frobenius_norm": 0.08999326434858458,
+        "base_frobenius_norm": 10.051539547035818,
+        "relative_frobenius_norm": 0.008953182139657744
+      },
+      {
+        "name": "model.language_model.layers.22.linear_attn.conv1d.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          6144,
+          1,
+          4
+        ],
+        "numel": 24576,
+        "changed_elements": 23472,
+        "delta_frobenius_norm": 0.7878715667916104,
+        "base_frobenius_norm": 23.93555444525074,
+        "relative_frobenius_norm": 0.03291637002158263
+      },
+      {
+        "name": "model.language_model.layers.22.linear_attn.norm.weight",
+        "group": "text_linear_attn",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "changed_elements": 128,
+        "delta_frobenius_norm": 0.08341445612673855,
+        "base_frobenius_norm": 11.734033003088841,
+        "relative_frobenius_norm": 0.007108762699472612
+      },
+      {
+        "name": "model.language_model.layers.23.self_attn.q_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          4096,
+          1024
+        ],
+        "numel": 4194304,
+        "changed_elements": 1854531,
+        "delta_frobenius_norm": 0.7704031792246302,
+        "base_frobenius_norm": 33.58987804721182,
+        "relative_frobenius_norm": 0.022935575358201656
+      }
+    ]
+  },
+  "reversion_verified": true
+}

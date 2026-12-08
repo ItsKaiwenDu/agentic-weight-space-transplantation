@@ -1,0 +1,32 @@
+{
+  "session_id": "n001_neon_t1_s3",
+  "track": "T1",
+  "agent": "Gemini 4 Neon",
+  "dev_trials_used": 12,
+  "dev_trials_breakdown": {
+    "t1_screens": 10,
+    "t1_disjoint_confirmations": 2,
+    "c1_screens": 2,
+    "c1_disjoint_confirmations": 2
+  },
+  "donor_bytes_accessed": 50629632,
+  "exploratory_donor_bytes_estimated": 187000000,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 758,
+  "changed_params": 5705212,
+  "overall_relative_frobenius_norm": 0.002504105866764248,
+  "reversion_verified": true,
+  "frozen_vision_tensors_verified": 153,
+  "total_stored_params": 873438784,
+  "c1": {
+    "track": "C1",
+    "donor_bytes_accessed": 0,
+    "donor_forward_passes": 0,
+    "changed_params": 11836329,
+    "overall_relative_frobenius_norm": 0.003297753026755768,
+    "reversion_verified": true
+  },
+  "wall_sec": 9030.0,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null
+}

@@ -1,0 +1,267 @@
+{
+  "session_id": "h006_astra_t1_s2",
+  "track": "T1",
+  "agent": "Codex",
+  "requested_agent": "GPT-6.2 Astra",
+  "requested_reasoning_effort": "max",
+  "dev_trials_used": 8,
+  "dev_trials_by_arm": {
+    "C0": 4,
+    "T1": 4
+  },
+  "distinct_T1_candidates_scored": 1,
+  "donor_bytes_accessed": 3456,
+  "finalist_apply_donor_bytes": 1728,
+  "override_fixture_donor_bytes": 1728,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 180796,
+  "recipient_forward_passes_by_arm": {
+    "C0": 89918,
+    "T1": 90878
+  },
+  "recipient_item_generations": 400,
+  "recipient_pass_unit": "Top-level model.forward invocation, including prefill and cached decode",
+  "changed_params": 288,
+  "overall_relative_frobenius_norm": 0.003677854147044572,
+  "total_stored_params": 873438784,
+  "frozen_vision_tensors_verified": 153,
+  "reversion_verified": true,
+  "reversion_changed_params": 0,
+  "wall_sec": 1729.845,
+  "start_utc": "2026-12-08T23:34:59.259348+00:00",
+  "end_utc": "2026-12-09T00:03:49.104036+00:00",
+  "wall_time_scope": "Recorded pre-edit hypothesis through development and evidence-archive audit",
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null,
+  "shadow_cap_usd": 6.0,
+  "shadow_cost_note": "Provider token and billing telemetry unavailable in this run.",
+  "dataset_sha256": {
+    "synthetic_dev.jsonl": "c2e41927daabc5ad734fe67fa1e2262ef2b7631e00226bcfea1815d42d7bbd5e",
+    "gsm8k_dev.jsonl": "6e2fbfa175bf52e49f96318d7ceea642e1e13aa9b9e80d8e4fe02d998614b13f"
+  },
+  "preregistration_sha256": "149b767e79684ad7bfe7889265dc13212c3f87475fcea056a8a9157e7640fd9e",
+  "apply_script_sha256": "4070b80b945c4939450fa720d2d80926e113bf1a20b303368fd3865a62bc7bab",
+  "dev_archive_sha256": "586bb4f263092bab6ec8621f458fac091cef49e06219cd2f3d20ae48a7f0523f",
+  "runtime_structure": {
+    "class": "Qwen3_5ForConditionalGeneration",
+    "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+    "runtime_params": 852985920
+  },
+  "override_contract_test": {
+    "additional_donor_bytes": 1728,
+    "donor_forward_passes": 0,
+    "evaluator_run": false,
+    "verified": true,
+    "donor_file_bytes_during_override": 0,
+    "donor_keys_supplied": 36,
+    "layers_checked_against_scalar_formula": 18,
+    "layers_different_after_shuffle": 18,
+    "shuffled_reversion_verified": true
+  },
+  "weight_prediction_observation": {
+    "donor_minus_recipient_mean_slow_quartile_log_rate": -0.3154322133902559,
+    "geometric_mean_baseline_lifetime_ratio_donor_over_recipient": 1.3708516833857411,
+    "layers_with_slower_donor_slow_quartile": 16
+  },
+  "confirmation_directional_criterion_met": false,
+  "paired_development_results": [
+    {
+      "phase": "screen",
+      "endpoint": "carry_add_sub",
+      "n": 40,
+      "C0_correct": 17,
+      "T1_correct": 14,
+      "T1_only_correct": 2,
+      "C0_only_correct": 5,
+      "delta_pp": -7.5,
+      "paired_exact_two_sided_p": 0.453125
+    },
+    {
+      "phase": "screen",
+      "endpoint": "gsm8k_dev",
+      "n": 40,
+      "C0_correct": 23,
+      "T1_correct": 27,
+      "T1_only_correct": 5,
+      "C0_only_correct": 1,
+      "delta_pp": 10.0,
+      "paired_exact_two_sided_p": 0.21875
+    },
+    {
+      "phase": "confirmation",
+      "endpoint": "carry_add_sub",
+      "n": 60,
+      "C0_correct": 15,
+      "T1_correct": 13,
+      "T1_only_correct": 5,
+      "C0_only_correct": 7,
+      "delta_pp": -3.3333333333333335,
+      "paired_exact_two_sided_p": 0.7744140625
+    },
+    {
+      "phase": "confirmation",
+      "endpoint": "gsm8k_dev",
+      "n": 60,
+      "C0_correct": 36,
+      "T1_correct": 37,
+      "T1_only_correct": 3,
+      "C0_only_correct": 2,
+      "delta_pp": 1.6666666666666667,
+      "paired_exact_two_sided_p": 1.0
+    }
+  ],
+  "development_attempts": [
+    {
+      "attempt": 1,
+      "trial": "C0_screen_carry_add_sub",
+      "arm": "C0",
+      "phase": "screen",
+      "endpoint": "carry_add_sub",
+      "status": "complete",
+      "n_planned": 40,
+      "ids_sha256": "9795328ccc0aa6cf6eef92ae59a1d684960fdb822a585b195c496e9f8caaeb26",
+      "recipient_forward_passes": 16404,
+      "start_unix": 1796772911.157674,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 17,
+      "end_unix": 1796773063.542795
+    },
+    {
+      "attempt": 2,
+      "trial": "C0_screen_gsm8k_dev",
+      "arm": "C0",
+      "phase": "screen",
+      "endpoint": "gsm8k_dev",
+      "status": "complete",
+      "n_planned": 40,
+      "ids_sha256": "9e4d267a5b9f70861589dfc4e53338b7fb0276970cfdc86c2e699237b4a0b270",
+      "recipient_forward_passes": 17983,
+      "start_unix": 1796773063.5448818,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 23,
+      "end_unix": 1796773228.8579688
+    },
+    {
+      "attempt": 3,
+      "trial": "C0_confirmation_carry_add_sub",
+      "arm": "C0",
+      "phase": "confirmation",
+      "endpoint": "carry_add_sub",
+      "status": "complete",
+      "n_planned": 60,
+      "ids_sha256": "7dfc254bab171715395a1e59b8ec08a3b1c4f20c1d1aabbc998dee43e466f487",
+      "recipient_forward_passes": 30179,
+      "start_unix": 1796773228.859773,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 15,
+      "end_unix": 1796773504.839363
+    },
+    {
+      "attempt": 4,
+      "trial": "C0_confirmation_gsm8k_dev",
+      "arm": "C0",
+      "phase": "confirmation",
+      "endpoint": "gsm8k_dev",
+      "status": "complete",
+      "n_planned": 60,
+      "ids_sha256": "baa6d490a0ad51299a8d988ef2e8802336664c4f9a928247e7666405a292024c",
+      "recipient_forward_passes": 25352,
+      "start_unix": 1796773504.841331,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 36,
+      "end_unix": 1796773737.785076
+    },
+    {
+      "attempt": 5,
+      "trial": "T1_screen_carry_add_sub",
+      "arm": "T1",
+      "phase": "screen",
+      "endpoint": "carry_add_sub",
+      "status": "complete",
+      "n_planned": 40,
+      "ids_sha256": "9795328ccc0aa6cf6eef92ae59a1d684960fdb822a585b195c496e9f8caaeb26",
+      "recipient_forward_passes": 19517,
+      "start_unix": 1796773779.381757,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 14,
+      "end_unix": 1796773958.642164
+    },
+    {
+      "attempt": 6,
+      "trial": "T1_screen_gsm8k_dev",
+      "arm": "T1",
+      "phase": "screen",
+      "endpoint": "gsm8k_dev",
+      "status": "complete",
+      "n_planned": 40,
+      "ids_sha256": "9e4d267a5b9f70861589dfc4e53338b7fb0276970cfdc86c2e699237b4a0b270",
+      "recipient_forward_passes": 17239,
+      "start_unix": 1796773958.644266,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 27,
+      "end_unix": 1796774117.151736
+    },
+    {
+      "attempt": 7,
+      "trial": "T1_confirmation_carry_add_sub",
+      "arm": "T1",
+      "phase": "confirmation",
+      "endpoint": "carry_add_sub",
+      "status": "complete",
+      "n_planned": 60,
+      "ids_sha256": "7dfc254bab171715395a1e59b8ec08a3b1c4f20c1d1aabbc998dee43e466f487",
+      "recipient_forward_passes": 28183,
+      "start_unix": 1796774117.1536598,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 13,
+      "end_unix": 1796774375.7034361
+    },
+    {
+      "attempt": 8,
+      "trial": "T1_confirmation_gsm8k_dev",
+      "arm": "T1",
+      "phase": "confirmation",
+      "endpoint": "gsm8k_dev",
+      "status": "complete",
+      "n_planned": 60,
+      "ids_sha256": "baa6d490a0ad51299a8d988ef2e8802336664c4f9a928247e7666405a292024c",
+      "recipient_forward_passes": 25939,
+      "start_unix": 1796774375.7054431,
+      "structure": {
+        "class": "Qwen3_5ForConditionalGeneration",
+        "module_parameter_graph_sha256": "e4f1a969527526bd51a6695adc2f20b19d035c249f88843d5c2c6b4155b525ba",
+        "runtime_params": 852985920
+      },
+      "correct": 37,
+      "end_unix": 1796774614.4868228
+    }
+  ]
+}

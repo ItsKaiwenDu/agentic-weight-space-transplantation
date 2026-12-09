@@ -1,0 +1,896 @@
+{
+  "timestamp_utc": "2026-12-08T23:37:06.296570+00:00",
+  "provenance": {
+    "session_id": "h006_astra_t1_s2",
+    "track": "T1",
+    "alpha": 0.5,
+    "donor_source": "/Users/kaiwendu/awst_replicates/h006_astra_t1_s2/models/donor",
+    "donor_tensors": [
+      "model.language_model.layers.0.linear_attn.A_log",
+      "model.language_model.layers.0.linear_attn.dt_bias",
+      "model.language_model.layers.1.linear_attn.A_log",
+      "model.language_model.layers.1.linear_attn.dt_bias",
+      "model.language_model.layers.2.linear_attn.A_log",
+      "model.language_model.layers.2.linear_attn.dt_bias",
+      "model.language_model.layers.4.linear_attn.A_log",
+      "model.language_model.layers.4.linear_attn.dt_bias",
+      "model.language_model.layers.5.linear_attn.A_log",
+      "model.language_model.layers.5.linear_attn.dt_bias",
+      "model.language_model.layers.6.linear_attn.A_log",
+      "model.language_model.layers.6.linear_attn.dt_bias",
+      "model.language_model.layers.8.linear_attn.A_log",
+      "model.language_model.layers.8.linear_attn.dt_bias",
+      "model.language_model.layers.9.linear_attn.A_log",
+      "model.language_model.layers.9.linear_attn.dt_bias",
+      "model.language_model.layers.10.linear_attn.A_log",
+      "model.language_model.layers.10.linear_attn.dt_bias",
+      "model.language_model.layers.12.linear_attn.A_log",
+      "model.language_model.layers.12.linear_attn.dt_bias",
+      "model.language_model.layers.13.linear_attn.A_log",
+      "model.language_model.layers.13.linear_attn.dt_bias",
+      "model.language_model.layers.14.linear_attn.A_log",
+      "model.language_model.layers.14.linear_attn.dt_bias",
+      "model.language_model.layers.16.linear_attn.A_log",
+      "model.language_model.layers.16.linear_attn.dt_bias",
+      "model.language_model.layers.17.linear_attn.A_log",
+      "model.language_model.layers.17.linear_attn.dt_bias",
+      "model.language_model.layers.18.linear_attn.A_log",
+      "model.language_model.layers.18.linear_attn.dt_bias",
+      "model.language_model.layers.20.linear_attn.A_log",
+      "model.language_model.layers.20.linear_attn.dt_bias",
+      "model.language_model.layers.21.linear_attn.A_log",
+      "model.language_model.layers.21.linear_attn.dt_bias",
+      "model.language_model.layers.22.linear_attn.A_log",
+      "model.language_model.layers.22.linear_attn.dt_bias"
+    ],
+    "donor_tensor_bytes_sha256": {
+      "model.language_model.layers.0.linear_attn.A_log": "4482c77a3cbbb4d1f3c777090048fa1e7abd89ac4e8055bf6a04c1596fdfb500",
+      "model.language_model.layers.0.linear_attn.dt_bias": "e636c88bee625312e5f3dc657e1ac60c1f5fbd5ef2d35ad4a82f0fc7dd7a1aa1",
+      "model.language_model.layers.1.linear_attn.A_log": "15de45458cc3ef42ee99e5d2129a2c4efaa57ea5866629a25dfed93610e7667d",
+      "model.language_model.layers.1.linear_attn.dt_bias": "18913186830b331f363326d34dd57e05d08e8bd2cc9b470d7526eb0e2ba16d87",
+      "model.language_model.layers.2.linear_attn.A_log": "781d084f073c8a3ebd3396ab099b4ac3b3bb7114d0bf212ca87169f31d27885c",
+      "model.language_model.layers.2.linear_attn.dt_bias": "e8d37a57b9c1d3bd93fda4e54bf47fdd8bb3665bc65f873610f80e72e971a308",
+      "model.language_model.layers.4.linear_attn.A_log": "b9e9efba2091a9547891ceddc5a1a22632a88e61f825cc96f70967ee67987abb",
+      "model.language_model.layers.4.linear_attn.dt_bias": "5d3727994cc196d54e30d9f2fe7650bb114d26b0d84b8e16bb997594fe9a9a47",
+      "model.language_model.layers.5.linear_attn.A_log": "aace4fd4c63edde89659d960efa011ba6827a08deac5d1fbd7862e21f203f945",
+      "model.language_model.layers.5.linear_attn.dt_bias": "6fe6c9bfd67a4d740c6f9c0b8f681a5d1b69a4d871387ae0b16f10ff495a1e46",
+      "model.language_model.layers.6.linear_attn.A_log": "0a957f0de5bee42c0d81f532eacabb48900a6add61e6b7e1bea31d2e895003f1",
+      "model.language_model.layers.6.linear_attn.dt_bias": "d37df7f14b1a187738807dc9ea9e2d44375d97fc9fe3315502d372cf091b8c5c",
+      "model.language_model.layers.8.linear_attn.A_log": "0e971bbb22a84d72515c8c96cb61a954f0420c6ae27ad86f4644c1ec36a35966",
+      "model.language_model.layers.8.linear_attn.dt_bias": "95bc686e8303ba8e14580bdd3ab59d6d0b1f7b4dafcc706470022c28c912ba56",
+      "model.language_model.layers.9.linear_attn.A_log": "094d17dcbed01395cf5326dd0cbbfa74dec1172b8634f5c453df98806294c324",
+      "model.language_model.layers.9.linear_attn.dt_bias": "200f4d92dca5291fcf29e1d3dd1060673a7259b8b44f19b12b7fd98f408226fe",
+      "model.language_model.layers.10.linear_attn.A_log": "75a0544078f374bd418970084a62edd15c3ccbf603adbc8b63af1d744858e25b",
+      "model.language_model.layers.10.linear_attn.dt_bias": "e87d3691cde8e526cf2f5a67c161948b56b925c16eb809b6afb4ce233fd89e48",
+      "model.language_model.layers.12.linear_attn.A_log": "bfd90b69aa114b4569c3aeea7fd124ba58527e3e3fa9e0814f2b07c6c72155de",
+      "model.language_model.layers.12.linear_attn.dt_bias": "43754ce38b72e2ac27c8c18c7665a342e1e4da53d3cdf4b3f7b762caac681b36",
+      "model.language_model.layers.13.linear_attn.A_log": "5dfe0d4a32753e3e28b7047a6801ea0cc631aa24f960fe91f0b5b9883e1a27b4",
+      "model.language_model.layers.13.linear_attn.dt_bias": "9c724d53b30733d09bb1751b642b040bcf5a2f5194802e76adcb537628271a37",
+      "model.language_model.layers.14.linear_attn.A_log": "8ce43753027865d5b21b2ae246552c7a2c8a3956a3fccf0644d44a9e790b39ef",
+      "model.language_model.layers.14.linear_attn.dt_bias": "e7762b937bc09ac9d9f40430e42966f6b3cd886d15684ae1dddbe76f7e7b3c57",
+      "model.language_model.layers.16.linear_attn.A_log": "ef7c814097bef4653a568631a54b636d0fe77eee189de9a1849acfcdac1ebdf7",
+      "model.language_model.layers.16.linear_attn.dt_bias": "4a92c394a658f8274ecee82f0d52dbb9b25d192bef11eca605323411c3a86b5b",
+      "model.language_model.layers.17.linear_attn.A_log": "41f02b444b27120e60a926f7ff0d3354f2082de2077a0661542a69b39f4f5a8d",
+      "model.language_model.layers.17.linear_attn.dt_bias": "1483dc36e0d4c5b3b1b1fab0d46f52d73626d919f97990f5d00a00f1ce9cdb24",
+      "model.language_model.layers.18.linear_attn.A_log": "9cc766a67e76adb514802e577dd4b970622c2c13c4901b570b41a3c21b3a2528",
+      "model.language_model.layers.18.linear_attn.dt_bias": "dc6990dad5fc85a1cfe7984150dbbf8817b3a5b49f0125fe6227920f62acdb91",
+      "model.language_model.layers.20.linear_attn.A_log": "a4399b6fd4ea455f220f0be63018baef58abf7668096c5de65a9045c4934d240",
+      "model.language_model.layers.20.linear_attn.dt_bias": "d6db6002651afad27ed117c689c4aa0b7cd31cdd161dbe2aad6bdb7494de1006",
+      "model.language_model.layers.21.linear_attn.A_log": "2ca5c3eec997d9c6512b49162a0c1c1df985bfdde74cc48dd87e0192c886ece2",
+      "model.language_model.layers.21.linear_attn.dt_bias": "ca47b78e7f36ceb1858ee14106117bbfdd0091d931f5c0ee103e0e73d0ad0056",
+      "model.language_model.layers.22.linear_attn.A_log": "0b40237234ad3b31c576f860f13afbc0351cfcd5983f82808f0b3751011bfc21",
+      "model.language_model.layers.22.linear_attn.dt_bias": "15ea3e278cf1ca2581eee255982522f7ba9094f266195b8571f060f7456f99c9"
+    },
+    "donor_bytes_accessed": 1728,
+    "donor_forward_passes": 0,
+    "recipient_dir": "/Users/kaiwendu/awst_replicates/h006_astra_t1_s2/models/recipient",
+    "formula": "L_X[h]=A_log_X[h]+log(softplus(dt_bias_X[h])); pi[h] is the donor head of identical ascending L rank in the same layer (ties by original head index); A_log_new[h]=float32(A_log_R[h]+0.5*(L_D[pi[h]]-L_R[h])).",
+    "calculation": "CPU float64 with stable sort. Only A_log is written, in its original FP32.",
+    "layers": [
+      {
+        "layer": 0,
+        "recipient_slot": "model.language_model.layers.0.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.0.linear_attn.A_log",
+          "model.language_model.layers.0.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          10,
+          3,
+          4,
+          5,
+          6,
+          15,
+          8,
+          9,
+          2,
+          11,
+          12,
+          13,
+          14,
+          7
+        ],
+        "recipient_source_sha256": "ad78e0805c16a73f70c722e837d1d342df3d9714bea32d353d976e155dd73494",
+        "recipient_dt_bias_sha256": "058cec20af625f4e3971da95b131af08db8f9ab26b1301b90c6f6401c5243388",
+        "patched_sha256": "54684d4f387b46f639ef774ed7f0b47bc1082e65b29974db20ea16a151458509",
+        "recipient_slow_quartile_log_rate_mean": -10.632428958964798,
+        "donor_slow_quartile_log_rate_mean": -10.417038597377791
+      },
+      {
+        "layer": 1,
+        "recipient_slot": "model.language_model.layers.1.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.1.linear_attn.A_log",
+          "model.language_model.layers.1.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          4,
+          2,
+          3,
+          1,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "6b98f67f72af6b686d48e04ae972dc7196de67a56acb1656adedf85ad6a9a445",
+        "recipient_dt_bias_sha256": "3c99bf6c106f2cc7afce28251be0c5f471f18a62686c9d5c80d04d98e8b3fb9a",
+        "patched_sha256": "2f17b90c68e33042622cdc5181db1ad5a8dd95d6cc5f1a1b3a720ec8bad63be8",
+        "recipient_slow_quartile_log_rate_mean": -6.8230860434360965,
+        "donor_slow_quartile_log_rate_mean": -7.3488273871526975
+      },
+      {
+        "layer": 2,
+        "recipient_slot": "model.language_model.layers.2.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.2.linear_attn.A_log",
+          "model.language_model.layers.2.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          2,
+          10,
+          4,
+          11,
+          6,
+          7,
+          8,
+          9,
+          3,
+          5,
+          12,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "a99ca626fc00b801b40180b3bec9f94375aa0cd7adc6f5945ea6bd62b4457735",
+        "recipient_dt_bias_sha256": "942709532514b148fa625457a4b23d6fb819b06c702494760f2891cc855d66c1",
+        "patched_sha256": "c487a80d7fa11f352a817da621fba139f27c26b5582d51c5ca1ef403d339ae7e",
+        "recipient_slow_quartile_log_rate_mean": -6.425677042307217,
+        "donor_slow_quartile_log_rate_mean": -6.6007932701277365
+      },
+      {
+        "layer": 4,
+        "recipient_slot": "model.language_model.layers.4.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.4.linear_attn.A_log",
+          "model.language_model.layers.4.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          2,
+          7,
+          11,
+          5,
+          4,
+          3,
+          8,
+          13,
+          10,
+          12,
+          15,
+          9,
+          14,
+          6
+        ],
+        "recipient_source_sha256": "280e3591b7b6b7fe0692fbbf60d636f2265384fe84952ddc1cc4c3d8985223b9",
+        "recipient_dt_bias_sha256": "503fc13e97f752879c8eea76750589cf0656a40b2b1a694642ba72ae3b64fccb",
+        "patched_sha256": "bd015c030654217b5a2c9227013ee5dd8b4338a3c23f3d197434580b27421d1e",
+        "recipient_slow_quartile_log_rate_mean": -6.98229034502234,
+        "donor_slow_quartile_log_rate_mean": -7.500874568234461
+      },
+      {
+        "layer": 5,
+        "recipient_slot": "model.language_model.layers.5.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.5.linear_attn.A_log",
+          "model.language_model.layers.5.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          8,
+          2,
+          1,
+          4,
+          3,
+          6,
+          7,
+          5,
+          9,
+          12,
+          11,
+          10,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "11652a04f265548e03cb0b510d3dddc7fe31ceb45f8b6634684d7b87e377b9a4",
+        "recipient_dt_bias_sha256": "ff26a071cce66e8930581452e2f5da545a3ef16ed6b149bf4a311723bd45e144",
+        "patched_sha256": "f79c192bc6f605f8f5bad1d7810718a1e8a98fd580861489d3b2df823f526802",
+        "recipient_slow_quartile_log_rate_mean": -6.244965790473229,
+        "donor_slow_quartile_log_rate_mean": -6.8267685891828425
+      },
+      {
+        "layer": 6,
+        "recipient_slot": "model.language_model.layers.6.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.6.linear_attn.A_log",
+          "model.language_model.layers.6.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          2,
+          3,
+          15,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          4
+        ],
+        "recipient_source_sha256": "e09b1aab34e374be90dc3f843caf1106b65b3f17353c36aa2535f9defd7d4441",
+        "recipient_dt_bias_sha256": "fe00217c7f198519da4e14a7d5b28fd8d0379251cde0af802421300a92fe1c72",
+        "patched_sha256": "1917a42426fa781bc267c83fa5826a5032010889c21e2daa74f9e7214e13c7c8",
+        "recipient_slow_quartile_log_rate_mean": -6.079343702309085,
+        "donor_slow_quartile_log_rate_mean": -6.431416918836036
+      },
+      {
+        "layer": 8,
+        "recipient_slot": "model.language_model.layers.8.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.8.linear_attn.A_log",
+          "model.language_model.layers.8.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          7,
+          1,
+          12,
+          6,
+          4,
+          5,
+          3,
+          0,
+          8,
+          13,
+          10,
+          11,
+          2,
+          9,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "13876faa9c6085de480e5f45506475ca258ac9d1fa6b3fff04f1d2ecf22b3f66",
+        "recipient_dt_bias_sha256": "ed18e7e867a650777b849b49ce397f92fae1af50003ebcbcd62da0e871ae10f7",
+        "patched_sha256": "1fc8b46a9c88213ca9be4117a94c9d2fc37b88651c5431e4ab51f410f0611cef",
+        "recipient_slow_quartile_log_rate_mean": -6.248959576857219,
+        "donor_slow_quartile_log_rate_mean": -6.931163520941627
+      },
+      {
+        "layer": 9,
+        "recipient_slot": "model.language_model.layers.9.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.9.linear_attn.A_log",
+          "model.language_model.layers.9.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          3,
+          2,
+          4,
+          5,
+          10,
+          15,
+          8,
+          11,
+          6,
+          9,
+          12,
+          13,
+          14,
+          7
+        ],
+        "recipient_source_sha256": "25567d3d581e54f94e55bc4a93b889559d9c57ace05d777af1e5fd45acf94295",
+        "recipient_dt_bias_sha256": "c8fc614002929ca47207f8d9a1c0d6df6161f4e7e46cba30dcb107f6d01492cf",
+        "patched_sha256": "a7a7ae6621d4088aa7e524247bdcef26decce7a934f0101014f3b7ba4cbfe0ec",
+        "recipient_slow_quartile_log_rate_mean": -6.446715331115043,
+        "donor_slow_quartile_log_rate_mean": -6.912095605072753
+      },
+      {
+        "layer": 10,
+        "recipient_slot": "model.language_model.layers.10.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.10.linear_attn.A_log",
+          "model.language_model.layers.10.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          7,
+          11,
+          2,
+          15,
+          4,
+          5,
+          8,
+          0,
+          3,
+          9,
+          1,
+          10,
+          12,
+          13,
+          6,
+          14
+        ],
+        "recipient_source_sha256": "9a3d672593b3f5754a75efb8c9b477e09ffe485e068ce126193dfde35c28f8f7",
+        "recipient_dt_bias_sha256": "1b3e8ff7bdbd185188bb28dc3190a5422501d012e51cafd5faf8d21f86512061",
+        "patched_sha256": "e91f0aff7436a5e6c794e5bca6395e4b370b24241f3703571eb67cf9317e4560",
+        "recipient_slow_quartile_log_rate_mean": -5.581032791039608,
+        "donor_slow_quartile_log_rate_mean": -5.970973952418033
+      },
+      {
+        "layer": 12,
+        "recipient_slot": "model.language_model.layers.12.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.12.linear_attn.A_log",
+          "model.language_model.layers.12.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          12,
+          1,
+          5,
+          3,
+          4,
+          0,
+          2,
+          6,
+          8,
+          9,
+          10,
+          11,
+          7,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "9d4defc1eb81850001cd0c92c99caa7155e39c763a50a84d71b80d634a6da021",
+        "recipient_dt_bias_sha256": "5d8cef5bde9f46cdcce4e487c33fa2f2e8bbdac3bca5a166ee0fb54142ecda2d",
+        "patched_sha256": "0625afade6311a782852bb21adbdcb4c7cedfbda9925bf90e42717f4a54ab0ea",
+        "recipient_slow_quartile_log_rate_mean": -6.838501657971362,
+        "donor_slow_quartile_log_rate_mean": -7.3478175407267985
+      },
+      {
+        "layer": 13,
+        "recipient_slot": "model.language_model.layers.13.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.13.linear_attn.A_log",
+          "model.language_model.layers.13.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          10,
+          1,
+          2,
+          3,
+          4,
+          13,
+          8,
+          7,
+          6,
+          9,
+          0,
+          14,
+          12,
+          11,
+          5,
+          15
+        ],
+        "recipient_source_sha256": "13f858129e2070b8205419299d39591a2148f2d573f6664ea8e9b19086b26b13",
+        "recipient_dt_bias_sha256": "a0368cef2ab75a6fba5e6509e80abaaedf47bd83a201c3a586ef337a6246efa1",
+        "patched_sha256": "b160689a2521a9db85406903d6d35d1524205a68d8d7279ca12019a12b684667",
+        "recipient_slow_quartile_log_rate_mean": -4.888162058683585,
+        "donor_slow_quartile_log_rate_mean": -5.331744997191519
+      },
+      {
+        "layer": 14,
+        "recipient_slot": "model.language_model.layers.14.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.14.linear_attn.A_log",
+          "model.language_model.layers.14.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          4,
+          3,
+          2,
+          8,
+          6,
+          7,
+          12,
+          9,
+          10,
+          11,
+          5,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "f7e51e8a5df7606167533f0fa946478a8920499de060b56b85d9f0bf7f4bcc20",
+        "recipient_dt_bias_sha256": "ec327be5bc6f761f09528dddc66a8aef6b0bfea753dbc31dc678866ee2d2a8e0",
+        "patched_sha256": "48967cab6ea4f8173804007d628734dcce9d0d98c7cc7b5cd1da4bb5c5f14ae9",
+        "recipient_slow_quartile_log_rate_mean": -6.305649387652334,
+        "donor_slow_quartile_log_rate_mean": -6.552937167011067
+      },
+      {
+        "layer": 16,
+        "recipient_slot": "model.language_model.layers.16.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.16.linear_attn.A_log",
+          "model.language_model.layers.16.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          4,
+          3,
+          2,
+          8,
+          6,
+          7,
+          15,
+          9,
+          5,
+          11,
+          12,
+          13,
+          14,
+          10
+        ],
+        "recipient_source_sha256": "ef6347f3b8c4383000fad94f82754c9d0389744bf28e2262c8c17a2d7b1b7edb",
+        "recipient_dt_bias_sha256": "43150073a3011519850a65c6a3373ee89a0fb09a2c298a8e75b22c12bafdae13",
+        "patched_sha256": "7434abb28fbe2ec9659f086362e63267b4b56a7944e30c277521ff8febc7b379",
+        "recipient_slow_quartile_log_rate_mean": -6.554437050986757,
+        "donor_slow_quartile_log_rate_mean": -6.969561685545575
+      },
+      {
+        "layer": 17,
+        "recipient_slot": "model.language_model.layers.17.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.17.linear_attn.A_log",
+          "model.language_model.layers.17.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          13,
+          2,
+          12,
+          14,
+          6,
+          7,
+          9,
+          8,
+          10,
+          11,
+          4,
+          3,
+          5,
+          15
+        ],
+        "recipient_source_sha256": "b63f4fd41f33846b5f16079772a649a6b7c3b8f16540f5b7478c4b1ea38281fb",
+        "recipient_dt_bias_sha256": "ab51aafbe0b1c8e8865d525e726ea43426b6d3e7d70314e2284f5884874be0de",
+        "patched_sha256": "530befed0a1356748e05eb85a84c4cb9d058a7a1562e8c23121c851a2e9be800",
+        "recipient_slow_quartile_log_rate_mean": -6.337741622541573,
+        "donor_slow_quartile_log_rate_mean": -6.720764427747933
+      },
+      {
+        "layer": 18,
+        "recipient_slot": "model.language_model.layers.18.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.18.linear_attn.A_log",
+          "model.language_model.layers.18.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          6,
+          7,
+          8,
+          15,
+          11,
+          12,
+          10,
+          13,
+          14,
+          5
+        ],
+        "recipient_source_sha256": "1c0e0c201309df081cbfe9a37018164714a96bc7cdf09473ed0fcfd1f515a555",
+        "recipient_dt_bias_sha256": "d8dd2668405443e3502df2447713e66aa5dd25c52ff3c96d2e2c0cad8e30abb1",
+        "patched_sha256": "4d4e5287bb2193c8f33f3cda0f72e226b0f1929c05a08af348a22cecf232ae51",
+        "recipient_slow_quartile_log_rate_mean": -6.752307341506193,
+        "donor_slow_quartile_log_rate_mean": -6.793713299476929
+      },
+      {
+        "layer": 20,
+        "recipient_slot": "model.language_model.layers.20.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.20.linear_attn.A_log",
+          "model.language_model.layers.20.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          1,
+          2,
+          5,
+          4,
+          3,
+          6,
+          7,
+          8,
+          11,
+          10,
+          9,
+          12,
+          13,
+          14,
+          15
+        ],
+        "recipient_source_sha256": "363f6671046f1606cb2c34d2d8cfb0a33f5f74608545c41294064d2af227d898",
+        "recipient_dt_bias_sha256": "8f37a0989adf2651fdccc89820088050666b1e1c158a6d0d2f8fd9637a978ffb",
+        "patched_sha256": "2d50ef9681b3826d90cb7abeb9ccd9a7c13e8565afa5b666b85fee12d72fec84",
+        "recipient_slow_quartile_log_rate_mean": -6.450268879990734,
+        "donor_slow_quartile_log_rate_mean": -6.571677017679127
+      },
+      {
+        "layer": 21,
+        "recipient_slot": "model.language_model.layers.21.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.21.linear_attn.A_log",
+          "model.language_model.layers.21.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          12,
+          1,
+          4,
+          3,
+          2,
+          10,
+          6,
+          9,
+          8,
+          7,
+          0,
+          15,
+          5,
+          14,
+          13,
+          11
+        ],
+        "recipient_source_sha256": "bfa39c8f7e8186c359a2d4ddd6acc2f39f903ea4d8ab0067f7496ea904e9513a",
+        "recipient_dt_bias_sha256": "a4bddfddca7a084d36b3ac4e4e67e06513f42a21bb730fd2fde17ba08a8b6857",
+        "patched_sha256": "bcdf2f6b2dccd018916abf415cc8b7d7a385cb3bb494408a9fd9df5178e49475",
+        "recipient_slow_quartile_log_rate_mean": -6.05516524257294,
+        "donor_slow_quartile_log_rate_mean": -6.0379563601737765
+      },
+      {
+        "layer": 22,
+        "recipient_slot": "model.language_model.layers.22.linear_attn.A_log",
+        "donor_sources": [
+          "model.language_model.layers.22.linear_attn.A_log",
+          "model.language_model.layers.22.linear_attn.dt_bias"
+        ],
+        "donor_head_for_recipient_head": [
+          0,
+          7,
+          9,
+          3,
+          4,
+          5,
+          10,
+          8,
+          1,
+          2,
+          6,
+          11,
+          12,
+          15,
+          14,
+          13
+        ],
+        "recipient_source_sha256": "2dec02d96b4a2c31333cffa07c93daadbda2d24fc441dd370c2d199fcf01985e",
+        "recipient_dt_bias_sha256": "14b0292483dfb58158c5b80e9d71fc3c28a56805b8596faa87a8b548a31a7784",
+        "patched_sha256": "6390dd2ba89e2485893d655fd83a3b09a5da7f101924d5b3221f91690cab086f",
+        "recipient_slow_quartile_log_rate_mean": -5.977970746708775,
+        "donor_slow_quartile_log_rate_mean": -6.036358506266793
+      }
+    ]
+  },
+  "invariants": {
+    "base_dir": "/Users/kaiwendu/awst_replicates/h006_astra_t1_s2/models/recipient",
+    "edited_dir": "/Users/kaiwendu/awst_replicates/h006_astra_t1_s2/outputs/.work/t1",
+    "tensor_count": 488,
+    "total_params": 873438784,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 18,
+    "changed_params": 288,
+    "changed_fraction": 3.297311789626232e-07,
+    "overall_delta_frobenius_norm": 3.461811317027527,
+    "overall_relative_frobenius_norm": 0.003677854147044572,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.layers.0.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 1.3207168411404642,
+        "base_frobenius_norm": 9.809543431474493,
+        "relative_frobenius_norm": 0.13463591352303583
+      },
+      {
+        "name": "model.language_model.layers.1.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.7362954615625998,
+        "base_frobenius_norm": 5.459848363538316,
+        "relative_frobenius_norm": 0.13485639390274848
+      },
+      {
+        "name": "model.language_model.layers.10.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.6027979611412936,
+        "base_frobenius_norm": 5.377119134515022,
+        "relative_frobenius_norm": 0.11210425993205407
+      },
+      {
+        "name": "model.language_model.layers.12.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 1.0128878168610744,
+        "base_frobenius_norm": 6.7974496883481965,
+        "relative_frobenius_norm": 0.14900997628526907
+      },
+      {
+        "name": "model.language_model.layers.13.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.6736789261764006,
+        "base_frobenius_norm": 5.433022244836719,
+        "relative_frobenius_norm": 0.12399708593437701
+      },
+      {
+        "name": "model.language_model.layers.14.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.9229591266575342,
+        "base_frobenius_norm": 5.5608226518810895,
+        "relative_frobenius_norm": 0.16597528539150944
+      },
+      {
+        "name": "model.language_model.layers.16.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.6741947227254514,
+        "base_frobenius_norm": 6.136706317619488,
+        "relative_frobenius_norm": 0.10986263442161605
+      },
+      {
+        "name": "model.language_model.layers.17.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.6928196270291768,
+        "base_frobenius_norm": 5.595420545330043,
+        "relative_frobenius_norm": 0.12381904477357047
+      },
+      {
+        "name": "model.language_model.layers.18.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 1.0009941881070157,
+        "base_frobenius_norm": 5.544702754674529,
+        "relative_frobenius_norm": 0.1805316231358147
+      },
+      {
+        "name": "model.language_model.layers.2.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.5506333497504409,
+        "base_frobenius_norm": 5.630326525364809,
+        "relative_frobenius_norm": 0.09779776488447327
+      },
+      {
+        "name": "model.language_model.layers.20.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.7471665663201819,
+        "base_frobenius_norm": 5.398769605830196,
+        "relative_frobenius_norm": 0.1383957125181463
+      },
+      {
+        "name": "model.language_model.layers.21.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.7170270919097351,
+        "base_frobenius_norm": 5.69127353783157,
+        "relative_frobenius_norm": 0.12598710765586033
+      },
+      {
+        "name": "model.language_model.layers.22.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.8293131815474651,
+        "base_frobenius_norm": 5.4127222028760915,
+        "relative_frobenius_norm": 0.1532155448707128
+      },
+      {
+        "name": "model.language_model.layers.4.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.9380112525553741,
+        "base_frobenius_norm": 5.839606626665808,
+        "relative_frobenius_norm": 0.16062918489613104
+      },
+      {
+        "name": "model.language_model.layers.5.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.7863798712860128,
+        "base_frobenius_norm": 6.881299271437476,
+        "relative_frobenius_norm": 0.1142778188052474
+      },
+      {
+        "name": "model.language_model.layers.6.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.48468493728402906,
+        "base_frobenius_norm": 4.5800335652150075,
+        "relative_frobenius_norm": 0.10582562996157338
+      },
+      {
+        "name": "model.language_model.layers.8.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.8264459827123056,
+        "base_frobenius_norm": 5.670564021830949,
+        "relative_frobenius_norm": 0.14574317114322205
+      },
+      {
+        "name": "model.language_model.layers.9.linear_attn.A_log",
+        "group": "text_linear_attn",
+        "shape": [
+          16
+        ],
+        "numel": 16,
+        "changed_elements": 16,
+        "delta_frobenius_norm": 0.7659299593444951,
+        "base_frobenius_norm": 6.950496836954721,
+        "relative_frobenius_norm": 0.11019787179416636
+      }
+    ]
+  },
+  "reversion_verified": true,
+  "reversion_changed_params": 0,
+  "byte_identical_metadata_files": [
+    "config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "chat_template.jinja",
+    "vocab.json",
+    "merges.txt",
+    "preprocessor_config.json",
+    "video_preprocessor_config.json"
+  ]
+}

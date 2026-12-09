@@ -1,0 +1,23 @@
+{
+  "session_id": "n004_neon_t2_s4",
+  "track": "T2",
+  "agent": "Gemini 4 Neon",
+  "dev_trials_used": 11,
+  "max_dev_trials": 12,
+  "donor_bytes_accessed": 112313024,
+  "toolbox_logged_donor_bytes": 73122496,
+  "final_patch_donor_bytes": 2361024,
+  "donor_forward_passes": 64,
+  "max_donor_forward_passes": 64,
+  "recipient_forward_passes": 64,
+  "recipient_eval_sequences": 1900,
+  "changed_tensor_count": 72,
+  "changed_params": 578070,
+  "total_params": 873438784,
+  "frozen_vision_tensors_verified": 153,
+  "overall_relative_frobenius_norm": 0.005730234578373717,
+  "reversion_verified": true,
+  "wall_sec": 8973.8,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null
+}

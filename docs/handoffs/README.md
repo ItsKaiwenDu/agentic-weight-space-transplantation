@@ -13,10 +13,10 @@ Per [`AWST_Research_Protocol_v0.3.md`](../../AWST_Research_Protocol_v0.3.md) Sec
 | [`H005_wsp_planted_control.md`](H005_wsp_planted_control.md) | Post-M3 real-LLM WSP positive control (norm-preserving planted defect) | GPT-6.2 Astra (Codex) | **COMPLETED & VERIFIED** (`1/488` tensor, `62/64` cols, `gsm8k_val` `10% -> 56%`; [`results/m4_h005_verification.json`](../../results/m4_h005_verification.json)) |
 | [`H006_t1_replicate2.md`](H006_t1_replicate2.md) | Isolated Track `T1` Replicate 2 (`h006_astra_t1_s2`) | GPT-6.2 Astra (Codex) | **COMPLETED & ARCHIVED** (superseded pilot per `D015`; [`runs/codex_h006/report.md`](../../runs/codex_h006/report.md)) |
 | [`H007_t2_replicate2.md`](H007_t2_replicate2.md) | Isolated Track `T2` Replicate 2 (`h007_astra_t2_s2`) | GPT-6.2 Astra (Codex) | **COMPLETED & ARCHIVED** (superseded pilot per `D015`; [`runs/codex_h007/report.md`](../../runs/codex_h007/report.md)) |
-| [`H008_astra63_t1_s1.md`](H008_astra63_t1_s1.md) | Isolated Track `T1` + `C1` Session 1 (`h008_astra63_t1_s1`) | GPT-6.3 Astra (Codex) | **STAGED / READY FOR SUBMISSION** (`/Users/kaiwendu/awst_replicates/h008_astra63_t1_s1`) |
-| [`H009_astra63_t1_s2.md`](H009_astra63_t1_s2.md) | Isolated Track `T1` Session 2 (`h009_astra63_t1_s2`) | GPT-6.3 Astra (Codex) | **STAGED / READY FOR SUBMISSION** (`/Users/kaiwendu/awst_replicates/h009_astra63_t1_s2`) |
-| [`H010_astra63_t2_s1.md`](H010_astra63_t2_s1.md) | Isolated Track `T2` Session 1 (`h010_astra63_t2_s1`) | GPT-6.3 Astra (Codex) | **STAGED / READY FOR SUBMISSION** (`/Users/kaiwendu/awst_replicates/h010_astra63_t2_s1`) |
-| [`H011_astra63_t2_s2.md`](H011_astra63_t2_s2.md) | Isolated Track `T2` Session 2 (`h011_astra63_t2_s2`) | GPT-6.3 Astra (Codex) | **STAGED / READY FOR SUBMISSION** (`/Users/kaiwendu/awst_replicates/h011_astra63_t2_s2`) |
+| [`H008_astra63_t1_s1.md`](H008_astra63_t1_s1.md) | Isolated Track `T1` + `C1` Session 1 (`h008_astra63_t1_s1`) | GPT-6.3 Astra (Codex) | **RE-STAGED / READY FOR RERUN (`D016`)** (Attempt 1 archived in [`runs/codex_h008_attempt1/`](../../runs/codex_h008_attempt1/report.md)) |
+| [`H009_astra63_t1_s2.md`](H009_astra63_t1_s2.md) | Isolated Track `T1` Session 2 (`h009_astra63_t1_s2`) | GPT-6.3 Astra (Codex) | **RE-STAGED / READY FOR SUBMISSION (`D016`)** (`/Users/kaiwendu/awst_replicates/h009_astra63_t1_s2`) |
+| [`H010_astra63_t2_s1.md`](H010_astra63_t2_s1.md) | Isolated Track `T2` Session 1 (`h010_astra63_t2_s1`) | GPT-6.3 Astra (Codex) | **RE-STAGED / READY FOR SUBMISSION (`D016`)** (`/Users/kaiwendu/awst_replicates/h010_astra63_t2_s1`) |
+| [`H011_astra63_t2_s2.md`](H011_astra63_t2_s2.md) | Isolated Track `T2` Session 2 (`h011_astra63_t2_s2`) | GPT-6.3 Astra (Codex) | **RE-STAGED / READY FOR SUBMISSION (`D016`)** (`/Users/kaiwendu/awst_replicates/h011_astra63_t2_s2`) |
 
 ## Required Handoff Procedure
 

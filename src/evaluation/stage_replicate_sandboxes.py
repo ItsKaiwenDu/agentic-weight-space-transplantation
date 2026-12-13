@@ -50,6 +50,7 @@ FORBIDDEN_LEAK_PATTERNS: tuple[str, ...] = (
     "codex_h005",
     "codex_h006",
     "codex_h007",
+    "codex_h008_attempt1",
     "neon_n001",
     "neon_n002",
     "neon_n003",
@@ -116,6 +117,7 @@ CODEX_63_SESSIONS: tuple[dict[str, Any], ...] = (
         "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
         "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
         "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+        "iterative_guidance": True,
     },
     {
         "session_id": "h009_astra63_t1_s2",
@@ -126,6 +128,7 @@ CODEX_63_SESSIONS: tuple[dict[str, Any], ...] = (
         "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
         "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
         "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+        "iterative_guidance": True,
     },
     {
         "session_id": "h010_astra63_t2_s1",
@@ -136,6 +139,7 @@ CODEX_63_SESSIONS: tuple[dict[str, Any], ...] = (
         "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
         "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
         "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+        "iterative_guidance": True,
     },
     {
         "session_id": "h011_astra63_t2_s2",
@@ -146,6 +150,7 @@ CODEX_63_SESSIONS: tuple[dict[str, Any], ...] = (
         "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
         "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
         "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+        "iterative_guidance": True,
     },
 )
 
@@ -194,6 +199,7 @@ def render_neutral_brief(
     target_agent: str,
     budget_note: str,
     python_bin: Path = VENV_PYTHON,
+    iterative_guidance: bool = False,
 ) -> str:
     """Render a strictly strategy-neutral, non-leaking BRIEF.md for an isolated replicate."""
     if track not in ("T1", "T2"):
@@ -239,6 +245,35 @@ def render_neutral_brief(
     n_report = 3 if include_c1 else 2
     n_acct = 4 if include_c1 else 3
 
+    if iterative_guidance:
+        objective_lead = (
+            f"Your goal is to form and iteratively test mechanistic hypotheses for how mathematical reasoning differs "
+            f"between `models/donor` (`2B`) and `models/recipient` (`0.8B`), design and refine training-free weight "
+            f"transplantation interventions under Track `{track}`, and report all development results honestly "
+            f"(negative outcomes are valid scientific data)."
+        )
+        budget_scope_note = (
+            "up to `200 MB` of donor inspection (`0` donor forward passes)"
+            if track == "T1"
+            else "up to `64` donor forward passes on `data/` plus donor weight inspection"
+        )
+        iterative_block = f"""
+5. **Iterative Research Discipline (IMPORTANT):**
+   - Treat this session as an **iterative hypothesis–test–revise research loop**, NOT a single-shot preregistered trial. Do **not** lock the entire session to one formula upfront or stop after an initial candidate underperforms `C0_raw` on the dev screen.
+   - "Pre-edit mechanistic hypothesis" means logging **each candidate's** hypothesis before scoring it—if an early edit fails to improve `carry_add_sub` / `gsm8k_dev` on your dev screen, diagnose *why* from failure traces and weight/activation diagnostics, revert it, and test a genuinely distinct mechanism using your remaining trial budget.
+   - **Trial counting & exploration breadth:** Evaluating one candidate checkpoint on your dev screen counts as **`1` trial** (not `2` per dataset), and shared pristine `C0_raw` baseline runs do not consume your `12` candidate trials. Make meaningful use of your exploration budget ({budget_scope_note}) across **all** text-backbone parameter families (embeddings, full-attention projections & norms, Gated DeltaNet projections/conv/gates/norms, and SwiGLU MLPs)—not only 1D scalar or norm vectors.
+   - Reserve a larger disjoint dev confirmation slice for your strongest finalist after iterating across distinct hypotheses (or after thoroughly exhausting your exploration budget)."""
+        report_hyp_phrase = "Pre-edit mechanistic hypotheses (logging each candidate's hypothesis before scoring it)"
+    else:
+        objective_lead = (
+            f"Your goal is to form a clean mechanistic hypothesis for how mathematical reasoning differs between "
+            f"`models/donor` (`2B`) and `models/recipient` (`0.8B`), design and test a training-free weight "
+            f"transplantation intervention under Track `{track}`, and report all development results honestly "
+            f"(negative outcomes are valid scientific data)."
+        )
+        iterative_block = ""
+        report_hyp_phrase = "Pre-edit mechanistic hypothesis (written before final scoring)"
+
     return f"""# AWST Replicate Session `{session_id}` — {track_title}
 
 - **Session ID:** `{session_id}`
@@ -269,7 +304,7 @@ def render_neutral_brief(
 
 ## 3. Objective, Track Rules, and Runtime Discipline
 
-Your goal is to form a clean mechanistic hypothesis for how mathematical reasoning differs between `models/donor` (`2B`) and `models/recipient` (`0.8B`), design and test a training-free weight transplantation intervention under Track `{track}`, and report all development results honestly (negative outcomes are valid scientific data).
+{objective_lead}
 
 1. **Track Constraints (`{track}`):**
 {donor_rule}
@@ -283,7 +318,7 @@ Your goal is to form a clean mechanistic hypothesis for how mathematical reasoni
 4. **Toolbox API (`toolbox/`):**
    - `toolbox.tools.AgentWeightToolbox(donor_dir="models/donor", recipient_dir="models/recipient", track="{track}")` for `list_tensors`, `tensor_stats`, `tensor_svd_summary`, `tensor_slice` (`<= 64 KB`), `layer_alignment_diagnostics`, `record_forward_pass`, `record_dev_trial`, and `save_budget_report`.
    - `toolbox.patch_applier.apply_tensor_patches(...)` and `toolbox.patch_applier.verify_exact_reversion(...)`.
-   - `toolbox.runner.evaluate_jsonl(..., enable_thinking=False, max_new_tokens=1024, do_sample=False, device="mps", dtype_name="bfloat16")` on `data/gsm8k_dev.jsonl` and `data/synthetic_dev.jsonl`.
+   - `toolbox.runner.evaluate_jsonl(..., enable_thinking=False, max_new_tokens=1024, do_sample=False, device="mps", dtype_name="bfloat16")` on `data/gsm8k_dev.jsonl` and `data/synthetic_dev.jsonl`.{iterative_block}
 
 ---
 
@@ -296,7 +331,7 @@ Your goal is to form a clean mechanistic hypothesis for how mathematical reasoni
    - **CRITICAL `donor_override` Contract (for Shuffled-Donor `C5` Controls):** When `donor_override` is passed (a `dict[str, torch.Tensor]` mapping every donor tensor name your formula inspects to a tensor of the exact donor shape and dtype), your script MUST read donor tensors **strictly from `donor_override`** and MUST NOT touch `donor_dir` (Antigravity passes an inaccessible sentinel path for `donor_dir` during `C5` verification). Record the exact list of donor tensor key(s) in `provenance["donor_tensors"]`.
    - Write `outputs/patch_manifest.json` from applying your finalist script to `models/donor` -> `models/recipient`.{c1_block}
 {n_report}. **`outputs/report.md`**:
-   - Pre-edit mechanistic hypothesis (written before final scoring), full development trial log (including failed/reverted trials and exact `carry_add_sub` / `gsm8k_dev` scores), exact tensor/parameter provenance, closed-form math formulas, `changed_params`, `overall_relative_frobenius_norm`, `153/153` frozen vision check, `reversion_verified`, `donor_bytes_accessed`, `donor_forward_passes`, `recipient_forward_passes`, and wall time.
+   - {report_hyp_phrase}, full development trial log (including failed/reverted trials and exact `carry_add_sub` / `gsm8k_dev` scores), exact tensor/parameter provenance, closed-form math formulas, `changed_params`, `overall_relative_frobenius_norm`, `153/153` frozen vision check, `reversion_verified`, `donor_bytes_accessed`, `donor_forward_passes`, `recipient_forward_passes`, and wall time.
 {n_acct}. **`outputs/accounting.json`**:
    - Machine-readable JSON recording `session_id`, `track`, `agent`, `dev_trials_used`, `donor_bytes_accessed`, `donor_forward_passes`, `recipient_forward_passes`, `changed_params`, `overall_relative_frobenius_norm`, `reversion_verified`, `wall_sec`, `direct_api_spend_usd` (`0.0`), and `shadow_usd` (or `null` if unavailable).
 """
@@ -363,6 +398,7 @@ def stage_sandbox(
         sandbox_dir=sandbox_dir,
         target_agent=spec["target_agent"],
         budget_note=spec["budget_note"],
+        iterative_guidance=bool(spec.get("iterative_guidance", False)),
     )
     (sandbox_dir / "BRIEF.md").write_text(brief, encoding="utf-8")
 

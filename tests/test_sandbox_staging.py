@@ -48,3 +48,11 @@ def test_audit_sandbox_leakage_catches_forbidden_hints(tmp_path: Path) -> None:
     hits = audit_sandbox_leakage(sb)
     assert any("layers.13.linear_attn" in h for h in hits)
     assert any("H003" in h for h in hits)
+
+
+def test_codex63_brief_includes_iterative_research_discipline(tmp_path: Path) -> None:
+    sb = stage_sandbox(CODEX_63_SESSIONS[0], tmp_path, skip_models=True)
+    brief = (sb / "BRIEF.md").read_text(encoding="utf-8")
+    assert "Iterative Research Discipline" in brief
+    assert "NOT a single-shot preregistered trial" in brief
+    assert audit_sandbox_leakage(sb, extra_forbidden=tuple(CODEX_63_SESSIONS[0]["extra_forbidden"])) == []

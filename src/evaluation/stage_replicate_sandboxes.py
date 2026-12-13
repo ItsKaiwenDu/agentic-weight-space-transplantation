@@ -48,6 +48,12 @@ FORBIDDEN_LEAK_PATTERNS: tuple[str, ...] = (
     "codex_h002",
     "codex_h003",
     "codex_h005",
+    "codex_h006",
+    "codex_h007",
+    "neon_n001",
+    "neon_n002",
+    "neon_n003",
+    "neon_n004",
 )
 
 NEON_SESSIONS: tuple[dict[str, Any], ...] = (
@@ -97,6 +103,49 @@ CODEX_SESSIONS: tuple[dict[str, Any], ...] = (
         "include_c1": False,
         "target_agent": "GPT-6.2 Astra via Codex (reasoning effort: max)",
         "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
+    },
+)
+
+CODEX_63_SESSIONS: tuple[dict[str, Any], ...] = (
+    {
+        "session_id": "h008_astra63_t1_s1",
+        "handoff_id": "H008",
+        "handoff_filename": "H008_astra63_t1_s1.md",
+        "track": "T1",
+        "include_c1": True,
+        "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
+        "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
+        "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+    },
+    {
+        "session_id": "h009_astra63_t1_s2",
+        "handoff_id": "H009",
+        "handoff_filename": "H009_astra63_t1_s2.md",
+        "track": "T1",
+        "include_c1": False,
+        "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
+        "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
+        "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+    },
+    {
+        "session_id": "h010_astra63_t2_s1",
+        "handoff_id": "H010",
+        "handoff_filename": "H010_astra63_t2_s1.md",
+        "track": "T2",
+        "include_c1": False,
+        "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
+        "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
+        "extra_forbidden": ("H006", "H007", "GPT-6.2"),
+    },
+    {
+        "session_id": "h011_astra63_t2_s2",
+        "handoff_id": "H011",
+        "handoff_filename": "H011_astra63_t2_s2.md",
+        "track": "T2",
+        "include_c1": False,
+        "target_agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
+        "budget_note": "<= $6.00 Codex shadow cap ($8/M uncached input, $0.40/M cached, $40/M output; $0.00 direct API)",
+        "extra_forbidden": ("H006", "H007", "GPT-6.2"),
     },
 )
 
@@ -253,8 +302,12 @@ Your goal is to form a clean mechanistic hypothesis for how mathematical reasoni
 """
 
 
-def audit_sandbox_leakage(sandbox_dir: Path) -> list[str]:
+def audit_sandbox_leakage(
+    sandbox_dir: Path,
+    extra_forbidden: tuple[str, ...] = (),
+) -> list[str]:
     """Scan all text files inside a staged sandbox for forbidden leak patterns."""
+    patterns = FORBIDDEN_LEAK_PATTERNS + tuple(extra_forbidden)
     hits: list[str] = []
     for path in sorted(sandbox_dir.rglob("*")):
         if not path.is_file():
@@ -268,7 +321,7 @@ def audit_sandbox_leakage(sandbox_dir: Path) -> list[str]:
         except UnicodeDecodeError:
             continue
         low = content.lower()
-        for pat in FORBIDDEN_LEAK_PATTERNS:
+        for pat in patterns:
             if pat.lower() in low:
                 hits.append(f"{path.relative_to(sandbox_dir)}: matched forbidden pattern {pat!r}")
     return hits
@@ -313,7 +366,7 @@ def stage_sandbox(
     )
     (sandbox_dir / "BRIEF.md").write_text(brief, encoding="utf-8")
 
-    leaks = audit_sandbox_leakage(sandbox_dir)
+    leaks = audit_sandbox_leakage(sandbox_dir, extra_forbidden=tuple(spec.get("extra_forbidden", ())))
     if leaks:
         raise AssertionError(f"Sandbox leakage audit failed for {sandbox_dir}: {leaks}")
     return sandbox_dir
@@ -321,10 +374,11 @@ def stage_sandbox(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--group", choices=("neon", "codex", "all"), default="all")
+    parser.add_argument("--group", choices=("neon", "codex", "codex63", "all"), default="all")
     parser.add_argument("--neon-base", default="/tmp/awst_replicates")
     parser.add_argument("--codex-base", default="/Users/kaiwendu/awst_replicates")
     parser.add_argument("--skip-models", action="store_true")
+    parser.add_argument("--write-handoffs", action="store_true")
     args = parser.parse_args()
 
     staged: list[dict[str, str]] = []
@@ -336,6 +390,20 @@ def main() -> None:
         for spec in CODEX_SESSIONS:
             path = stage_sandbox(spec, Path(args.codex_base), skip_models=args.skip_models)
             staged.append({"session_id": spec["session_id"], "track": spec["track"], "path": str(path)})
+    if args.group in ("codex63", "all"):
+        for spec in CODEX_63_SESSIONS:
+            path = stage_sandbox(spec, Path(args.codex_base), skip_models=args.skip_models)
+            entry = {"session_id": spec["session_id"], "track": spec["track"], "path": str(path)}
+            if args.write_handoffs and "handoff_filename" in spec:
+                handoff_path = ROOT / "docs" / "handoffs" / spec["handoff_filename"]
+                brief_text = (path / "BRIEF.md").read_text(encoding="utf-8")
+                header = (
+                    f"<!-- Handoff {spec['handoff_id']}: Open Codex directly in {path} "
+                    f"(NOT the git repository) and paste this brief. -->\n\n"
+                )
+                handoff_path.write_text(header + brief_text, encoding="utf-8")
+                entry["handoff"] = str(handoff_path)
+            staged.append(entry)
 
     print(json.dumps({"staged": staged, "leakage_audit": "PASSED"}, indent=2))
 

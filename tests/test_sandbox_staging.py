@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 from src.evaluation.stage_replicate_sandboxes import (
+    CODEX_63_SESSIONS,
     CODEX_SESSIONS,
     NEON_SESSIONS,
     audit_sandbox_leakage,
@@ -15,13 +16,13 @@ from src.evaluation.stage_replicate_sandboxes import (
 
 
 def test_stage_sandbox_isolation_and_toolbox_imports(tmp_path: Path) -> None:
-    for spec in (NEON_SESSIONS[0], NEON_SESSIONS[2], CODEX_SESSIONS[0]):
+    for spec in (NEON_SESSIONS[0], NEON_SESSIONS[2], CODEX_SESSIONS[0], CODEX_63_SESSIONS[0], CODEX_63_SESSIONS[2]):
         sb = stage_sandbox(spec, tmp_path, skip_models=True)
         assert (sb / "BRIEF.md").exists()
         assert (sb / "data" / "gsm8k_dev.jsonl").exists()
         assert (sb / "data" / "synthetic_dev.jsonl").exists()
         assert not (sb / "data" / "gsm8k_val.jsonl").exists()
-        assert audit_sandbox_leakage(sb) == []
+        assert audit_sandbox_leakage(sb, extra_forbidden=tuple(spec.get("extra_forbidden", ()))) == []
 
         # Verify copied toolbox imports cleanly inside the isolated sandbox
         res = subprocess.run(

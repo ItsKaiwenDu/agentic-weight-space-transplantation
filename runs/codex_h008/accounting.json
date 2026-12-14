@@ -1,0 +1,141 @@
+{
+  "session_id": "h008_astra63_t1_s1",
+  "track": "T1",
+  "agent": "Codex",
+  "target_agent_label": "GPT-6.3 Astra via Codex (brief designation)",
+  "dev_trials_used": 9,
+  "dev_trials_used_by_arm": {
+    "T1": 9,
+    "C1": 5
+  },
+  "trial_unit": "Distinct candidate checkpoints per arm. Extensions and confirmation reuse those weights. C0 is shared.",
+  "donor_bytes_accessed": 160252992,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 419073,
+  "recipient_forward_passes_scope": "Whole session, top-level forward pre-hooks for generation plus the 40 recipient-only probe calls. Per-arm counts exclude shared baseline and probes.",
+  "changed_params": 9204,
+  "overall_relative_frobenius_norm": 0.0003063898490354211,
+  "reversion_verified": true,
+  "frozen_tensors_verified": 153,
+  "total_params": 873438784,
+  "start_utc": "2026-12-13T19:40:38+00:00",
+  "end_utc": "2026-12-13T20:29:13+00:00",
+  "wall_sec": 2915.1,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null,
+  "arms": {
+    "T1": {
+      "track": "T1",
+      "candidate": "T03",
+      "dev_trials_used": 9,
+      "development_stages_including_extensions_and_confirmation": 12,
+      "donor_bytes_accessed": 160252992,
+      "donor_forward_passes": 0,
+      "recipient_forward_passes": 195416,
+      "donor_bytes_per_replay": 36864,
+      "script": "apply_t1.py",
+      "manifest": "patch_manifest.json",
+      "script_sha256": "35c0dc5b5e8ee2a0c14fb11c30cae2228ec7f896f757296fd33a62a0693e45b0",
+      "config_preserved": true,
+      "tensor_payloads_matching_screen": 488,
+      "reversion_verified": true,
+      "reverted_changed_params": 0,
+      "total_params": 873438784,
+      "tensor_count": 488,
+      "frozen_tensors_verified": 153,
+      "changed_tensor_count": 1,
+      "changed_params": 9204,
+      "overall_relative_frobenius_norm": 0.0003063898490354211
+    },
+    "C1": {
+      "track": "C1",
+      "candidate": "C01",
+      "dev_trials_used": 5,
+      "development_stages_including_extensions_and_confirmation": 8,
+      "donor_bytes_accessed": 0,
+      "donor_forward_passes": 0,
+      "recipient_forward_passes": 138313,
+      "donor_bytes_per_replay": 0,
+      "script": "apply_c1.py",
+      "manifest": "c1_patch_manifest.json",
+      "script_sha256": "a9510ac2aa1a8e60664aa4d3e7aa39e0fb3e6d884dc920550388087e76bebdbd",
+      "config_preserved": true,
+      "tensor_payloads_matching_screen": 488,
+      "reversion_verified": true,
+      "reverted_changed_params": 0,
+      "total_params": 873438784,
+      "tensor_count": 488,
+      "frozen_tensors_verified": 153,
+      "changed_tensor_count": 1,
+      "changed_params": 9216,
+      "overall_relative_frobenius_norm": 0.00040967515569155126
+    }
+  },
+  "forward_ledger": {
+    "recipient_forward_passes": {
+      "C0": 85304,
+      "T1": 195416,
+      "C1": 138313,
+      "probe": 40
+    },
+    "evaluation_items": {
+      "C0": 196,
+      "T1": 484,
+      "C1": 356
+    },
+    "generated_tokens": {
+      "C0": 85129,
+      "T1": 194982,
+      "C1": 137985
+    },
+    "summed_eval_sec": {
+      "C0": 1300.437,
+      "T1": 3287.437,
+      "C1": 2460.057
+    },
+    "runs": 44
+  },
+  "donor_byte_ledger": {
+    "T01": 886464,
+    "T02": 12654592,
+    "T03": 36864,
+    "T04": 10530816,
+    "T05": 8626176,
+    "T06": 40960,
+    "T07": 36864,
+    "T08": 77824,
+    "T09": 15790080,
+    "binding": 81920,
+    "first": 4763648,
+    "gate_compat": 2867200,
+    "geometry": 18939904,
+    "lex": 229376,
+    "mlp_geometry": 10567680,
+    "override_inputs": 36864,
+    "paired": 901824,
+    "replay_T": 36864,
+    "survey": 66810560,
+    "write_geometry": 6336512
+  },
+  "override_tests": {
+    "candidate": "T03",
+    "keys": [
+      "model.language_model.embed_tokens.weight"
+    ],
+    "input_bytes": 36864,
+    "matched_tensors": 488,
+    "identity": {
+      "sentinel_untouched": true,
+      "donor_bytes_during_apply": 0,
+      "reversion_verified": true
+    },
+    "permutation_seed": 80063,
+    "changed_between_overrides": 9166,
+    "permuted": {
+      "sentinel_untouched": true,
+      "donor_bytes_during_apply": 0,
+      "reversion_verified": true
+    }
+  },
+  "scores_file": "scores.json"
+}

@@ -1,0 +1,115 @@
+{
+  "timestamp_utc": "2026-12-13T20:12:25.364732+00:00",
+  "provenance": {
+    "session_id": "h008_astra63_t1_s1",
+    "track": "T1",
+    "candidate": "T03",
+    "method": "framing",
+    "donor_tensors": [
+      "model.language_model.embed_tokens.weight"
+    ],
+    "donor_source": "toolbox",
+    "donor_row_ranges": {
+      "model.language_model.embed_tokens.weight": [
+        [
+          2923,
+          2924
+        ],
+        [
+          8046,
+          8047
+        ],
+        [
+          14392,
+          14393
+        ],
+        [
+          9772,
+          9773
+        ],
+        [
+          47808,
+          47809
+        ],
+        [
+          6403,
+          6404
+        ],
+        [
+          5117,
+          5118
+        ],
+        [
+          49222,
+          49223
+        ],
+        [
+          11795,
+          11796
+        ]
+      ]
+    },
+    "rows": [
+      2923,
+      8046,
+      14392,
+      9772,
+      47808,
+      6403,
+      5117,
+      49222,
+      11795
+    ],
+    "token_labels": [
+      "\u0120step",
+      "Step",
+      "\u0120Step",
+      "Align",
+      "\u0120Align",
+      "align",
+      "\u0120align",
+      "\u0120vertically",
+      "\u0120vertical"
+    ],
+    "mix": 0.5,
+    "formula": "Transport the normalized layout-row Gram and jointly match the change in cross-group coupling by radial scaling.",
+    "cross_norm_ratio": 0.44188757985358035,
+    "radial_gain": 0.8490840888432607
+  },
+  "invariants": {
+    "base_dir": "/Users/kaiwendu/awst_replicates/h008_astra63_t1_s1/models/recipient",
+    "edited_dir": "/Users/kaiwendu/awst_replicates/h008_astra63_t1_s1/outputs/scratch/replayed_T1",
+    "tensor_count": 488,
+    "total_params": 873438784,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 1,
+    "changed_params": 9204,
+    "changed_fraction": 1.05376589276805e-05,
+    "overall_delta_frobenius_norm": 0.28839203688054815,
+    "overall_relative_frobenius_norm": 0.0003063898490354211,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.embed_tokens.weight",
+        "group": "embed_lm_head",
+        "shape": [
+          248320,
+          1024
+        ],
+        "numel": 254279680,
+        "changed_elements": 9204,
+        "delta_frobenius_norm": 0.28839203688054815,
+        "base_frobenius_norm": 314.08789076467116,
+        "relative_frobenius_norm": 0.0009181889699040467
+      }
+    ]
+  },
+  "reversion_verified": true,
+  "reverted_changed_params": 0,
+  "donor_bytes_accessed": 36864,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 0
+}

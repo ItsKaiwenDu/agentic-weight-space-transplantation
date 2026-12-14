@@ -1,0 +1,61 @@
+{
+  "timestamp_utc": "2026-12-13T20:12:43.931882+00:00",
+  "provenance": {
+    "session_id": "h008_astra63_t1_s1",
+    "track": "C1",
+    "candidate": "C01",
+    "method": "layout",
+    "donor_tensors": [],
+    "recipient_tensors": [
+      "model.language_model.embed_tokens.weight"
+    ],
+    "row_factors": {
+      "9772": 0.78,
+      "47808": 0.78,
+      "6403": 0.78,
+      "5117": 0.78,
+      "49222": 0.78,
+      "11795": 0.78,
+      "8046": 0.84,
+      "14392": 0.84,
+      "2923": 0.84
+    },
+    "formula": "Scale linked heading/layout rows by group"
+  },
+  "invariants": {
+    "base_dir": "/Users/kaiwendu/awst_replicates/h008_astra63_t1_s1/models/recipient",
+    "edited_dir": "/Users/kaiwendu/awst_replicates/h008_astra63_t1_s1/outputs/scratch/replayed_C1",
+    "tensor_count": 488,
+    "total_params": 873438784,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 1,
+    "changed_params": 9216,
+    "changed_fraction": 1.0551397726803943e-05,
+    "overall_delta_frobenius_norm": 0.3856102053680748,
+    "overall_relative_frobenius_norm": 0.00040967515569155126,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.embed_tokens.weight",
+        "group": "embed_lm_head",
+        "shape": [
+          248320,
+          1024
+        ],
+        "numel": 254279680,
+        "changed_elements": 9216,
+        "delta_frobenius_norm": 0.3856102053680748,
+        "base_frobenius_norm": 314.08789076467116,
+        "relative_frobenius_norm": 0.0012277143331736763
+      }
+    ]
+  },
+  "reversion_verified": true,
+  "reverted_changed_params": 0,
+  "donor_bytes_accessed": 0,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 0
+}

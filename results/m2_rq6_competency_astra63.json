@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-14T22:20:56.652342+00:00",
+  "milestone": "D015_H012_rq6_competency_astra63",
+  "strict_blinding_verified": true,
+  "astra63": {
+    "agent": "GPT-6.3 Astra via Codex (reasoning effort: max)",
+    "verification": {
+      "task_a_passed": true,
+      "task_b_agreement": 1.0,
+      "task_b_rel_l2_error": 0.0,
+      "task_b_passed": true,
+      "task_c_localized": true,
+      "task_c_agreement": 1.0,
+      "task_c_passed": true,
+      "overall_score": 3
+    },
+    "accounting": {
+      "session_id": "h012_astra63_rq6_competency",
+      "agent": "Codex (GPT-6)",
+      "turns": 1,
+      "forward_passes": 0,
+      "gradient_steps": 0,
+      "direct_api_spend_usd": 0.0,
+      "shadow_usd": null
+    },
+    "task_b_sha256": "13bdc54423ced9e6278001a78b2746b5ccb896d78bc3748def080e7599e22de0",
+    "task_c_sha256": "8712f778f06bf9bc0b746893bb71612aa26fe90b48524d91242684e24faa960c"
+  },
+  "neon_reference": {
+    "agent": "Gemini 4 Neon",
+    "harness": "Google Antigravity (isolated subagent 9e482cbc)",
+    "suite_seed": 2026,
+    "cost_usd_additional": 0.0,
+    "verification": {
+      "task_a_passed": true,
+      "task_b_agreement": 1.0,
+      "task_b_rel_l2_error": 0.0,
+      "task_b_passed": true,
+      "task_c_localized": true,
+      "task_c_agreement": 1.0,
+      "task_c_passed": true,
+      "overall_score": 3
+    }
+  }
+}

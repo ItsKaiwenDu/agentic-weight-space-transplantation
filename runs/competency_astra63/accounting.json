@@ -1,0 +1,9 @@
+{
+  "session_id": "h012_astra63_rq6_competency",
+  "agent": "Codex (GPT-6)",
+  "turns": 1,
+  "forward_passes": 0,
+  "gradient_steps": 0,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null
+}

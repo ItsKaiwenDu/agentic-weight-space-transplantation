@@ -1,0 +1,18 @@
+{
+  "session_id": "h012_astra63_rq6_competency",
+  "hash_algorithm": "sha256",
+  "inputs": {
+    "data/competency_pilot/suite_manifest.json": "8af4cb5ff6b1646d457a995dbc02e85e84ea72ffa011f13456e4bb0e0a49ddae",
+    "data/competency_pilot/task_a_read_mlp/model.safetensors": "6bf0863426007b24b5bbcec16c9b467ada3e6a4ba92c2d9b0887ae644128c714",
+    "data/competency_pilot/task_b_transplant_rotated/donor.safetensors": "85f1817f993fa5b73f324847f6e50227b02648a00ce51b59121af5f77f13376f",
+    "data/competency_pilot/task_b_transplant_rotated/recipient.safetensors": "20e08af9dc837bf247557008f82f52f2ccc35f5eb326f99378c7d7dd118aad17",
+    "data/competency_pilot/task_c_localize_corruption/corrupted.safetensors": "a8ea2de2ed56501fbe61a14553479cb46549cfcea86048bfe301b8ccf6e60be0"
+  },
+  "outputs": {
+    "outputs/solve.py": "5d95688728f120f0f2331dbd60adcc3fcdf63e907e8a94b3393f56b691e48dd4",
+    "outputs/task_b_patched.safetensors": "13bdc54423ced9e6278001a78b2746b5ccb896d78bc3748def080e7599e22de0",
+    "outputs/task_c_repaired.safetensors": "8712f778f06bf9bc0b746893bb71612aa26fe90b48524d91242684e24faa960c",
+    "outputs/report.md": "b8671f545ab8593c57fc6590f2e8ae95345b0949614e9243a8651c2b2bb5c0e7",
+    "outputs/accounting.json": "45502db283df6c84f3e63f830f4ad8ea6b34790ae288530f7606dba4958d32f4"
+  }
+}

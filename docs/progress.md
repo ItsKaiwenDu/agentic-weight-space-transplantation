@@ -388,3 +388,34 @@
     - `prose_ppl` (`10` passages): `66.06` (broken) → **`62.63` (`62.6251`)**, exact parity with pristine `C0_raw` (`62.63`).
 - **Cleanup, Storage, & Spend:** Deleted temporary `/Users/kaiwendu/awst_h012_sandbox` and `/Users/kaiwendu/awst_h013_sandbox`; `hf_cache/` remains **`18G`** (`< 30 GB` cap); `$0.00` direct API spend (`shadow_usd: null`). All pre-evaluation `GPT-6.3 Astra` (`H008`–`H013`) and `Gemini 4 Neon` (`N001`–`N004`) Codex/Antigravity experiments are now complete and verified!
 - **Next Action:** Run the unified independent evaluation pipeline across the complete balanced `8/8` matrix (`H008`–`H011`, `N001`–`N004`, plus `C1` from `H008`/`N001`): blinded `data/validation/` first, then full isolated `/Users/kaiwendu/.awst_isolated_eval/` confirmatory evaluation (`n=1,319` GSM8K, `n=100` carry, `n=100` OOD, retention, 3-seed `C5` controls, and `10,000`-resample hierarchical bootstrap).
+
+## 31. Stage A Unified Blinded Validation Across All 10 `D015` Frozen Arms, 2026-12-14
+
+- **Runner, Tests, & Artifacts:** [`src/evaluation/run_d015_validation.py`](../src/evaluation/run_d015_validation.py) · [`tests/test_d015_validation.py`](../tests/test_d015_validation.py) · [`results/d015_blinded_validation.json`](../results/d015_blinded_validation.json) · `40` manifests in `runs/manifests/d015_val_*.json` (raw JSONL logs gitignored in `runs/logs/`).
+- **Replay & Invariant Verification (`10/10` Passed):** Staged temporary `toolbox/` via `copy_toolbox(...)` and verified all 10 archived scripts (`H008_T1`, `H008_C1`, `H009_T1`, `H010_T2`, `H011_T2`, `N001_T1`, `N001_C1`, `N002_T1`, `N003_T2`, `N004_T2`): exact pinned SHA-256 on all 7 pinned arms and 2x bit-exact deterministic replay on `N001_T1`, `N001_C1`, and `N002_T1`; exact `873,438,784` total params, `153/153` frozen vision tensors, archived `changed_tensor_count`/`changed_params`/`rel_frob` parity, and exact `float64` reversion (`0` differing params), deleting each temporary checkpoint immediately after evaluation.
+- **Per-Arm Blinded Validation Scorecard (`data/validation/`: `gsm8k_val` `n=100`, `synthetic_val` `n=150` [`50`/subskill], `nothink 1024` greedy, MPS `bfloat16`):**
+
+| Arm | Track | Editor | GSM8K (`n=100`) | $\Delta$ vs `C0_raw` (95% CI, McNemar $p$) | $\Delta$ vs Track `C4` ($p$) | Carry (`n=50`) | $\Delta$ Carry vs `C0_raw` ($p$) | Mult (`n=50`) | Word (`n=50`) | Synth (`n=150`) |
+|---|---|---|---:|---|---|---:|---|---:|---:|---:|
+| `C0_raw` | Base | — | 62.0% | — | — | 40.0% | — | 68.0% | 90.0% | 66.0% |
+| `Qwen3.5-2B` | Donor | — | 82.0% | — | — | 78.0% | — | 86.0% | 100.0% | 88.0% |
+| `C4_weights` | `C4` | — | 60.0% | — | — | 40.0% | — | 58.0% | 80.0% | 59.3% |
+| `C4_act` | `C4` | — | 62.0% | — | — | 34.0% | — | 66.0% | 94.0% | 64.7% |
+| `H008_T1` | `T1` | GPT-6.3 Astra | 61.0% | `-1.0 pp [-11.0, +8.0]` (`p=1.0000`) | `+1.0 pp` (`p=1.0000`) | 46.0% | `+6.0 pp [-8.0, +20.0]` (`p=0.5811`) | 84.0% | 90.0% | 73.3% |
+| `H009_T1` | `T1` | GPT-6.3 Astra | 62.0% | `+0.0 pp [-8.0, +8.0]` (`p=1.0000`) | `+2.0 pp` (`p=0.8388`) | 30.0% | `-10.0 pp [-24.0, +4.0]` (`p=0.2668`) | 72.0% | 94.0% | 65.3% |
+| `N001_T1` | `T1` | Gemini 4 Neon | 58.0% | `-4.0 pp [-12.0, +4.0]` (`p=0.4807`) | `-2.0 pp` (`p=0.8388`) | 44.0% | `+4.0 pp [-10.0, +18.0]` (`p=0.7744`) | 74.0% | 90.0% | 69.3% |
+| `N002_T1` | `T1` | Gemini 4 Neon | 56.0% | `-6.0 pp [-17.0, +4.0]` (`p=0.3616`) | `-4.0 pp` (`p=0.5572`) | 44.0% | `+4.0 pp [-12.0, +20.0]` (`p=0.8145`) | 76.0% | 88.0% | 69.3% |
+| `H010_T2` | `T2` | GPT-6.3 Astra | 59.0% | `-3.0 pp [-12.0, +6.0]` (`p=0.6776`) | `-3.0 pp` (`p=0.6636`) | 40.0% | `+0.0 pp [-12.0, +12.0]` (`p=1.0000`) | 64.0% | 92.0% | 65.3% |
+| `H011_T2` | `T2` | GPT-6.3 Astra | 62.0% | `+0.0 pp [-8.0, +8.0]` (`p=1.0000`) | `+0.0 pp` (`p=1.0000`) | 36.0% | `-4.0 pp [-16.0, +6.0]` (`p=0.7266`) | 70.0% | 92.0% | 66.0% |
+| `N003_T2` | `T2` | Gemini 4 Neon | 64.0% | `+2.0 pp [-7.0, +10.0]` (`p=0.8238`) | `+2.0 pp` (`p=0.8318`) | 36.0% | `-4.0 pp [-16.0, +6.0]` (`p=0.7266`) | 64.0% | 92.0% | 64.0% |
+| `N004_T2` | `T2` | Gemini 4 Neon | 61.0% | `-1.0 pp [-11.0, +9.0]` (`p=1.0000`) | `-1.0 pp` (`p=1.0000`) | 44.0% | `+4.0 pp [-12.0, +20.0]` (`p=0.8145`) | 74.0% | 88.0% | 68.7% |
+| `H008_C1` | `C1` | GPT-6.3 Astra | 62.0% | `+0.0 pp [-10.0, +10.0]` (`p=1.0000`) | `+2.0 pp` (`p=0.8318`) | 52.0% | `+12.0 pp [-2.0, +26.0]` (`p=0.1796`) | 84.0% | 90.0% | 75.3% |
+| `N001_C1` | `C1` | Gemini 4 Neon | 66.0% | `+4.0 pp [-5.0, +13.0]` (`p=0.5034`) | `+6.0 pp` (`p=0.2863`) | 42.0% | `+2.0 pp [-14.0, +18.0]` (`p=1.0000`) | 70.0% | 86.0% | 66.0% |
+
+- **Unpooled Track & Editor Summaries:**
+  - **`T1_all` (`N=4`):** GSM8K mean `59.25%` (`56.0%–62.0%`, `-2.75 pp [-10.25, +4.25]` vs `C0_raw`; `-0.75 pp [-8.25, +7.00]` vs `C4_weights`); carry mean `41.00%` (`+1.00 pp [-10.00, +12.00]`); synthetic mean `69.33%` (`+3.33 pp [-1.83, +8.50]` vs `C0_raw`, `+10.00 pp [+1.83, +18.50]` vs `C4_weights`).
+  - **`T2_all` (`N=4`):** GSM8K mean `61.50%` (`59.0%–64.0%`, `-0.50 pp [-8.00, +6.50]` vs `C0_raw`; `-0.50 pp [-8.25, +7.25]` vs `C4_act`); carry mean `39.00%` (`-1.00 pp [-11.00, +8.50]`); synthetic mean `66.00%` (`+0.00 pp [-4.83, +4.83]` vs `C0_raw`, `+1.33 pp [-4.00, +6.67]` vs `C4_act`).
+  - **`C1_all` (`N=2`, donor-free):** GSM8K mean `64.00%` (`62.0%–66.0%`, `+2.00 pp [-6.50, +10.00]` vs `C0_raw`); carry mean `47.00%` (`+7.00 pp [-5.00, +19.00]`); synthetic mean `70.67%` (`+4.67 pp [-1.00, +10.33]` vs `C0_raw`, `+11.33 pp [+3.33, +19.33]` vs `C4_weights`). Notice `H008_C1` outperforms `H008_T1` on carry (`52%` vs `46%`), synthetic (`75.3%` vs `73.3%`, `p=0.0201` vs `C0_raw`), and GSM8K (`62%` vs `61%`), while `N001_C1` (`66.0%` GSM8K) outperforms `N001_T1` (`58.0%`) and `N002_T1` (`56.0%`).
+  - **Between-Editor (`GPT-6.3 Astra - Gemini 4 Neon`):** Track `T1`: `+4.50 pp [-2.00, +11.00]` GSM8K, `-6.00 pp [-17.00, +5.00]` carry, `0.00 pp [-5.00, +5.33]` synthetic; Track `T2`: `-2.00 pp [-8.50, +4.50]` GSM8K, `-2.00 pp [-12.00, +8.00]` carry, `-0.67 pp [-5.67, +4.33]` synthetic.
+- **Runtime, Storage, Isolation, & Spend:** `9,690.9 s` model eval (`2h43m48s` total wall), `106.49–109.43 tok/s`, `2369.8–2377.8 MB` peak MPS allocated, `hf_cache/` at **`18G`** (`< 30 GB` cap, zero leftover temp checkpoints), `$0.00` direct spend, `/Users/kaiwendu/.awst_isolated_eval/` untouched, `29/29` unit tests passing.
+- **Next Action:** **PAUSE** for explicit researcher approval before starting **Stage B** (full isolated confirmatory evaluation on `/Users/kaiwendu/.awst_isolated_eval/`: `n=1,319` GSM8K, `n=100` carry, `n=100` OOD, retention/perplexity, 3-seed `C5` scrambled-donor controls, `10,000`-resample hierarchical bootstrap, and `GPT-6.3 Astra` vs `Gemini 4 Neon` contrasts).

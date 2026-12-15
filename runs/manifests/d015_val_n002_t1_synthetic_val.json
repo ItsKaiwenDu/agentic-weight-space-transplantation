@@ -1,0 +1,86 @@
+{
+  "run_id": "d015_val_n002_t1_synthetic_val",
+  "timestamp_utc": "2026-12-15T01:35:23.729331+00:00",
+  "model_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/edited/_tmp_d015_n002_t1",
+  "dataset_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/data/validation/synthetic_val.jsonl",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "enable_thinking": false,
+  "max_new_tokens": 1024,
+  "do_sample": false,
+  "temperature": null,
+  "top_p": null,
+  "top_k": null,
+  "seed": null,
+  "presence_penalty": 0.0,
+  "load_sec": 0.463,
+  "eval_sec": 582.279,
+  "total_generated_tokens": 63348,
+  "tokens_per_sec": 108.79,
+  "peak_mps_allocated_mb": 2369.78,
+  "peak_rss_mb": 18416.97,
+  "metrics": {
+    "n": 150,
+    "pass_at_1": 0.6933333333333334,
+    "correct_count": 104,
+    "completion_rate": 0.8733333333333333,
+    "truncation_rate": 0.12666666666666668,
+    "repetition_loop_rate": 0.09333333333333334,
+    "invalid_parse_rate": 0.0,
+    "completed_only_accuracy": 0.7709923664122137,
+    "avg_output_tokens": 422.32,
+    "median_output_tokens": 304.0,
+    "matched_token_budget": {
+      "pass_at_1_le_256_tok": 0.30666666666666664,
+      "pass_at_1_le_512_tok": 0.64,
+      "pass_at_1_le_1024_tok": 0.6933333333333334
+    },
+    "by_subskill": {
+      "carry_add_sub": {
+        "n": 50,
+        "pass_at_1": 0.44,
+        "completion_rate": 0.82,
+        "repetition_loop_rate": 0.12,
+        "avg_output_tokens": 507.28
+      },
+      "mult_2x2_3x1": {
+        "n": 50,
+        "pass_at_1": 0.76,
+        "completion_rate": 0.82,
+        "repetition_loop_rate": 0.14,
+        "avg_output_tokens": 497.52
+      },
+      "word_2step": {
+        "n": 50,
+        "pass_at_1": 0.88,
+        "completion_rate": 0.98,
+        "repetition_loop_rate": 0.02,
+        "avg_output_tokens": 262.16
+      }
+    },
+    "by_parse_method": {
+      "boxed": {
+        "n": 131,
+        "fraction": 0.8733333333333333,
+        "correct_count": 101,
+        "pass_at_1": 0.7709923664122137,
+        "truncation_rate": 0.0
+      },
+      "final_answer_phrase": {
+        "n": 1,
+        "fraction": 0.006666666666666667,
+        "correct_count": 1,
+        "pass_at_1": 1.0,
+        "truncation_rate": 1.0
+      },
+      "last_number": {
+        "n": 18,
+        "fraction": 0.12,
+        "correct_count": 2,
+        "pass_at_1": 0.1111111111111111,
+        "truncation_rate": 1.0
+      }
+    }
+  },
+  "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/d015_val_n002_t1_synthetic_val.jsonl"
+}

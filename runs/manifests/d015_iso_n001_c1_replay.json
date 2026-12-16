@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-15T12:51:07.636614+00:00",
+  "arm_id": "N001_C1",
+  "editor": "Gemini 4 Neon",
+  "track": "C1",
+  "session": "N001",
+  "script": "runs/neon_n001/apply_c1.py",
+  "archived_manifest": "runs/neon_n001/c1_patch_manifest.json",
+  "shard_sha256": "b6d4ea2fb082f76cf3add6733f475ccfe5de3f501cc7f140025856865c6a3d7f",
+  "expected_sha256": null,
+  "det2_sha256": "b6d4ea2fb082f76cf3add6733f475ccfe5de3f501cc7f140025856865c6a3d7f",
+  "matches_expected_or_2x_deterministic": true,
+  "total_params": 873438784,
+  "frozen_tensors_verified": 153,
+  "changed_tensor_count": 12,
+  "changed_params": 11836329,
+  "overall_relative_frobenius_norm": 0.003297753026755768,
+  "reversion_verified": true,
+  "reverted_changed_params": 0,
+  "reverted_shard_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+}

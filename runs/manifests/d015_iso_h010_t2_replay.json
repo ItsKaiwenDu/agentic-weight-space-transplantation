@@ -1,0 +1,21 @@
+{
+  "timestamp_utc": "2026-12-15T07:38:36.261226+00:00",
+  "arm_id": "H010_T2",
+  "editor": "GPT-6.3 Astra",
+  "track": "T2",
+  "session": "H010",
+  "script": "runs/codex_h010/apply_t2.py",
+  "archived_manifest": "runs/codex_h010/patch_manifest.json",
+  "shard_sha256": "79d9ac4fd44a90ce4c0ff09eaece026cdeaf7be2870f66fddd6b7fd1c77bb448",
+  "expected_sha256": "79d9ac4fd44a90ce4c0ff09eaece026cdeaf7be2870f66fddd6b7fd1c77bb448",
+  "det2_sha256": null,
+  "matches_expected_or_2x_deterministic": true,
+  "total_params": 873438784,
+  "frozen_tensors_verified": 153,
+  "changed_tensor_count": 3,
+  "changed_params": 1484730,
+  "overall_relative_frobenius_norm": 0.0008598824226319641,
+  "reversion_verified": true,
+  "reverted_changed_params": 0,
+  "reverted_shard_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696"
+}

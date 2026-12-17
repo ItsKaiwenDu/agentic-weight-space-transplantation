@@ -204,6 +204,49 @@ def verify_latex_manuscript() -> list[str]:
     if env_stack:
         errors.append(f"Unclosed LaTeX environments in paper/main.tex: {env_stack}")
 
+    # 4b. Body lint guards (backticks, unescaped '&' / '_', header '$', odd '$')
+    in_body = False
+    align_depth = 0
+    align_envs = {"tabular", "tabularx", "align", "align*"}
+    for lineno, raw_line in enumerate(tex.splitlines(), start=1):
+        # Strip LaTeX % comments (preserving \%)
+        comment_free = re.split(r"(?<!\\)%", raw_line, maxsplit=1)[0]
+        if "\\begin{document}" in comment_free:
+            in_body = True
+            continue
+        if "\\end{document}" in comment_free:
+            in_body = False
+            continue
+        if not in_body:
+            continue
+
+        for m in re.finditer(r"\\(begin|end)\{([A-Za-z0-9_*]+)\}", comment_free):
+            if m.group(2) in align_envs:
+                if m.group(1) == "begin":
+                    align_depth += 1
+                else:
+                    align_depth = max(0, align_depth - 1)
+
+        if "`" in comment_free.replace("``", ""):
+            errors.append(f"Stray Markdown backtick '`' in paper/main.tex at line {lineno}")
+        if align_depth == 0 and re.search(r"(?<!\\)&", comment_free):
+            errors.append(f"Unescaped '&' outside alignment env in paper/main.tex at line {lineno}")
+
+        scrubbed = re.sub(
+            r"\\(?:codepath|codehash|url|nolinkurl|label|ref|cite[pt]?|includegraphics(?:\[[^\]]*\])?)\{[^}]*\}",
+            "",
+            comment_free,
+        )
+        scrubbed = re.sub(r"\\verb\|[^|]*\|", "", scrubbed)
+        scrubbed = re.sub(r"(?<!\\)\$[^$]*(?<!\\)\$", "", scrubbed)
+        if re.search(r"(?<!\\)_", scrubbed):
+            errors.append(f"Unescaped '_' outside math/path macro in paper/main.tex at line {lineno}")
+
+        if re.search(r"\\(?:sub)*section\*?\{", comment_free) and "$" in comment_free and "texorpdfstring" not in comment_free:
+            errors.append(f"Unwrapped math '$' in section heading in paper/main.tex at line {lineno}")
+        if len(re.findall(r"(?<!\\)\$", comment_free)) % 2 != 0:
+            errors.append(f"Unbalanced '$' math delimiter in paper/main.tex at line {lineno}")
+
     # 5. BibTeX keys resolution & underscore hygiene in notes
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib))
     cited_keys: set[str] = set()

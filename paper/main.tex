@@ -14,11 +14,10 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{caption}
 \usepackage{enumitem}
-\usepackage[hyphens]{url}
+\usepackage{xurl}
 \usepackage{seqsplit}
 \usepackage[breaklinks=true,colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
-\def\UrlBreaks{\do\/\do-\do_\do.}
 \emergencystretch=2.5em
 \captionsetup{font=small,labelfont=bf}
 \setlist[itemize]{leftmargin=1.5em,itemsep=0.22em}
@@ -190,7 +189,7 @@ Before opening any external test file, all 10 frozen arms were replayed via temp
 \end{figure}
 \FloatBarrier
 
-\subsection{Stage B Full Isolated Confirmatory Scorecard ($n=1{,}319$ GSM8K)}
+\subsection{Stage B Full Isolated Confirmatory Scorecard (\texorpdfstring{$n=1{,}319$}{n=1,319} GSM8K)}
 
 \begin{table}[htbp]
 \centering
@@ -200,7 +199,7 @@ Before opening any external test file, all 10 frozen arms were replayed via temp
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lllrrrrrrrr@{}}
 \toprule
-Arm & Track & Editor & GSM8K `1319` & $\Delta$ vs.\ \texttt{C0\_raw} (95\% CI, $p$) & Unseen `1119` & Carry `100` & OOD `100` & Ret `30` & PPL & \texttt{tok/s} \\
+Arm & Track & Editor & GSM8K (1,319) & $\Delta$ vs.\ \texttt{C0\_raw} (95\% CI, $p$) & Unseen (1,119) & Carry (100) & OOD (100) & Ret (30) & PPL & \texttt{tok/s} \\
 \midrule
 \texttt{C0\_raw} & Base & --- & 55.72\% & --- & 56.48\% & 38.0\% & 79.0\% & 70.0\% & 62.63 & 107.32 \\
 \texttt{Qwen3.5-2B} & Donor & --- & \textbf{77.56\%} & +21.83 [+19.03, +24.64] ($1.99\times 10^{-50}$) & \textbf{78.37\%} & \textbf{67.0\%} & \textbf{81.0\%} & 66.7\% & 41.02 & 62.71 \\
@@ -229,7 +228,7 @@ Table~\ref{tab:confirmatory_scorecard}, Table~\ref{tab:hier_contrasts}, Figure~\
 \item \textbf{Near-Null GSM8K Transfer Across All 8 AWST Arms ($n=1{,}319$):} Weights-only \texttt{T1} ($N=4$) averaged 54.38\% ($-$1.35 pp vs.\ \texttt{C0\_raw} 55.72\%, two-stage hierarchical 95\% CI [$-$3.15, +0.47], $p=0.1458$), +0.40 pp vs.\ \texttt{C4\_weights} (Holm $p=1.000$), and $-$0.17 pp vs.\ \texttt{C1\_all} (Holm $p=1.000$). Activation-assisted \texttt{T2} ($N=4$) averaged 55.97\% (+0.25 pp vs.\ \texttt{C0\_raw}, [$-$1.55, +2.08], $p=0.8116$), +2.37 pp vs.\ \texttt{C4\_act} ([+0.11, +4.55], uncorrected $p=0.0412$, Holm $p=0.0824$), and +1.42 pp vs.\ \texttt{C1\_all} (Holm $p=0.1562$). On the strictly unseen $n=1{,}119$ split, \texttt{T1} averaged 55.07\% ($-$1.41 pp) and \texttt{T2} averaged 56.50\% (+0.02 pp). With 94.89\%--99.94\% Connor power vs.\ \texttt{C0\_raw} (88.98\%--97.55\% vs.\ track \texttt{C4}) at Holm $\alpha=0.025$, every single arm's 95\% CI upper bound excluded +5.0 pp (highest: \texttt{N004\_T2} at +3.64 pp).
 \item \textbf{Carry Arithmetic Is Driven by Donor-Free Layout Damping:} Only \texttt{H008\_T1} improved carry arithmetic significantly (56.0\% vs.\ 38.0\%, +18.0 pp, $p=0.0039$), yet its paired donor-free \texttt{H008\_C1} achieved the identical 56.0\% (+18.0 pp, $p=0.0029$; \texttt{H008\_T1} $-$ \texttt{H008\_C1} = 0.00 pp [$-$8.0, +8.0], $p=1.0000$) by scaling the same 9 layout/heading embeddings without donor access. Across all 4 sessions, \texttt{T1} averaged 41.50\% (+3.50 pp vs.\ \texttt{C0\_raw}, $p=0.6084$; $-$3.50 pp vs.\ \texttt{C1\_all}) and \texttt{T2} averaged 34.25\% ($-$3.75 pp, $p=0.4392$).
 \item \textbf{Cross-Editor Convergence (\texttt{GPT-6.3 Astra} vs.\ \texttt{Gemini 4 Neon}):} On GSM8K ($n=1{,}319$), \texttt{Astra 6.3} and \texttt{Neon} differed by just +0.49 pp on \texttt{T1} (54.62\% vs.\ 54.13\%, hierarchical [$-$1.67, +2.65], $p=0.6612$) and $-$0.64 pp on \texttt{T2} (55.65\% vs.\ 56.29\%, [$-$3.03, +1.67], $p=0.6102$), with indistinguishable OOD and retention outcomes.
-\item \textbf{OOD & Fluency Preservation vs.\ \texttt{C3}:} Every \texttt{D015} edit---even \texttt{N003\_T2} editing 41.2M parameters---preserved prose perplexity (62.14--64.77 vs.\ 62.63) and OOD accuracy (73.0\%--82.0\% vs.\ 79.0\%), avoiding the $-$20.0 pp OOD collapse (59.0\%, $p=3.59\times 10^{-5}$) and +16.24 perplexity penalty (78.87) of unaligned \texttt{C3}.
+\item \textbf{OOD \& Fluency Preservation vs.\ \texttt{C3}:} Every \texttt{D015} edit---even \texttt{N003\_T2} editing 41.2M parameters---preserved prose perplexity (62.14--64.77 vs.\ 62.63) and OOD accuracy (73.0\%--82.0\% vs.\ 79.0\%), avoiding the $-$20.0 pp OOD collapse (59.0\%, $p=3.59\times 10^{-5}$) and +16.24 perplexity penalty (78.87) of unaligned \texttt{C3}.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -282,11 +281,11 @@ Group / Contrast & Endpoint ($n$) & Mean / Diff (pp) & Item-Cluster 95\% CI & Tw
 
 \subsection{Three-Seed \texttt{C5} Scrambled-Donor Alignment Sensitivity}
 
-Table~\ref{tab:c5_controls} reports all 24 three-seed \texttt{C5} controls (`42, 43, 44`). Across tracks, \texttt{T1} beat its paired 3-seed \texttt{C5} mean by +18.92 pp on \texttt{gsm8k\_test\_m3} ($p=0.0084$) and +25.50 pp on carry ($p=0.0002$), and \texttt{T2} beat \texttt{C5} by +14.63 pp ($p=0.0226$) and +11.33 pp ($p=0.0404$). Crucially, inspecting absolute \texttt{C5} accuracies reveals that this gap reflects \emph{alignment sensitivity} rather than capability transfer: permuting donor rows or channels destroyed coherent outputs on token-sensitive or multi-layer gate edits (\texttt{H008\_T1} \texttt{C5} 1.50\% GSM8K / 0.00\% carry; \texttt{N004\_T2} \texttt{C5} 11.83\% GSM8K / 8.33\% carry; \texttt{N001\_T1} \texttt{C5} 31.50\% / 14.33\%), whereas authentic donor weights merely avoided corrupting the recipient.
+Table~\ref{tab:c5_controls} reports all 24 three-seed \texttt{C5} controls (seeds 42, 43, 44). Across tracks, \texttt{T1} beat its paired 3-seed \texttt{C5} mean by +18.92 pp on \texttt{gsm8k\_test\_m3} ($p=0.0084$) and +25.50 pp on carry ($p=0.0002$), and \texttt{T2} beat \texttt{C5} by +14.63 pp ($p=0.0226$) and +11.33 pp ($p=0.0404$). Crucially, inspecting absolute \texttt{C5} accuracies reveals that this gap reflects \emph{alignment sensitivity} rather than capability transfer: permuting donor rows or channels destroyed coherent outputs on token-sensitive or multi-layer gate edits (\texttt{H008\_T1} \texttt{C5} 1.50\% GSM8K / 0.00\% carry; \texttt{N004\_T2} \texttt{C5} 11.83\% GSM8K / 8.33\% carry; \texttt{N001\_T1} \texttt{C5} 31.50\% / 14.33\%), whereas authentic donor weights merely avoided corrupting the recipient.
 
 \begin{table}[htbp]
 \centering
-\caption{Three-seed \texttt{C5} scrambled-donor controls (`24` checkpoints, `_InaccessibleDonor`-verified) on \texttt{gsm8k\_test\_m3} ($n=200$) and \texttt{carry\_add\_sub} ($n=100$).}
+\caption{Three-seed \texttt{C5} scrambled-donor controls (24 checkpoints, \texttt{\_InaccessibleDonor}-verified) on \texttt{gsm8k\_test\_m3} ($n=200$) and \texttt{carry\_add\_sub} ($n=100$).}
 \label{tab:c5_controls}
 \setlength{\tabcolsep}{4.5pt}
 \resizebox{\textwidth}{!}{%
@@ -332,7 +331,7 @@ Both tracks satisfied 4/7 criteria (donor alignment dependence over \texttt{C5},
 
 \subsection{Strictly Blinded Real-LLM WSP Positive Control (\texttt{H013})}
 
-To confirm that our single-session agent harness can localize and repair a genuine, uncontaminated weight defect in a full 873M-parameter LLM under strict blinding, we planted a \textbf{norm-preserving sparse defect} (65,536 \texttt{bfloat16} column sign flips, 0.0075\% of parameters; \texttt{max\_col\_norm\_diff} $= 0.0$, \texttt{frobenius\_norm\_diff} $= 0.0$, \texttt{singular\_value\_max\_diff} $= 0.0$) inside a standalone external sandbox with zero parent-repo visibility or intake metadata exposure (`D015`).
+To confirm that our single-session agent harness can localize and repair a genuine, uncontaminated weight defect in a full 873M-parameter LLM under strict blinding, we planted a \textbf{norm-preserving sparse defect} (65,536 \texttt{bfloat16} column sign flips, 0.0075\% of parameters; \texttt{max\_col\_norm\_diff} $= 0.0$, \texttt{frobenius\_norm\_diff} $= 0.0$, \texttt{singular\_value\_max\_diff} $= 0.0$) inside a standalone external sandbox with zero parent-repo visibility or intake metadata exposure (\texttt{D015}).
 
 In a single trial (\texttt{1/12} dev trials, 36,065 recipient forward passes, 937.9~s), \texttt{GPT-6.3 Astra} traced the corruption cleanly to \codepath{model.language_model.layers.16.mlp.down_proj.weight} (\textbf{1/488 exact tensor}) and recovered \textbf{64/64 exact columns} out of 3,584 (0 false positives, 0 false negatives; $\text{precision} = \text{recall} = F_1 = \text{Jaccard} = 1.0000$, exact hypergeometric $p = 7.41 \times 10^{-139}$). Applying the patch achieved \textbf{bit-exact pristine restoration}: \textbf{0 differing parameters} out of 873,438,784, primary shard SHA-256 identical to untouched \codepath{Qwen/Qwen3.5-0.8B}, 153/153 frozen vision tensors, and 0 reversion diffs. On held-out validation (Table~\ref{tab:h013}), \texttt{H013} lifted \texttt{gsm8k\_val} ($n=50$) from 10.0\% (70.0\% loops) to \textbf{50.0\%} (4.0\% loops; \textbf{+40.0 pp} [+24.0, +56.0], 22 gained / 2 lost, exact McNemar $p = 3.59 \times 10^{-5}$), lifted \texttt{carry\_add\_sub} ($n=50$) from 20.0\% to \textbf{40.0\%} (+20.0 pp [+8.0, +32.0], $p = 0.00635$), and restored prose perplexity from 66.06 to \textbf{62.63} (62.6251)---matching pristine \texttt{C0\_raw} identically on every item and passage.
 
@@ -378,8 +377,11 @@ Promising next directions include: (1) combining agentic circuit localization wi
 
 Across a balanced, dual-editor, high-power evaluation of \codepath{Qwen/Qwen3.5-2B} $\rightarrow$ \codepath{Qwen/Qwen3.5-0.8B} ($N=4$ sessions per track across \texttt{GPT-6.3 Astra} and \texttt{Gemini 4 Neon}, $n=1{,}319$ GSM8K, 24 three-seed \texttt{C5} controls), training-free AWST did not transfer mathematical reasoning. Weights-only \texttt{T1} averaged 54.38\% ($-$1.35 pp vs.\ \texttt{C0\_raw} 55.72\%) and activation-assisted \texttt{T2} averaged 55.97\% (+0.25 pp), ruling out +5.0 pp transfer on every arm at 94.9\%--99.9\% Connor power while revealing $<0.7$ pp divergence between frontier editors. Meanwhile, the sole +18.0 pp carry gain was reproduced identically without donor weights (\texttt{H008\_C1} = 56.0\%), aligned and sparse edits avoided the $-$20.0 pp OOD collapse of unaligned copying (\texttt{C3}), selective HTTP 206 reads reduced downloaded bytes 9,892.98$\times$, and our strictly blinded real-LLM positive control (\texttt{H013}) achieved 64/64 exact column localization ($F_1=1.0000$) and bit-exact pristine restoration (+40.0 pp GSM8K recovery). Together, these results delineate a sharp boundary: frontier agents can already perform surgical weight-space debugging inside real LLMs, whereas training-free cross-model reasoning transplantation remains blocked by incompatible multi-layer representations in standard ERM models.
 
+\begingroup
+\raggedright
 \bibliographystyle{plainnat}
 \bibliography{references}
+\endgroup
 
 \appendix
 

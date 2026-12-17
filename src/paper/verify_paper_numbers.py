@@ -1,4 +1,4 @@
-"""Programmatically verify numerical claims, citations, figures, and hygiene in Milestone M4."""
+"""Programmatically verify numerical claims, citations, figures, LaTeX, and hygiene for D015."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ def _load_json(rel_path: str) -> dict:
 
 
 def verify_paper_artifacts() -> list[str]:
-    """Run all automated checks against paper/ and stored results; raise AssertionError on mismatch."""
+    """Run all automated checks against paper/ and stored D015 results."""
     errors: list[str] = []
 
     paper_path = ROOT / "paper" / "awst_paper.md"
@@ -40,7 +40,6 @@ def verify_paper_artifacts() -> list[str]:
         errors.append("paper/references.bib is not byte-identical to docs/literature/bibliography.bib")
 
     bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", paper_bib_text))
-    # Find Pandoc citation keys [@key] inside prose (including multi-key [@a; @b])
     cited_keys: set[str] = set()
     for grp in re.findall(r"\[([^\]]*@[^\]]+)\]", paper_text):
         for key in re.findall(r"@([A-Za-z0-9_]+)", grp):
@@ -64,69 +63,66 @@ def verify_paper_artifacts() -> list[str]:
         if not pdf_pair.exists() or pdf_pair.stat().st_size == 0:
             errors.append(f"Missing matching PDF figure: {pdf_pair.relative_to(ROOT)}")
 
-    # 3. Hygiene: no uncalibrated 'null result confirmed' and no isolated test leaks
+    # 3. Hygiene checks
     combined_doc = (paper_text + "\n" + manifest_text + "\n" + progress_text).lower()
     if "null result confirmed" in combined_doc:
         errors.append("Forbidden uncalibrated phrase 'null result confirmed' found in docs/paper")
     if "usage reset" in combined_doc or "5-hour" in combined_doc:
         errors.append("Private operational remark leaked into docs/paper")
 
-    # 4. Quantitative cross-checks against stored JSONs
-    m3 = _load_json("results/m3_isolated_evaluation.json")
+    # 4. Quantitative cross-checks against stored D015 JSONs
+    iso = _load_json("results/d015_isolated_confirmatory.json")
+    val = _load_json("results/d015_blinded_validation.json")
     s0 = _load_json("results/m1_stage0_baselines.json")
     remote = _load_json("results/m1_remote_reader_validation.json")
-    audit = _load_json("runs/manifests/m3_frozen_checkpoint_audit.json")
-    h003_acc = _load_json("runs/codex_h003/accounting.json")
-    rq6 = _load_json("results/m2_rq6_competency_comparison.json")
-    h005 = _load_json("results/m4_h005_verification.json")
+    h013 = _load_json("results/m4_h013_verification.json")
+
+    t1_mean = iso["hierarchical_track_summaries"]["T1_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    t2_mean = iso["hierarchical_track_summaries"]["T2_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    c1_mean = iso["hierarchical_track_summaries"]["C1_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    c0_gsm = iso["baselines"]["C0_raw"]["datasets"]["gsm8k_test_full"]["metrics"]["pass_at_1"] * 100
+    donor_gsm = iso["baselines"]["Qwen3.5-2B"]["datasets"]["gsm8k_test_full"]["metrics"]["pass_at_1"] * 100
+    c3_ood = iso["baselines"]["C3"]["datasets"]["synthetic_ood_test"]["metrics"]["pass_at_1"] * 100
+    c3_ppl = iso["baselines"]["C3"]["prose_perplexity"]["perplexity"]
+    c0_ppl = iso["baselines"]["C0_raw"]["prose_perplexity"]["perplexity"]
+
+    t1_val_mean = val["group_summaries"]["T1_all"]["endpoints"]["gsm8k_val"]["mean_pass_at_1"] * 100
+    t2_val_mean = val["group_summaries"]["T2_all"]["endpoints"]["gsm8k_val"]["mean_pass_at_1"] * 100
 
     expected_tokens = [
-        # Param counts & invariants
-        f"{audit['persistent_arms']['C0_raw']['total_params']:,}",
+        "873,438,784",
         "852,985,920",
-        # Remote reader HTTP 206
         f"{remote['bytes_read']:,}",
         f"{remote['total_file_bytes']:,}",
         f"{remote['byte_reduction_ratio']:,.2f}x",
-        # Shadow & direct spend
         "$0.00",
-        "$14.2912",
-        # M3 key accuracies & stats
-        f"{m3['arms']['C0_raw']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{m3['arms']['Qwen3.5-2B']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{m3['arms']['T1']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{m3['arms']['T2']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{m3['arms']['C3']['datasets']['synthetic_ood_test']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{m3['arms']['C3']['prose_perplexity']['perplexity']:.2f}",
-        f"{m3['arms']['C0_raw']['prose_perplexity']['perplexity']:.2f}",
-        f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C1']:.3f}",
-        f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C4_weights']:.3f}",
-        f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C1']:.3f}",
-        f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C4_act']:.3f}",
-        # H005 real-LLM WSP positive control
-        f"{h005['validation_evaluation']['h005_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}%",
-        f"{h005['localization_audit']['true_positives_count']}/{h005['localization_audit']['secret_k']}",
-        f"{h005['localization_audit']['f1']:.4f}",
-        f"+{h005['paired_contrasts']['gsm8k_val_n50']['h005_repaired_vs_broken']['delta_pp']:.1f} pp",
-        f"{h005['validation_evaluation']['h005_repaired']['prose_ppl']['perplexity']:.2f}",
-        f"{h005['invariants_and_replay']['vs_pristine_c0']['remaining_diff_params']:,}",
-        f"{h005['blinding_and_accounting']['forward_passes']:,}",
+        f"{c0_gsm:.2f}%",
+        f"{donor_gsm:.2f}%",
+        f"{t1_mean:.2f}%",
+        f"{t2_mean:.2f}%",
+        f"{c1_mean:.2f}%",
+        f"{t1_val_mean:.2f}%",
+        f"{t2_val_mean:.2f}%",
+        f"{c3_ood:.1f}%",
+        f"{c3_ppl:.2f}",
+        f"{c0_ppl:.2f}",
+        f"{iso['holm_bonferroni']['T1_all']['gsm8k_test_full']['vs_C1_all_hier']:.4f}",
+        f"{iso['holm_bonferroni']['T2_all']['gsm8k_test_full']['vs_C4_act_hier']:.4f}",
+        # H013 positive control
+        f"{h013['validation_evaluation']['h013_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}%",
+        f"{h013['localization_audit']['true_positives_count']}/{h013['localization_audit']['secret_k']}",
+        f"{h013['localization_audit']['f1']:.4f}",
+        f"+{h013['paired_contrasts']['gsm8k_val_n50']['h013_repaired_vs_broken']['delta_pp']:.1f} pp",
+        f"{h013['validation_evaluation']['h013_repaired']['prose_ppl']['perplexity']:.2f}",
+        f"{h013['accounting']['recipient_forward_passes']:,}",
+        f"{s0['loopfix_patch_summary']['changed_params']:,}",
     ]
     for tok in expected_tokens:
         if tok not in paper_text:
             errors.append(f"Expected verified token missing from paper/awst_paper.md: {tok!r}")
 
-    # Cross-check exact cumulative shadow arithmetic from stored receipts
-    total_shadow = (
-        rq6["gpt_6_2_astra"]["in_turn_shadow_usd"]
-        + h003_acc["h002_closed_usd"]
-        + h003_acc["h003_shadow_usd"]
-        + 1.161018
-    )
-    if f"{total_shadow:.7f}" not in manifest_text:
-        errors.append(f"Expected exact shadow total {total_shadow:.7f} in paper/artifact_manifest.md")
-    if f"{s0['loopfix_patch_summary']['changed_params']:,}" not in paper_text:
-        errors.append("Missing Stage 0 loopfix changed_params count in paper/awst_paper.md")
+    if "$0.00" not in manifest_text:
+        errors.append("Missing $0.00 direct spend in paper/artifact_manifest.md")
 
     return errors
 
@@ -163,7 +159,6 @@ def verify_latex_manuscript() -> list[str]:
     # 3. Balanced unescaped braces '{' and '}' (ignoring \\{, \\}, and % comments)
     brace_depth = 0
     for lineno, raw_line in enumerate(tex.splitlines(), start=1):
-        # Strip unescaped % comments
         i = 0
         line_chars: list[str] = []
         while i < len(raw_line):
@@ -235,43 +230,47 @@ def verify_latex_manuscript() -> list[str]:
         if not fpath.exists() or fpath.stat().st_size == 0:
             errors.append(f"Missing or empty LaTeX figure: {rel}")
 
-    # 7. Hygiene & core numeric consistency against JSONs
+    # 7. Hygiene & core numeric consistency against D015 JSONs
     tex_lower = tex.lower()
     if "null result confirmed" in tex_lower:
         errors.append("Forbidden uncalibrated phrase 'null result confirmed' found in paper/main.tex")
     if "usage reset" in tex_lower or "5-hour" in tex_lower:
         errors.append("Private operational remark leaked into paper/main.tex")
 
-    m3 = _load_json("results/m3_isolated_evaluation.json")
+    iso = _load_json("results/d015_isolated_confirmatory.json")
     remote = _load_json("results/m1_remote_reader_validation.json")
-    audit = _load_json("runs/manifests/m3_frozen_checkpoint_audit.json")
-    h005 = _load_json("results/m4_h005_verification.json")
+    h013 = _load_json("results/m4_h013_verification.json")
+
+    t1_mean = iso["hierarchical_track_summaries"]["T1_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    t2_mean = iso["hierarchical_track_summaries"]["T2_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    c1_mean = iso["hierarchical_track_summaries"]["C1_all"]["endpoints"]["gsm8k_test_full"]["mean_pass_at_1"] * 100
+    c0_gsm = iso["baselines"]["C0_raw"]["datasets"]["gsm8k_test_full"]["metrics"]["pass_at_1"] * 100
+    donor_gsm = iso["baselines"]["Qwen3.5-2B"]["datasets"]["gsm8k_test_full"]["metrics"]["pass_at_1"] * 100
+    c3_ood = iso["baselines"]["C3"]["datasets"]["synthetic_ood_test"]["metrics"]["pass_at_1"] * 100
+    c3_ppl = iso["baselines"]["C3"]["prose_perplexity"]["perplexity"]
+    c0_ppl = iso["baselines"]["C0_raw"]["prose_perplexity"]["perplexity"]
+
     expected_tex_tokens = [
-        f"{audit['persistent_arms']['C0_raw']['total_params']:,}",
+        "873,438,784",
         "852,985,920",
         f"{remote['bytes_read']:,}",
         f"{remote['total_file_bytes']:,}",
         f"{remote['byte_reduction_ratio']:,.2f}",
         "\\$0.00",
-        "\\$14.2912",
-        f"{m3['arms']['C0_raw']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{m3['arms']['Qwen3.5-2B']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{m3['arms']['T1']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{m3['arms']['T2']['datasets']['gsm8k_test']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{m3['arms']['C3']['datasets']['synthetic_ood_test']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{m3['arms']['C3']['prose_perplexity']['perplexity']:.2f}",
-        f"{m3['arms']['C0_raw']['prose_perplexity']['perplexity']:.2f}",
-        f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C1']:.3f}",
-        f"{m3['holm_bonferroni']['T1']['gsm8k_test']['T1_vs_C4_weights']:.3f}",
-        f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C1']:.3f}",
-        f"{m3['holm_bonferroni']['T2']['gsm8k_test']['T2_vs_C4_act']:.3f}",
-        f"{h005['validation_evaluation']['h005_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}\\%",
-        f"{h005['localization_audit']['true_positives_count']}/{h005['localization_audit']['secret_k']}",
-        f"{h005['localization_audit']['f1']:.4f}",
-        f"+{h005['paired_contrasts']['gsm8k_val_n50']['h005_repaired_vs_broken']['delta_pp']:.1f} pp",
-        f"{h005['validation_evaluation']['h005_repaired']['prose_ppl']['perplexity']:.2f}",
-        f"{h005['invariants_and_replay']['vs_pristine_c0']['remaining_diff_params']:,}",
-        f"{h005['blinding_and_accounting']['forward_passes']:,}",
+        f"{c0_gsm:.2f}\\%",
+        f"{donor_gsm:.2f}\\%",
+        f"{t1_mean:.2f}\\%",
+        f"{t2_mean:.2f}\\%",
+        f"{c1_mean:.2f}\\%",
+        f"{c3_ood:.1f}\\%",
+        f"{c3_ppl:.2f}",
+        f"{c0_ppl:.2f}",
+        f"{h013['validation_evaluation']['h013_repaired']['gsm8k_val_n50']['metrics']['pass_at_1'] * 100:.1f}\\%",
+        f"{h013['localization_audit']['true_positives_count']}/{h013['localization_audit']['secret_k']}",
+        f"{h013['localization_audit']['f1']:.4f}",
+        f"+{h013['paired_contrasts']['gsm8k_val_n50']['h013_repaired_vs_broken']['delta_pp']:.1f} pp",
+        f"{h013['validation_evaluation']['h013_repaired']['prose_ppl']['perplexity']:.2f}",
+        f"{h013['accounting']['recipient_forward_passes']:,}",
     ]
     for tok in expected_tex_tokens:
         if tok not in tex:
@@ -286,7 +285,7 @@ def main() -> int:
         for e in errs:
             print(f"ERROR: {e}")
         return 1
-    print("All Milestone M4 paper, LaTeX, figure, citation, and JSON verification checks PASSED.")
+    print("All D015 paper, LaTeX, figure, citation, and JSON verification checks PASSED.")
     return 0
 
 

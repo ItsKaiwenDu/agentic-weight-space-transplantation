@@ -1,0 +1,230 @@
+{
+  "run_id": "stage2_qwen3.5_9b_micro5_nothink_bfloat16",
+  "timestamp_utc": "2026-12-19T05:43:52.916939+00:00",
+  "repo_id": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "model_path": "hf_cache/models/qwen3.5_9b",
+  "sources": {
+    "gsm8k_val": {
+      "path": "data/validation/gsm8k_val.jsonl",
+      "slice": "[:3]",
+      "ids": [
+        "gsm8k_val_0000",
+        "gsm8k_val_0001",
+        "gsm8k_val_0002"
+      ]
+    },
+    "synthetic_val": {
+      "path": "data/validation/synthetic_val.jsonl",
+      "slice": "[:2]",
+      "ids": [
+        "val_carry_add_sub_0000",
+        "val_carry_add_sub_0001"
+      ]
+    }
+  },
+  "device": "mps",
+  "dtype": "bfloat16",
+  "enable_thinking": false,
+  "max_new_tokens": 1024,
+  "do_sample": false,
+  "load_sec": 11.415,
+  "eval_sec": 136.846,
+  "total_generated_tokens": 2564,
+  "tokens_per_sec": 18.74,
+  "peak_mps_allocated_mb": 18239.78,
+  "peak_rss_mb": 568.94,
+  "numerical_health": {
+    "forward_logits_has_nan": false,
+    "forward_logits_has_inf": false,
+    "forward_logits_min": -14.6875,
+    "forward_logits_max": 36.0,
+    "zero_nans_verified": true
+  },
+  "metrics": {
+    "n": 5,
+    "pass_at_1": 0.8,
+    "correct_count": 4,
+    "completion_rate": 1.0,
+    "truncation_rate": 0.0,
+    "repetition_loop_rate": 0.2,
+    "invalid_parse_rate": 0.0,
+    "completed_only_accuracy": 0.8,
+    "avg_output_tokens": 512.8,
+    "median_output_tokens": 484.0,
+    "matched_token_budget": {
+      "pass_at_1_le_256_tok": 0.2,
+      "pass_at_1_le_512_tok": 0.4,
+      "pass_at_1_le_1024_tok": 0.8
+    },
+    "by_subskill": {
+      "carry_add_sub": {
+        "n": 2,
+        "pass_at_1": 1.0,
+        "completion_rate": 1.0,
+        "repetition_loop_rate": 0.5,
+        "avg_output_tokens": 685.0
+      },
+      "gsm8k": {
+        "n": 3,
+        "pass_at_1": 0.6666666666666666,
+        "completion_rate": 1.0,
+        "repetition_loop_rate": 0.0,
+        "avg_output_tokens": 398.0
+      }
+    },
+    "by_parse_method": {
+      "boxed": {
+        "n": 5,
+        "fraction": 1.0,
+        "correct_count": 4,
+        "pass_at_1": 0.8,
+        "truncation_rate": 0.0
+      }
+    }
+  },
+  "subset_metrics": {
+    "gsm8k_3": {
+      "n": 3,
+      "pass_at_1": 0.6666666666666666,
+      "correct_count": 2,
+      "completion_rate": 1.0,
+      "truncation_rate": 0.0,
+      "repetition_loop_rate": 0.0,
+      "invalid_parse_rate": 0.0,
+      "completed_only_accuracy": 0.6666666666666666,
+      "avg_output_tokens": 398.0,
+      "median_output_tokens": 463.0,
+      "matched_token_budget": {
+        "pass_at_1_le_256_tok": 0.3333333333333333,
+        "pass_at_1_le_512_tok": 0.6666666666666666,
+        "pass_at_1_le_1024_tok": 0.6666666666666666
+      },
+      "by_subskill": {
+        "gsm8k": {
+          "n": 3,
+          "pass_at_1": 0.6666666666666666,
+          "completion_rate": 1.0,
+          "repetition_loop_rate": 0.0,
+          "avg_output_tokens": 398.0
+        }
+      },
+      "by_parse_method": {
+        "boxed": {
+          "n": 3,
+          "fraction": 1.0,
+          "correct_count": 2,
+          "pass_at_1": 0.6666666666666666,
+          "truncation_rate": 0.0
+        }
+      }
+    },
+    "carry_add_sub_2": {
+      "n": 2,
+      "pass_at_1": 1.0,
+      "correct_count": 2,
+      "completion_rate": 1.0,
+      "truncation_rate": 0.0,
+      "repetition_loop_rate": 0.5,
+      "invalid_parse_rate": 0.0,
+      "completed_only_accuracy": 1.0,
+      "avg_output_tokens": 685.0,
+      "median_output_tokens": 685.0,
+      "matched_token_budget": {
+        "pass_at_1_le_256_tok": 0.0,
+        "pass_at_1_le_512_tok": 0.0,
+        "pass_at_1_le_1024_tok": 1.0
+      },
+      "by_subskill": {
+        "carry_add_sub": {
+          "n": 2,
+          "pass_at_1": 1.0,
+          "completion_rate": 1.0,
+          "repetition_loop_rate": 0.5,
+          "avg_output_tokens": 685.0
+        }
+      },
+      "by_parse_method": {
+        "boxed": {
+          "n": 2,
+          "fraction": 1.0,
+          "correct_count": 2,
+          "pass_at_1": 1.0,
+          "truncation_rate": 0.0
+        }
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "gsm8k_val_0000",
+      "subskill": "gsm8k",
+      "gold_answer": "5",
+      "pred_answer": "5",
+      "parse_method": "boxed",
+      "correct": true,
+      "truncated": false,
+      "repetition_loop": false,
+      "input_tokens": 95,
+      "generated_tokens": 247,
+      "latency_sec": 15.9828,
+      "response_preview": "To solve this problem, we need to determine the total duration of Gabe's playlist and then see how many times that duration fits into the 40-minute ride.\n\n**Step 1: Calculate the total length of the playlist.**\nGabe has three songs with the"
+    },
+    {
+      "id": "gsm8k_val_0001",
+      "subskill": "gsm8k",
+      "gold_answer": "400",
+      "pred_answer": "480",
+      "parse_method": "boxed",
+      "correct": false,
+      "truncated": false,
+      "repetition_loop": false,
+      "input_tokens": 121,
+      "generated_tokens": 484,
+      "latency_sec": 25.3617,
+      "response_preview": "Here is the step-by-step solution to the problem:\n\n**Step 1: Determine the total length of the race this year.**\nThe problem states that last year's race was 300 meters and this year's race is 4 times as long.\n$$ \\text{Total Distance} = 300"
+    },
+    {
+      "id": "gsm8k_val_0002",
+      "subskill": "gsm8k",
+      "gold_answer": "75",
+      "pred_answer": "75",
+      "parse_method": "boxed",
+      "correct": true,
+      "truncated": false,
+      "repetition_loop": false,
+      "input_tokens": 105,
+      "generated_tokens": 463,
+      "latency_sec": 24.2736,
+      "response_preview": "To solve this problem, we need to determine the total amount Alfred needs to save and then subtract the amount he already has to find out how much he still needs to accumulate. Finally, we will divide that remaining amount by the number of "
+    },
+    {
+      "id": "val_carry_add_sub_0000",
+      "subskill": "carry_add_sub",
+      "gold_answer": "108789",
+      "pred_answer": "108789",
+      "parse_method": "boxed",
+      "correct": true,
+      "truncated": false,
+      "repetition_loop": false,
+      "input_tokens": 52,
+      "generated_tokens": 570,
+      "latency_sec": 29.729,
+      "response_preview": "To find the exact integer value of the sum $83932 + 24857$, we will perform column addition step by step, starting from the rightmost digit (the ones place) and moving to the left.\n\n**Step 1: Add the ones digits**\n$$2 + 7 = 9$$\nWrite down *"
+    },
+    {
+      "id": "val_carry_add_sub_0001",
+      "subskill": "carry_add_sub",
+      "gold_answer": "7287",
+      "pred_answer": "7287",
+      "parse_method": "boxed",
+      "correct": true,
+      "truncated": false,
+      "repetition_loop": true,
+      "input_tokens": 50,
+      "generated_tokens": 800,
+      "latency_sec": 41.1678,
+      "response_preview": "To solve the subtraction problem $8724 - 1437$, we will perform the calculation step by step using the standard vertical subtraction method.\n\n$$\n\\begin{array}{r}\n  8724 \\\\\n- 1437 \\\\\n\\hline\n\\end{array}\n$$\n\n**Step 1: Subtract the ones column."
+    }
+  ]
+}

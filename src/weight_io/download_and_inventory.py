@@ -14,6 +14,13 @@ from src.weight_io.safetensors_reader import inspect_safetensors_header, sha256_
 
 
 PREFERRED_08B_REV = "2fc06364715b967f1860aea9cf38778875588b17"
+PREFERRED_9B_REV = "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+
+MODEL_TARGETS: dict[str, tuple[str, str | None, str, str]] = {
+    "0.8b": ("Qwen/Qwen3.5-0.8B", PREFERRED_08B_REV, "configs/models/qwen3.5_0.8b.yaml", "qwen3.5_0.8b"),
+    "2b": ("Qwen/Qwen3.5-2B", None, "configs/models/qwen3.5_2b.yaml", "qwen3.5_2b"),
+    "9b": ("Qwen/Qwen3.5-9B", PREFERRED_9B_REV, "configs/models/qwen3.5_9b.yaml", "qwen3.5_9b"),
+}
 
 
 def resolve_revision(api: HfApi, repo_id: str, preferred_rev: str | None = None) -> tuple[str, bool]:
@@ -104,26 +111,51 @@ def inventory_checkpoint(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache-dir", default="hf_cache/models")
+    parser.add_argument(
+        "--model",
+        action="append",
+        choices=["0.8b", "2b", "9b", "all"],
+        help="Model(s) to download/inventory. May be passed multiple times. Defaults to 0.8b and 2b.",
+    )
+    parser.add_argument(
+        "--inventory-only",
+        action="store_true",
+        help="Skip Hugging Face Hub download and inventory an already-downloaded local checkpoint.",
+    )
+    parser.add_argument(
+        "--revision",
+        default=None,
+        help="Explicit commit SHA override (required with --inventory-only if no preferred revision is set).",
+    )
     args = parser.parse_args()
 
-    api = HfApi()
+    selected = args.model or ["0.8b", "2b"]
+    if "all" in selected:
+        model_keys = list(MODEL_TARGETS.keys())
+    else:
+        model_keys = list(dict.fromkeys(selected))
+
+    api = None if args.inventory_only else HfApi()
     cache_root = Path(args.cache_dir).resolve()
     cache_root.mkdir(parents=True, exist_ok=True)
 
-    targets = [
-        ("Qwen/Qwen3.5-0.8B", PREFERRED_08B_REV, "configs/models/qwen3.5_0.8b.yaml", "qwen3.5_0.8b"),
-        ("Qwen/Qwen3.5-2B", None, "configs/models/qwen3.5_2b.yaml", "qwen3.5_2b"),
-    ]
-
     summary = []
-    for repo_id, pref_rev, yaml_out, slug in targets:
-        rev, used_pref = resolve_revision(api, repo_id, pref_rev)
+    for key in model_keys:
+        repo_id, pref_rev, yaml_out, slug = MODEL_TARGETS[key]
         local_dir = cache_root / slug
-        snapshot_download(
-            repo_id=repo_id,
-            revision=rev,
-            local_dir=str(local_dir),
-        )
+        if args.inventory_only:
+            rev = args.revision or pref_rev
+            if not rev:
+                raise ValueError(f"--revision is required with --inventory-only for model '{key}'")
+            used_pref = bool(pref_rev and rev == pref_rev)
+        else:
+            assert api is not None
+            rev, used_pref = resolve_revision(api, repo_id, args.revision or pref_rev)
+            snapshot_download(
+                repo_id=repo_id,
+                revision=rev,
+                local_dir=str(local_dir),
+            )
         inv = inventory_checkpoint(
             repo_id=repo_id,
             revision=rev,

@@ -1,7 +1,7 @@
 # Permissions, Checkpoints, Pricing, and Compute Audit
 
-**Last audited:** 2026-11-25  
-**Spend to date:** \$0.00 / \$200.00 hard ceiling (proposed \$20.00 pilot gate **PENDING APPROVAL**)
+**Last audited:** 2026-12-18  
+**Spend to date:** \$0.00 / \$200.00 hard ceiling (\$20.00 pilot gate approved under `D005`; Stage 2 `D017` approved at \$0.00 direct spend)
 
 ---
 
@@ -12,9 +12,9 @@
 
 | Model ID | Stage | License | Architecture & Key Verified Specs | Approx. Footprint (BF16 / Native) | Status |
 |---|---|---|---|---|---|
-| `Qwen/Qwen3.5-0.8B` | Stage 0 & 1 Recipient | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal vision-language; `24` text layers (`3:1` Gated DeltaNet + Full Attention, `full_attention_interval: 4`); `hidden_size: 1024`; `intermediate_size: 3584`; `num_attention_heads: 8`; ~0.87B params | ~1.5–1.75 GB | License clear; **download & SHA pinning pending M0 approval** |
-| `Qwen/Qwen3.5-2B` | Stage 1 Donor | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal; `24` text layers (`full_attention_interval: 4`, same depth as 0.8B); `hidden_size: 2048`; `intermediate_size: 6144`; `vocab_size: 248320`; ~2B params | ~4.25 GB | License clear; **download & SHA pinning pending M0 approval** |
-| `Qwen/Qwen3.5-9B` | Stage 2 Donor | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal; `32` text layers (`24` Gated DeltaNet + `8` Full Attention); `hidden_size: 4096`; `intermediate_size: 12288` | ~18–20 GB (verify exact shards) | License clear; **gated behind Stage 1 justification** |
+| `Qwen/Qwen3.5-0.8B` | Stage 0, 1, & 2A Recipient | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal vision-language; `24` text layers (`3:1` Gated DeltaNet + Full Attention, `full_attention_interval: 4`); `hidden_size: 1024`; `intermediate_size: 3584`; `num_attention_heads: 8`; `873,438,784` params (`tie_word_embeddings: true`) | `1.627 GiB` (1 shard) | **Pinned & verified** (`2fc06364...`) |
+| `Qwen/Qwen3.5-2B` | Stage 1 Donor & Stage 2B Recipient | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal; `24` text layers (`full_attention_interval: 4`); `hidden_size: 2048`; `intermediate_size: 6144`; `vocab_size: 248320`; `2,274,069,824` params (`tie_word_embeddings: true`) | `4.236 GiB` (1 shard) | **Pinned & verified** (`15852e8c...`) |
+| `Qwen/Qwen3.5-9B` | Stage 2A & 2B Donor | **Apache 2.0** | `Qwen3_5ForConditionalGeneration`; multimodal (`456M` vision); `32` text layers (`24` Gated DeltaNet + `8` Full Attention); `hidden_size: 4096`; `intermediate_size: 12288`; `16Q/4KV` full attn, `16K/32V` linear attn; `9,653,104,368` params (`tie_word_embeddings: false`) | `17.980 GiB` (4 shards + index) | **Pinned & verified (`D017`)** (`c2022362...`) |
 | `google/gemma-4-E2B-it` | Stage 3 Recipient | **Apache 2.0** | `Gemma4ForConditionalGeneration`; multimodal any-to-any (text/image/audio); ~2B effective params; dense + Per-Layer Embeddings (PLE); 128K context | Verify exact shards before Stage 3 | License clear; **gated behind Stage 2** |
 | `moonshotai/Kimi-K3.1-Pro` | Stage 4 Donor (Optional Stretch) | **Custom `kimi-k3.1-pro` License** | 2.8T total / 104B active MoE; 93 layers (`69` KDA + `24` Gated DSA); 896 routed + 2 shared experts (16 active); `MoonViT-V2` (401M); native MXFP4 (group 32, E8M0) for routed experts, BF16 elsewhere | ~1.56 TB across 96 shards | Research/modification permitted; commercial MaaS restrictions (>\$20M rev / attribution). **NO download; gated behind Kimi Escalation Gate** |
 
@@ -52,10 +52,9 @@ Project AWST is a non-commercial academic feasibility study operating strictly o
 |---|---|---|
 | **Host / OS** | Apple M4 Max, macOS `27.2.1` (`26B131`) | Local execution viable for `0.8B` and `2B` BF16 inference; `9B` (~18–20 GB BF16) is tight alongside OS overhead on 36 GiB unified memory. |
 | **Memory & CPU** | `38,654,705,664` bytes (**36 GiB** unified memory), **14 CPU cores** | Benchmark `0.8B` & `2B` peak memory and tok/s on a 10-problem micro-batch in M1 before full runs. |
-| **Disk Space** | `926 GiB` total, **580 GiB available** on `/` | 30 GB local cache cap for Stages 0–2 uses ~5.2% of free disk space. |
-| **Python Binaries** | `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3` (`3.14.5`), `/opt/homebrew/bin/python3.11` | `huggingface_hub 1.29.0`, `numpy 2.5.1`, `matplotlib 3.11.1`, `httpx 0.28.1` exist in Python 3.14, but **NO ML stack (`torch`, `mlx`, `transformers`, `safetensors`, `datasets`, `scipy`, `pytest`) is installed**. |
-| **Environment Action (M1)** | Pending M0 approval | Create project-local `.venv` (gitignored), checking wheel support for PyTorch MPS + `transformers>=5.2` (required for `qwen3_5`) across Python 3.11 vs 3.14. |
-| **School Cluster / Cloud GPU** | Not yet audited or authorized | Prefer local M4 Max first; \$40 cloud GPU budget remains locked unless local throughput blocks progress and researcher approves. |
+| **Disk Space** | `926 GiB` total, **580 GiB available** on `/` | Local `hf_cache/` cap raised from `30 GB` to **`45 GB`** under `D017` (`36 GB` used with `0.8B` + `2B` + `9B` + archived edited checkpoints). |
+| **Python Binaries** | `.venv` (`Python 3.11.16`, `torch 2.15.0`, `transformers 5.24.1`, `safetensors 0.8.0`, `sympy 1.14.0`, `pytest 9.2.0`) | Pinned local environment active and verified (`85/85` tests passing). |
+| **SCU Lab Workstations** | Audited 2026-12-18 (`linux.dc.engr.scu.edu`, e.g., `linux10603`): `NVIDIA RTX 3070` (`8,192 MiB` VRAM, Driver `580.178.04`, CUDA `13.0`), `i9-11900`, `62 GiB` RAM, shared NFS `~` (`25 GB` user quota), `171 GiB` free local NVMe `/tmp`, default `Python 3.9.25` | Approved under `D017` for parallel Stage 2 `0.8B` & `2B` recipient evaluations (`~/Desktop/awst` + `chmod 700 /tmp/awst_kdu` scratch; Python `3.11` `.venv` setup in Phase 2). `9B` donor runs stay on local M4 Max (`36 GiB` unified memory). |
 
 ---
 

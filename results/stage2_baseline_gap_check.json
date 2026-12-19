@@ -1,0 +1,1558 @@
+{
+  "timestamp_utc": "2026-12-19T09:54:32.718327+00:00",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "enable_thinking": false,
+  "do_sample": false,
+  "max_new_tokens": 1024,
+  "n_per_task": 30,
+  "models_evaluated": [
+    "0.8b",
+    "2b",
+    "9b"
+  ],
+  "tasks_evaluated": [
+    "gsm8k_val",
+    "carry_hard_val",
+    "mult_hard_val",
+    "word_hard_val",
+    "math_val"
+  ],
+  "task_item_counts": {
+    "gsm8k_val": 30,
+    "carry_hard_val": 30,
+    "mult_hard_val": 30,
+    "word_hard_val": 30,
+    "math_val": 30
+  },
+  "model_metadata": {
+    "0.8b": {
+      "model_key": "0.8b",
+      "display_name": "Qwen3.5-0.8B",
+      "model_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_0.8b",
+      "repo_id": "Qwen/Qwen3.5-0.8B",
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "license": "apache-2.0",
+      "total_params": 873438784
+    },
+    "2b": {
+      "model_key": "2b",
+      "display_name": "Qwen3.5-2B",
+      "model_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_2b",
+      "repo_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "license": "apache-2.0",
+      "total_params": 2274069824
+    },
+    "9b": {
+      "model_key": "9b",
+      "display_name": "Qwen3.5-9B",
+      "model_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_9b",
+      "repo_id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "license": "apache-2.0",
+      "total_params": 9653104368
+    }
+  },
+  "peak_rss_mb": 785.55,
+  "model_summary": {
+    "0.8b": {
+      "tasks_completed": 5,
+      "load_sec": 1.626,
+      "total_eval_sec": 815.825,
+      "total_generated_tokens": 89734,
+      "overall_tokens_per_sec": 109.99,
+      "peak_gpu_allocated_mb": 2369.78,
+      "peak_mps_allocated_mb": 2369.78,
+      "peak_cuda_allocated_mb": null,
+      "macro_avg_pass_at_1": 0.4667,
+      "macro_avg_truncation_rate": 0.2333
+    },
+    "2b": {
+      "tasks_completed": 5,
+      "load_sec": 2.418,
+      "total_eval_sec": 1971.606,
+      "total_generated_tokens": 102336,
+      "overall_tokens_per_sec": 51.9,
+      "peak_gpu_allocated_mb": 4793.78,
+      "peak_mps_allocated_mb": 4793.78,
+      "peak_cuda_allocated_mb": null,
+      "macro_avg_pass_at_1": 0.6533,
+      "macro_avg_truncation_rate": 0.2933
+    },
+    "9b": {
+      "tasks_completed": 5,
+      "load_sec": 15.997,
+      "total_eval_sec": 9966.952,
+      "total_generated_tokens": 98900,
+      "overall_tokens_per_sec": 9.92,
+      "peak_gpu_allocated_mb": 18279.78,
+      "peak_mps_allocated_mb": 18279.78,
+      "peak_cuda_allocated_mb": null,
+      "macro_avg_pass_at_1": 0.8333,
+      "macro_avg_truncation_rate": 0.14
+    }
+  },
+  "results": {
+    "0.8b": {
+      "gsm8k_val": {
+        "task": "gsm8k_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 16,
+        "pass_at_1": 0.5333333333333333,
+        "completion_rate": 0.9,
+        "truncation_rate": 0.1,
+        "repetition_loop_rate": 0.03333333333333333,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.5555555555555556,
+        "avg_output_tokens": 454.13,
+        "median_output_tokens": 410.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.4,
+          "pass_at_1_le_1024_tok": 0.5333333333333333
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 27,
+            "fraction": 0.9,
+            "correct_count": 15,
+            "pass_at_1": 0.5555555555555556,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 3,
+            "fraction": 0.1,
+            "correct_count": 1,
+            "pass_at_1": 0.3333333333333333,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {},
+        "total_generated_tokens": 13624,
+        "eval_sec": 123.81,
+        "tokens_per_sec": 110.04,
+        "peak_gpu_allocated_mb": 2369.78,
+        "peak_mps_allocated_mb": 2369.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_0.8b_gsm8k_val.jsonl"
+      },
+      "carry_hard_val": {
+        "task": "carry_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 2,
+        "pass_at_1": 0.06666666666666667,
+        "completion_rate": 0.6333333333333333,
+        "truncation_rate": 0.36666666666666664,
+        "repetition_loop_rate": 0.3333333333333333,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.10526315789473684,
+        "avg_output_tokens": 675.87,
+        "median_output_tokens": 591.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.06666666666666667,
+          "pass_at_1_le_1024_tok": 0.06666666666666667
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 19,
+            "fraction": 0.6333333333333333,
+            "correct_count": 2,
+            "pass_at_1": 0.10526315789473684,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 11,
+            "fraction": 0.36666666666666664,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "carry_hard": {
+            "n": 30,
+            "pass_at_1": 0.06666666666666667,
+            "completion_rate": 0.6333333333333333,
+            "repetition_loop_rate": 0.3333333333333333,
+            "avg_output_tokens": 675.8666666666667
+          }
+        },
+        "total_generated_tokens": 20276,
+        "eval_sec": 183.767,
+        "tokens_per_sec": 110.34,
+        "peak_gpu_allocated_mb": 2369.78,
+        "peak_mps_allocated_mb": 2369.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_0.8b_carry_hard_val.jsonl"
+      },
+      "mult_hard_val": {
+        "task": "mult_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 20,
+        "pass_at_1": 0.6666666666666666,
+        "completion_rate": 0.8,
+        "truncation_rate": 0.2,
+        "repetition_loop_rate": 0.1,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.8333333333333334,
+        "avg_output_tokens": 632.6,
+        "median_output_tokens": 574.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.26666666666666666,
+          "pass_at_1_le_1024_tok": 0.6666666666666666
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 24,
+            "fraction": 0.8,
+            "correct_count": 20,
+            "pass_at_1": 0.8333333333333334,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 6,
+            "fraction": 0.2,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "mult_hard": {
+            "n": 30,
+            "pass_at_1": 0.6666666666666666,
+            "completion_rate": 0.8,
+            "repetition_loop_rate": 0.1,
+            "avg_output_tokens": 632.6
+          }
+        },
+        "total_generated_tokens": 18978,
+        "eval_sec": 172.105,
+        "tokens_per_sec": 110.27,
+        "peak_gpu_allocated_mb": 2369.78,
+        "peak_mps_allocated_mb": 2369.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_0.8b_mult_hard_val.jsonl"
+      },
+      "word_hard_val": {
+        "task": "word_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 21,
+        "pass_at_1": 0.7,
+        "completion_rate": 0.9,
+        "truncation_rate": 0.1,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.7407407407407407,
+        "avg_output_tokens": 447.1,
+        "median_output_tokens": 357.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.06666666666666667,
+          "pass_at_1_le_512_tok": 0.6333333333333333,
+          "pass_at_1_le_1024_tok": 0.7
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 27,
+            "fraction": 0.9,
+            "correct_count": 20,
+            "pass_at_1": 0.7407407407407407,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 3,
+            "fraction": 0.1,
+            "correct_count": 1,
+            "pass_at_1": 0.3333333333333333,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "word_hard": {
+            "n": 30,
+            "pass_at_1": 0.7,
+            "completion_rate": 0.9,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 447.1
+          }
+        },
+        "total_generated_tokens": 13413,
+        "eval_sec": 122.136,
+        "tokens_per_sec": 109.82,
+        "peak_gpu_allocated_mb": 2369.78,
+        "peak_mps_allocated_mb": 2369.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_0.8b_word_hard_val.jsonl"
+      },
+      "math_val": {
+        "task": "math_val",
+        "grader": "symbolic",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 11,
+        "pass_at_1": 0.36666666666666664,
+        "completion_rate": 0.6,
+        "truncation_rate": 0.4,
+        "repetition_loop_rate": 0.03333333333333333,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.6111111111111112,
+        "avg_output_tokens": 781.43,
+        "median_output_tokens": 845.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.13333333333333333,
+          "pass_at_1_le_1024_tok": 0.36666666666666664
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 18,
+            "fraction": 0.6,
+            "correct_count": 11,
+            "pass_at_1": 0.6111111111111112,
+            "truncation_rate": 0.0
+          },
+          "final_answer_phrase": {
+            "n": 2,
+            "fraction": 0.06666666666666667,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          },
+          "last_number": {
+            "n": 10,
+            "fraction": 0.3333333333333333,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "Algebra": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 422.5
+          },
+          "Counting & Probability": {
+            "n": 4,
+            "pass_at_1": 0.5,
+            "completion_rate": 0.75,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 805.75
+          },
+          "Geometry": {
+            "n": 3,
+            "pass_at_1": 0.3333333333333333,
+            "completion_rate": 0.6666666666666666,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 763.0
+          },
+          "Intermediate Algebra": {
+            "n": 3,
+            "pass_at_1": 0.3333333333333333,
+            "completion_rate": 0.3333333333333333,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 897.0
+          },
+          "Number Theory": {
+            "n": 7,
+            "pass_at_1": 0.14285714285714285,
+            "completion_rate": 0.2857142857142857,
+            "repetition_loop_rate": 0.14285714285714285,
+            "avg_output_tokens": 972.4285714285714
+          },
+          "Prealgebra": {
+            "n": 5,
+            "pass_at_1": 0.2,
+            "completion_rate": 0.8,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 682.6
+          },
+          "Precalculus": {
+            "n": 4,
+            "pass_at_1": 0.25,
+            "completion_rate": 0.5,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 832.5
+          }
+        },
+        "total_generated_tokens": 23443,
+        "eval_sec": 214.007,
+        "tokens_per_sec": 109.54,
+        "peak_gpu_allocated_mb": 2369.78,
+        "peak_mps_allocated_mb": 2369.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_0.8b_math_val.jsonl"
+      }
+    },
+    "2b": {
+      "gsm8k_val": {
+        "task": "gsm8k_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 25,
+        "pass_at_1": 0.8333333333333334,
+        "completion_rate": 0.8666666666666667,
+        "truncation_rate": 0.13333333333333333,
+        "repetition_loop_rate": 0.03333333333333333,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.9230769230769231,
+        "avg_output_tokens": 546.93,
+        "median_output_tokens": 463.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.03333333333333333,
+          "pass_at_1_le_512_tok": 0.5666666666666667,
+          "pass_at_1_le_1024_tok": 0.8333333333333334
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 26,
+            "fraction": 0.8666666666666667,
+            "correct_count": 24,
+            "pass_at_1": 0.9230769230769231,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 4,
+            "fraction": 0.13333333333333333,
+            "correct_count": 1,
+            "pass_at_1": 0.25,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {},
+        "total_generated_tokens": 16408,
+        "eval_sec": 251.752,
+        "tokens_per_sec": 65.18,
+        "peak_gpu_allocated_mb": 4793.78,
+        "peak_mps_allocated_mb": 4793.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_gsm8k_val.jsonl"
+      },
+      "carry_hard_val": {
+        "task": "carry_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 7,
+        "pass_at_1": 0.23333333333333334,
+        "completion_rate": 0.4,
+        "truncation_rate": 0.6,
+        "repetition_loop_rate": 0.1,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.5833333333333334,
+        "avg_output_tokens": 877.4,
+        "median_output_tokens": 1024.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.1,
+          "pass_at_1_le_1024_tok": 0.23333333333333334
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 12,
+            "fraction": 0.4,
+            "correct_count": 7,
+            "pass_at_1": 0.5833333333333334,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 18,
+            "fraction": 0.6,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "carry_hard": {
+            "n": 30,
+            "pass_at_1": 0.23333333333333334,
+            "completion_rate": 0.4,
+            "repetition_loop_rate": 0.1,
+            "avg_output_tokens": 877.4
+          }
+        },
+        "total_generated_tokens": 26322,
+        "eval_sec": 414.132,
+        "tokens_per_sec": 63.56,
+        "peak_gpu_allocated_mb": 4793.78,
+        "peak_mps_allocated_mb": 4793.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_carry_hard_val.jsonl"
+      },
+      "mult_hard_val": {
+        "task": "mult_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 24,
+        "pass_at_1": 0.8,
+        "completion_rate": 0.7333333333333333,
+        "truncation_rate": 0.26666666666666666,
+        "repetition_loop_rate": 0.23333333333333334,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 740.57,
+        "median_output_tokens": 685.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.13333333333333333,
+          "pass_at_1_le_1024_tok": 0.8
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 22,
+            "fraction": 0.7333333333333333,
+            "correct_count": 22,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 8,
+            "fraction": 0.26666666666666666,
+            "correct_count": 2,
+            "pass_at_1": 0.25,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "mult_hard": {
+            "n": 30,
+            "pass_at_1": 0.8,
+            "completion_rate": 0.7333333333333333,
+            "repetition_loop_rate": 0.23333333333333334,
+            "avg_output_tokens": 740.5666666666667
+          }
+        },
+        "total_generated_tokens": 22217,
+        "eval_sec": 357.272,
+        "tokens_per_sec": 62.19,
+        "peak_gpu_allocated_mb": 4793.78,
+        "peak_mps_allocated_mb": 4793.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_mult_hard_val.jsonl"
+      },
+      "word_hard_val": {
+        "task": "word_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 24,
+        "pass_at_1": 0.8,
+        "completion_rate": 1.0,
+        "truncation_rate": 0.0,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.8,
+        "avg_output_tokens": 429.73,
+        "median_output_tokens": 419.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.03333333333333333,
+          "pass_at_1_le_512_tok": 0.6333333333333333,
+          "pass_at_1_le_1024_tok": 0.8
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 30,
+            "fraction": 1.0,
+            "correct_count": 24,
+            "pass_at_1": 0.8,
+            "truncation_rate": 0.0
+          }
+        },
+        "by_subskill": {
+          "word_hard": {
+            "n": 30,
+            "pass_at_1": 0.8,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 429.73333333333335
+          }
+        },
+        "total_generated_tokens": 12892,
+        "eval_sec": 280.292,
+        "tokens_per_sec": 45.99,
+        "peak_gpu_allocated_mb": 4793.78,
+        "peak_mps_allocated_mb": 4793.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_word_hard_val.jsonl"
+      },
+      "math_val": {
+        "task": "math_val",
+        "grader": "symbolic",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 18,
+        "pass_at_1": 0.6,
+        "completion_rate": 0.5333333333333333,
+        "truncation_rate": 0.4666666666666667,
+        "repetition_loop_rate": 0.06666666666666667,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 816.57,
+        "median_output_tokens": 953.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.16666666666666666,
+          "pass_at_1_le_1024_tok": 0.6
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 16,
+            "fraction": 0.5333333333333333,
+            "correct_count": 16,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 14,
+            "fraction": 0.4666666666666667,
+            "correct_count": 2,
+            "pass_at_1": 0.14285714285714285,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "Algebra": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 421.0
+          },
+          "Counting & Probability": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 802.25
+          },
+          "Geometry": {
+            "n": 3,
+            "pass_at_1": 0.3333333333333333,
+            "completion_rate": 0.3333333333333333,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 795.3333333333334
+          },
+          "Intermediate Algebra": {
+            "n": 3,
+            "pass_at_1": 0.6666666666666666,
+            "completion_rate": 0.6666666666666666,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 889.6666666666666
+          },
+          "Number Theory": {
+            "n": 7,
+            "pass_at_1": 0.2857142857142857,
+            "completion_rate": 0.14285714285714285,
+            "repetition_loop_rate": 0.14285714285714285,
+            "avg_output_tokens": 1000.4285714285714
+          },
+          "Prealgebra": {
+            "n": 5,
+            "pass_at_1": 0.6,
+            "completion_rate": 0.6,
+            "repetition_loop_rate": 0.2,
+            "avg_output_tokens": 761.4
+          },
+          "Precalculus": {
+            "n": 4,
+            "pass_at_1": 0.5,
+            "completion_rate": 0.25,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 934.75
+          }
+        },
+        "total_generated_tokens": 24497,
+        "eval_sec": 668.158,
+        "tokens_per_sec": 36.66,
+        "peak_gpu_allocated_mb": 4793.78,
+        "peak_mps_allocated_mb": 4793.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_math_val.jsonl"
+      }
+    },
+    "9b": {
+      "gsm8k_val": {
+        "task": "gsm8k_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 28,
+        "pass_at_1": 0.9333333333333333,
+        "completion_rate": 0.9666666666666667,
+        "truncation_rate": 0.03333333333333333,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.9310344827586207,
+        "avg_output_tokens": 473.8,
+        "median_output_tokens": 447.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.06666666666666667,
+          "pass_at_1_le_512_tok": 0.6666666666666666,
+          "pass_at_1_le_1024_tok": 0.9333333333333333
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 29,
+            "fraction": 0.9666666666666667,
+            "correct_count": 27,
+            "pass_at_1": 0.9310344827586207,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 1,
+            "fraction": 0.03333333333333333,
+            "correct_count": 1,
+            "pass_at_1": 1.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {},
+        "total_generated_tokens": 14214,
+        "eval_sec": 1441.82,
+        "tokens_per_sec": 9.86,
+        "peak_gpu_allocated_mb": 18241.78,
+        "peak_mps_allocated_mb": 18241.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_gsm8k_val.jsonl"
+      },
+      "carry_hard_val": {
+        "task": "carry_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 25,
+        "pass_at_1": 0.8333333333333334,
+        "completion_rate": 0.9333333333333333,
+        "truncation_rate": 0.06666666666666667,
+        "repetition_loop_rate": 0.1,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 0.8928571428571429,
+        "avg_output_tokens": 748.23,
+        "median_output_tokens": 728.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.06666666666666667,
+          "pass_at_1_le_1024_tok": 0.8333333333333334
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 28,
+            "fraction": 0.9333333333333333,
+            "correct_count": 25,
+            "pass_at_1": 0.8928571428571429,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 2,
+            "fraction": 0.06666666666666667,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "carry_hard": {
+            "n": 30,
+            "pass_at_1": 0.8333333333333334,
+            "completion_rate": 0.9333333333333333,
+            "repetition_loop_rate": 0.1,
+            "avg_output_tokens": 748.2333333333333
+          }
+        },
+        "total_generated_tokens": 22447,
+        "eval_sec": 2246.713,
+        "tokens_per_sec": 9.99,
+        "peak_gpu_allocated_mb": 18241.78,
+        "peak_mps_allocated_mb": 18241.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_carry_hard_val.jsonl"
+      },
+      "mult_hard_val": {
+        "task": "mult_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 27,
+        "pass_at_1": 0.9,
+        "completion_rate": 0.9,
+        "truncation_rate": 0.1,
+        "repetition_loop_rate": 0.13333333333333333,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 777.87,
+        "median_output_tokens": 743.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.0,
+          "pass_at_1_le_1024_tok": 0.9
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 27,
+            "fraction": 0.9,
+            "correct_count": 27,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 3,
+            "fraction": 0.1,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "mult_hard": {
+            "n": 30,
+            "pass_at_1": 0.9,
+            "completion_rate": 0.9,
+            "repetition_loop_rate": 0.13333333333333333,
+            "avg_output_tokens": 777.8666666666667
+          }
+        },
+        "total_generated_tokens": 23336,
+        "eval_sec": 2344.505,
+        "tokens_per_sec": 9.95,
+        "peak_gpu_allocated_mb": 18235.78,
+        "peak_mps_allocated_mb": 18235.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_mult_hard_val.jsonl"
+      },
+      "word_hard_val": {
+        "task": "word_hard_val",
+        "grader": "numeric",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 30,
+        "pass_at_1": 1.0,
+        "completion_rate": 1.0,
+        "truncation_rate": 0.0,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 462.97,
+        "median_output_tokens": 442.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.03333333333333333,
+          "pass_at_1_le_512_tok": 0.7,
+          "pass_at_1_le_1024_tok": 1.0
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 30,
+            "fraction": 1.0,
+            "correct_count": 30,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          }
+        },
+        "by_subskill": {
+          "word_hard": {
+            "n": 30,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 462.96666666666664
+          }
+        },
+        "total_generated_tokens": 13889,
+        "eval_sec": 1410.639,
+        "tokens_per_sec": 9.85,
+        "peak_gpu_allocated_mb": 18239.78,
+        "peak_mps_allocated_mb": 18239.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_word_hard_val.jsonl"
+      },
+      "math_val": {
+        "task": "math_val",
+        "grader": "symbolic",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 1024,
+        "n": 30,
+        "correct_count": 15,
+        "pass_at_1": 0.5,
+        "completion_rate": 0.5,
+        "truncation_rate": 0.5,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 833.8,
+        "median_output_tokens": 998.5,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.13333333333333333,
+          "pass_at_1_le_1024_tok": 0.5
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 15,
+            "fraction": 0.5,
+            "correct_count": 15,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 15,
+            "fraction": 0.5,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "Algebra": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 448.5
+          },
+          "Counting & Probability": {
+            "n": 4,
+            "pass_at_1": 0.5,
+            "completion_rate": 0.5,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 892.0
+          },
+          "Geometry": {
+            "n": 3,
+            "pass_at_1": 0.3333333333333333,
+            "completion_rate": 0.3333333333333333,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 819.3333333333334
+          },
+          "Intermediate Algebra": {
+            "n": 3,
+            "pass_at_1": 0.6666666666666666,
+            "completion_rate": 0.6666666666666666,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 899.3333333333334
+          },
+          "Number Theory": {
+            "n": 7,
+            "pass_at_1": 0.2857142857142857,
+            "completion_rate": 0.2857142857142857,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 949.2857142857143
+          },
+          "Prealgebra": {
+            "n": 5,
+            "pass_at_1": 0.6,
+            "completion_rate": 0.6,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 839.0
+          },
+          "Precalculus": {
+            "n": 4,
+            "pass_at_1": 0.25,
+            "completion_rate": 0.25,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 914.0
+          }
+        },
+        "total_generated_tokens": 25014,
+        "eval_sec": 2523.275,
+        "tokens_per_sec": 9.91,
+        "peak_gpu_allocated_mb": 18279.78,
+        "peak_mps_allocated_mb": 18279.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_math_val.jsonl"
+      }
+    }
+  },
+  "paired_gaps": {
+    "9b_minus_0.8b": {
+      "gsm8k_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.5333333333333333,
+        "donor_pass_at_1": 0.9333333333333333,
+        "gap_pp": 40.0,
+        "bootstrap_95ci_pp": [
+          20.0,
+          60.0
+        ],
+        "donor_only_correct": 13,
+        "recipient_only_correct": 1,
+        "both_correct": 15,
+        "both_incorrect": 1,
+        "discordant": 14,
+        "mcnemar_exact_p": 0.0018310546875
+      },
+      "carry_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.06666666666666667,
+        "donor_pass_at_1": 0.8333333333333334,
+        "gap_pp": 76.67,
+        "bootstrap_95ci_pp": [
+          56.67,
+          93.33
+        ],
+        "donor_only_correct": 24,
+        "recipient_only_correct": 1,
+        "both_correct": 1,
+        "both_incorrect": 4,
+        "discordant": 25,
+        "mcnemar_exact_p": 1.5497207641601562e-06
+      },
+      "mult_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.6666666666666666,
+        "donor_pass_at_1": 0.9,
+        "gap_pp": 23.33,
+        "bootstrap_95ci_pp": [
+          6.67,
+          40.0
+        ],
+        "donor_only_correct": 8,
+        "recipient_only_correct": 1,
+        "both_correct": 19,
+        "both_incorrect": 2,
+        "discordant": 9,
+        "mcnemar_exact_p": 0.0390625
+      },
+      "word_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.7,
+        "donor_pass_at_1": 1.0,
+        "gap_pp": 30.0,
+        "bootstrap_95ci_pp": [
+          13.33,
+          46.67
+        ],
+        "donor_only_correct": 9,
+        "recipient_only_correct": 0,
+        "both_correct": 21,
+        "both_incorrect": 0,
+        "discordant": 9,
+        "mcnemar_exact_p": 0.00390625
+      },
+      "math_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.36666666666666664,
+        "donor_pass_at_1": 0.5,
+        "gap_pp": 13.33,
+        "bootstrap_95ci_pp": [
+          -3.33,
+          30.0
+        ],
+        "donor_only_correct": 6,
+        "recipient_only_correct": 2,
+        "both_correct": 9,
+        "both_incorrect": 13,
+        "discordant": 8,
+        "mcnemar_exact_p": 0.2890625
+      },
+      "all_tasks_pooled": {
+        "n": 150,
+        "recipient_pass_at_1": 0.4666666666666667,
+        "donor_pass_at_1": 0.8333333333333334,
+        "gap_pp": 36.67,
+        "bootstrap_95ci_pp": [
+          28.0,
+          45.33
+        ],
+        "donor_only_correct": 60,
+        "recipient_only_correct": 5,
+        "both_correct": 65,
+        "both_incorrect": 20,
+        "discordant": 65,
+        "mcnemar_exact_p": 4.869560700851427e-13
+      }
+    },
+    "9b_minus_2b": {
+      "gsm8k_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.8333333333333334,
+        "donor_pass_at_1": 0.9333333333333333,
+        "gap_pp": 10.0,
+        "bootstrap_95ci_pp": [
+          0.0,
+          23.33
+        ],
+        "donor_only_correct": 3,
+        "recipient_only_correct": 0,
+        "both_correct": 25,
+        "both_incorrect": 2,
+        "discordant": 3,
+        "mcnemar_exact_p": 0.25
+      },
+      "carry_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.23333333333333334,
+        "donor_pass_at_1": 0.8333333333333334,
+        "gap_pp": 60.0,
+        "bootstrap_95ci_pp": [
+          43.33,
+          76.67
+        ],
+        "donor_only_correct": 18,
+        "recipient_only_correct": 0,
+        "both_correct": 7,
+        "both_incorrect": 5,
+        "discordant": 18,
+        "mcnemar_exact_p": 7.62939453125e-06
+      },
+      "mult_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.8,
+        "donor_pass_at_1": 0.9,
+        "gap_pp": 10.0,
+        "bootstrap_95ci_pp": [
+          -3.33,
+          23.33
+        ],
+        "donor_only_correct": 4,
+        "recipient_only_correct": 1,
+        "both_correct": 23,
+        "both_incorrect": 2,
+        "discordant": 5,
+        "mcnemar_exact_p": 0.375
+      },
+      "word_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.8,
+        "donor_pass_at_1": 1.0,
+        "gap_pp": 20.0,
+        "bootstrap_95ci_pp": [
+          6.67,
+          36.67
+        ],
+        "donor_only_correct": 6,
+        "recipient_only_correct": 0,
+        "both_correct": 24,
+        "both_incorrect": 0,
+        "discordant": 6,
+        "mcnemar_exact_p": 0.03125
+      },
+      "math_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.6,
+        "donor_pass_at_1": 0.5,
+        "gap_pp": -10.0,
+        "bootstrap_95ci_pp": [
+          -23.33,
+          3.33
+        ],
+        "donor_only_correct": 1,
+        "recipient_only_correct": 4,
+        "both_correct": 14,
+        "both_incorrect": 11,
+        "discordant": 5,
+        "mcnemar_exact_p": 0.375
+      },
+      "all_tasks_pooled": {
+        "n": 150,
+        "recipient_pass_at_1": 0.6533333333333333,
+        "donor_pass_at_1": 0.8333333333333334,
+        "gap_pp": 18.0,
+        "bootstrap_95ci_pp": [
+          10.67,
+          25.33
+        ],
+        "donor_only_correct": 32,
+        "recipient_only_correct": 5,
+        "both_correct": 93,
+        "both_incorrect": 20,
+        "discordant": 37,
+        "mcnemar_exact_p": 7.427530363202095e-06
+      }
+    },
+    "2b_minus_0.8b": {
+      "gsm8k_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.5333333333333333,
+        "donor_pass_at_1": 0.8333333333333334,
+        "gap_pp": 30.0,
+        "bootstrap_95ci_pp": [
+          13.33,
+          50.0
+        ],
+        "donor_only_correct": 10,
+        "recipient_only_correct": 1,
+        "both_correct": 15,
+        "both_incorrect": 4,
+        "discordant": 11,
+        "mcnemar_exact_p": 0.01171875
+      },
+      "carry_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.06666666666666667,
+        "donor_pass_at_1": 0.23333333333333334,
+        "gap_pp": 16.67,
+        "bootstrap_95ci_pp": [
+          -3.33,
+          36.67
+        ],
+        "donor_only_correct": 7,
+        "recipient_only_correct": 2,
+        "both_correct": 0,
+        "both_incorrect": 21,
+        "discordant": 9,
+        "mcnemar_exact_p": 0.1796875
+      },
+      "mult_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.6666666666666666,
+        "donor_pass_at_1": 0.8,
+        "gap_pp": 13.33,
+        "bootstrap_95ci_pp": [
+          -6.67,
+          33.33
+        ],
+        "donor_only_correct": 7,
+        "recipient_only_correct": 3,
+        "both_correct": 17,
+        "both_incorrect": 3,
+        "discordant": 10,
+        "mcnemar_exact_p": 0.34375
+      },
+      "word_hard_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.7,
+        "donor_pass_at_1": 0.8,
+        "gap_pp": 10.0,
+        "bootstrap_95ci_pp": [
+          -6.67,
+          26.67
+        ],
+        "donor_only_correct": 5,
+        "recipient_only_correct": 2,
+        "both_correct": 19,
+        "both_incorrect": 4,
+        "discordant": 7,
+        "mcnemar_exact_p": 0.453125
+      },
+      "math_val": {
+        "n": 30,
+        "recipient_pass_at_1": 0.36666666666666664,
+        "donor_pass_at_1": 0.6,
+        "gap_pp": 23.33,
+        "bootstrap_95ci_pp": [
+          3.33,
+          43.33
+        ],
+        "donor_only_correct": 9,
+        "recipient_only_correct": 2,
+        "both_correct": 9,
+        "both_incorrect": 10,
+        "discordant": 11,
+        "mcnemar_exact_p": 0.0654296875
+      },
+      "all_tasks_pooled": {
+        "n": 150,
+        "recipient_pass_at_1": 0.4666666666666667,
+        "donor_pass_at_1": 0.6533333333333333,
+        "gap_pp": 18.67,
+        "bootstrap_95ci_pp": [
+          10.0,
+          27.33
+        ],
+        "donor_only_correct": 38,
+        "recipient_only_correct": 10,
+        "both_correct": 60,
+        "both_incorrect": 42,
+        "discordant": 48,
+        "mcnemar_exact_p": 6.169640777642373e-05
+      }
+    }
+  },
+  "math_val_2048_diagnostic": {
+    "triggered": true,
+    "trigger_threshold": 0.25,
+    "trigger_2b_truncation_rate_1024": 0.4666666666666667,
+    "trigger_9b_truncation_rate_1024": 0.5,
+    "n": 15,
+    "max_new_tokens": 2048,
+    "item_ids": [
+      "math_val_0000",
+      "math_val_0001",
+      "math_val_0002",
+      "math_val_0003",
+      "math_val_0004",
+      "math_val_0005",
+      "math_val_0006",
+      "math_val_0007",
+      "math_val_0008",
+      "math_val_0009",
+      "math_val_0010",
+      "math_val_0011",
+      "math_val_0012",
+      "math_val_0013",
+      "math_val_0014"
+    ],
+    "results": {
+      "2b": {
+        "task": "math_val",
+        "grader": "symbolic",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 2048,
+        "n": 15,
+        "correct_count": 13,
+        "pass_at_1": 0.8666666666666667,
+        "completion_rate": 0.8666666666666667,
+        "truncation_rate": 0.13333333333333333,
+        "repetition_loop_rate": 0.06666666666666667,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 996.4,
+        "median_output_tokens": 839.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.13333333333333333,
+          "pass_at_1_le_1024_tok": 0.7333333333333333,
+          "pass_at_1_le_2048_tok": 0.8666666666666667
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 13,
+            "fraction": 0.8666666666666667,
+            "correct_count": 13,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          },
+          "last_number": {
+            "n": 2,
+            "fraction": 0.13333333333333333,
+            "correct_count": 0,
+            "pass_at_1": 0.0,
+            "truncation_rate": 1.0
+          }
+        },
+        "by_subskill": {
+          "Algebra": {
+            "n": 3,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 434.6666666666667
+          },
+          "Counting & Probability": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 802.25
+          },
+          "Geometry": {
+            "n": 1,
+            "pass_at_1": 0.0,
+            "completion_rate": 0.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 2048.0
+          },
+          "Intermediate Algebra": {
+            "n": 2,
+            "pass_at_1": 0.5,
+            "completion_rate": 0.5,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 1520.0
+          },
+          "Number Theory": {
+            "n": 2,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 1359.0
+          },
+          "Prealgebra": {
+            "n": 1,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 1.0,
+            "avg_output_tokens": 839.0
+          },
+          "Precalculus": {
+            "n": 2,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 894.0
+          }
+        },
+        "total_generated_tokens": 14946,
+        "eval_sec": 407.735,
+        "tokens_per_sec": 36.66,
+        "peak_gpu_allocated_mb": 4785.78,
+        "peak_mps_allocated_mb": 4785.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_2b_math_val_2048.jsonl"
+      },
+      "9b": {
+        "task": "math_val",
+        "grader": "symbolic",
+        "device": "mps",
+        "dtype": "bfloat16",
+        "max_new_tokens": 2048,
+        "n": 15,
+        "correct_count": 15,
+        "pass_at_1": 1.0,
+        "completion_rate": 1.0,
+        "truncation_rate": 0.0,
+        "repetition_loop_rate": 0.0,
+        "invalid_parse_rate": 0.0,
+        "completed_only_accuracy": 1.0,
+        "avg_output_tokens": 989.93,
+        "median_output_tokens": 956.0,
+        "matched_token_budget": {
+          "pass_at_1_le_256_tok": 0.0,
+          "pass_at_1_le_512_tok": 0.13333333333333333,
+          "pass_at_1_le_1024_tok": 0.6,
+          "pass_at_1_le_2048_tok": 1.0
+        },
+        "by_parse_method": {
+          "boxed": {
+            "n": 15,
+            "fraction": 1.0,
+            "correct_count": 15,
+            "pass_at_1": 1.0,
+            "truncation_rate": 0.0
+          }
+        },
+        "by_subskill": {
+          "Algebra": {
+            "n": 3,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 459.6666666666667
+          },
+          "Counting & Probability": {
+            "n": 4,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 930.75
+          },
+          "Geometry": {
+            "n": 1,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 2007.0
+          },
+          "Intermediate Algebra": {
+            "n": 2,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 1050.5
+          },
+          "Number Theory": {
+            "n": 2,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 1331.0
+          },
+          "Prealgebra": {
+            "n": 1,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 973.0
+          },
+          "Precalculus": {
+            "n": 2,
+            "pass_at_1": 1.0,
+            "completion_rate": 1.0,
+            "repetition_loop_rate": 0.0,
+            "avg_output_tokens": 1002.0
+          }
+        },
+        "total_generated_tokens": 14849,
+        "eval_sec": 1515.898,
+        "tokens_per_sec": 9.8,
+        "peak_gpu_allocated_mb": 18303.78,
+        "peak_mps_allocated_mb": 18303.78,
+        "peak_cuda_allocated_mb": null,
+        "log_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/runs/logs/stage2_gap_9b_math_val_2048.jsonl"
+      }
+    },
+    "vs_1024_same_15": {
+      "2b": {
+        "n": 15,
+        "pass_at_1_1024": 0.7333333333333333,
+        "pass_at_1_2048": 0.8666666666666667,
+        "delta_pass_at_1_pp": 13.33,
+        "mcnemar_exact_p": 0.5,
+        "truncation_rate_1024": 0.26666666666666666,
+        "truncation_rate_2048": 0.13333333333333333,
+        "delta_truncation_pp": -13.33
+      },
+      "9b": {
+        "n": 15,
+        "pass_at_1_1024": 0.6,
+        "pass_at_1_2048": 1.0,
+        "delta_pass_at_1_pp": 40.0,
+        "mcnemar_exact_p": 0.03125,
+        "truncation_rate_1024": 0.4,
+        "truncation_rate_2048": 0.0,
+        "delta_truncation_pp": -40.0
+      }
+    },
+    "paired_gap_9b_minus_2b": {
+      "n": 15,
+      "recipient_pass_at_1": 0.8666666666666667,
+      "donor_pass_at_1": 1.0,
+      "gap_pp": 13.33,
+      "bootstrap_95ci_pp": [
+        0.0,
+        33.33
+      ],
+      "donor_only_correct": 2,
+      "recipient_only_correct": 0,
+      "both_correct": 13,
+      "both_incorrect": 0,
+      "discordant": 2,
+      "mcnemar_exact_p": 0.5
+    },
+    "recommend_2048_for_math500": true
+  }
+}

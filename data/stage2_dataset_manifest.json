@@ -1,0 +1,138 @@
+{
+  "sources": {
+    "synthetic_hard": {
+      "generator": "src/data/synthetic_hard.py",
+      "seeds": {
+        "synthetic_hard_dev": 5001,
+        "synthetic_hard_val": 6002,
+        "synthetic_hard_test": 7003,
+        "synthetic_hard_ood_test": 8004
+      }
+    },
+    "math_train": {
+      "dataset_id": "EleutherAI/hendrycks_math",
+      "split": "train",
+      "raw_train_count": 7500,
+      "valid_candidate_count": 7497,
+      "skipped_unboxed": 2,
+      "skipped_math500_overlap": 0,
+      "skipped_duplicate_train": 1,
+      "sample_seed": 20260501
+    },
+    "math500_test": {
+      "dataset_id": "HuggingFaceH4/MATH-500",
+      "split": "test",
+      "raw_test_count": 500
+    }
+  },
+  "overlap_verification": {
+    "synthetic_hard_pairwise_overlaps": {
+      "synthetic_hard_dev__vs__synthetic_hard_val": 0,
+      "synthetic_hard_dev__vs__synthetic_hard_test": 0,
+      "synthetic_hard_dev__vs__synthetic_hard_ood_test": 0,
+      "synthetic_hard_val__vs__synthetic_hard_test": 0,
+      "synthetic_hard_val__vs__synthetic_hard_ood_test": 0,
+      "synthetic_hard_test__vs__synthetic_hard_ood_test": 0
+    },
+    "math_pairwise_overlaps": {
+      "math_dev__vs__math_val": 0,
+      "math_dev__vs__math500_test": 0,
+      "math_val__vs__math500_test": 0
+    },
+    "all_zero_overlap": true
+  },
+  "in_repo": {
+    "synthetic_hard_dev": {
+      "path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/data/development/synthetic_hard_dev.jsonl",
+      "count": 900,
+      "sha256": "d92b6c2677988eea7040bab0a16619c66734c0d5ed5ad18834fc370d38bae6f5"
+    },
+    "synthetic_hard_val": {
+      "path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/data/validation/synthetic_hard_val.jsonl",
+      "count": 300,
+      "sha256": "d75079d1207ad8335ba794dd99d4d599c0b418b056687084c65845e6ab7eb686"
+    },
+    "math_dev": {
+      "path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/data/development/math_dev.jsonl",
+      "count": 200,
+      "sha256": "a159c8ca52dad4da78224a283b9ebfe7b9dfe434abf5f9a31ee64a1ac3ada414",
+      "distribution": {
+        "by_subject": {
+          "Algebra": 46,
+          "Counting & Probability": 24,
+          "Geometry": 27,
+          "Intermediate Algebra": 33,
+          "Number Theory": 16,
+          "Prealgebra": 34,
+          "Precalculus": 20
+        },
+        "by_level": {
+          "1": 15,
+          "2": 36,
+          "3": 53,
+          "4": 34,
+          "5": 62
+        }
+      }
+    },
+    "math_val": {
+      "path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/data/validation/math_val.jsonl",
+      "count": 100,
+      "sha256": "b6fe6915d340dfe1ca40dba050c53da7487ae4d8d3c268ac7528c2212e03571a",
+      "distribution": {
+        "by_subject": {
+          "Algebra": 27,
+          "Counting & Probability": 9,
+          "Geometry": 13,
+          "Intermediate Algebra": 10,
+          "Number Theory": 15,
+          "Prealgebra": 18,
+          "Precalculus": 8
+        },
+        "by_level": {
+          "1": 12,
+          "2": 18,
+          "3": 19,
+          "4": 23,
+          "5": 28
+        }
+      }
+    }
+  },
+  "isolated_external": {
+    "isolated_dir": "/Users/kaiwendu/.awst_isolated_eval",
+    "synthetic_hard_test": {
+      "path": "/Users/kaiwendu/.awst_isolated_eval/synthetic_hard_test.jsonl",
+      "count": 300,
+      "sha256": "da71785e441cc0c9897fc47b4090068111c39d22d8e4813e092f05838a549e74"
+    },
+    "synthetic_hard_ood_test": {
+      "path": "/Users/kaiwendu/.awst_isolated_eval/synthetic_hard_ood_test.jsonl",
+      "count": 100,
+      "sha256": "d3854b41aa6ea426453cb58697cccbd0a77854bc4500807281269b095df4cf9a"
+    },
+    "math500_test": {
+      "path": "/Users/kaiwendu/.awst_isolated_eval/math500_test.jsonl",
+      "count": 500,
+      "sha256": "0c8c92ec40538a59287e2ad7704a16998976a98d5f31850edcfdf278f895df52",
+      "distribution": {
+        "by_subject": {
+          "Algebra": 124,
+          "Counting & Probability": 38,
+          "Geometry": 41,
+          "Intermediate Algebra": 97,
+          "Number Theory": 62,
+          "Prealgebra": 82,
+          "Precalculus": 56
+        },
+        "by_level": {
+          "1": 43,
+          "2": 90,
+          "3": 105,
+          "4": 128,
+          "5": 134
+        }
+      }
+    }
+  }
+}

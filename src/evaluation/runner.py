@@ -37,6 +37,24 @@ class PresencePenaltyLogitsProcessor(LogitsProcessor):
 PROMPT_INSTRUCTION = (
     "Solve the math problem step by step. Put your final numeric answer inside \\boxed{}."
 )
+PROMPT_INSTRUCTION_SYMBOLIC = (
+    "Solve the math problem step by step. Put your final answer inside \\boxed{}."
+)
+
+
+def grade_answer(
+    pred_text: str,
+    gold_answer: str,
+    grader: str = "numeric",
+) -> tuple[bool, str | None, str]:
+    """Dispatch answer grading to either the Stage 1 numeric parser or symbolic MATH grader."""
+    if grader == "numeric":
+        return answers_match(pred_text, gold_answer)
+    if grader == "symbolic":
+        from src.evaluation.math_grader import math_answers_match
+
+        return math_answers_match(pred_text, gold_answer)
+    raise ValueError(f"Unsupported grader: {grader!r}. Expected 'numeric' or 'symbolic'.")
 
 
 def select_device(requested: str = "auto") -> str:
@@ -95,9 +113,15 @@ def load_model_and_tokenizer(
     return model, tokenizer, dev, load_sec
 
 
-def format_prompt(tokenizer: Any, problem: str, enable_thinking: bool) -> str:
+def format_prompt(
+    tokenizer: Any,
+    problem: str,
+    enable_thinking: bool,
+    grader: str = "numeric",
+) -> str:
+    instruction = PROMPT_INSTRUCTION_SYMBOLIC if grader == "symbolic" else PROMPT_INSTRUCTION
     messages = [
-        {"role": "user", "content": f"{PROMPT_INSTRUCTION}\n\nProblem: {problem}"}
+        {"role": "user", "content": f"{instruction}\n\nProblem: {problem}"}
     ]
     return tokenizer.apply_chat_template(
         messages,
@@ -174,8 +198,11 @@ def evaluate_jsonl(
     seed: int = 42,
     presence_penalty: float = 0.0,
     resume: bool = False,
+    grader: str = "numeric",
 ) -> dict[str, Any]:
     """Evaluate a local checkpoint deterministically (or with seeded sampling) on a JSONL dataset."""
+    if grader not in ("numeric", "symbolic"):
+        raise ValueError(f"Unsupported grader: {grader!r}. Expected 'numeric' or 'symbolic'.")
     rows = load_dataset_rows(
         dataset_path=dataset_path,
         limit=limit,
@@ -226,7 +253,12 @@ def evaluate_jsonl(
         for item in rows:
             if str(item["id"]) in completed_ids:
                 continue
-            prompt_text = format_prompt(tokenizer, item["prompt"], enable_thinking=enable_thinking)
+            prompt_text = format_prompt(
+                tokenizer,
+                item["prompt"],
+                enable_thinking=enable_thinking,
+                grader=grader,
+            )
             inputs = tokenizer(prompt_text, return_tensors="pt").to(dev)
             input_len = int(inputs["input_ids"].shape[1])
 
@@ -257,7 +289,9 @@ def evaluate_jsonl(
             truncated = (gen_len >= max_new_tokens) and (eos_id is None or last_tok != eos_id)
 
             gen_text = tokenizer.decode(gen_ids, skip_special_tokens=True)
-            correct, pred_norm, parse_method = answers_match(gen_text, str(item["answer"]))
+            correct, pred_norm, parse_method = grade_answer(
+                gen_text, str(item["answer"]), grader=grader
+            )
             loop_flag = detect_repetition_loop(gen_text)
 
             rec = {
@@ -302,6 +336,7 @@ def evaluate_jsonl(
         "top_k": top_k if do_sample else None,
         "seed": seed if do_sample else None,
         "presence_penalty": presence_penalty,
+        "grader": grader,
         "load_sec": round(load_sec, 3),
         "eval_sec": round(eval_sec, 3),
         "total_generated_tokens": total_gen_tokens,
@@ -338,6 +373,7 @@ def main() -> None:
     parser.add_argument("--dtype", default="bfloat16")
     parser.add_argument("--presence-penalty", type=float, default=0.0)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--grader", choices=["numeric", "symbolic"], default="numeric")
     args = parser.parse_args()
 
     res = evaluate_jsonl(
@@ -353,6 +389,7 @@ def main() -> None:
         dtype_name=args.dtype,
         presence_penalty=args.presence_penalty,
         resume=args.resume,
+        grader=args.grader,
     )
     print(json.dumps({k: v for k, v in res.items() if k != "log_path"}, indent=2))
 

@@ -1,0 +1,89 @@
+repo_id: Qwen/Qwen3.5-9B
+revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+used_preferred_revision: true
+license: apache-2.0
+local_dir: /Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_9b
+primary_safetensors_file: model.safetensors-00001-of-00004.safetensors
+architectures:
+- Qwen3_5ForConditionalGeneration
+model_type: qwen3_5
+text_config:
+  num_hidden_layers: 32
+  hidden_size: 4096
+  intermediate_size: 12288
+  num_attention_heads: 16
+  num_key_value_heads: 4
+  head_dim: 256
+  full_attention_interval: 4
+  layer_types:
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  - linear_attention
+  - linear_attention
+  - linear_attention
+  - full_attention
+  linear_conv_kernel_dim: 4
+  linear_key_head_dim: 128
+  linear_value_head_dim: 128
+  linear_num_key_heads: 16
+  linear_num_value_heads: 32
+  vocab_size: 248320
+  tie_word_embeddings: false
+  dtype: bfloat16
+total_params: 9653104368
+group_params:
+  embed_lm_head: 2034237440
+  other: 33554432
+  text_full_attn: 528486912
+  text_linear_attn: 1617695232
+  text_mlp: 4982833152
+  text_norm: 286720
+  vision: 456010480
+total_safetensors_bytes: 19306310880
+shards:
+- filename: model.safetensors-00001-of-00004.safetensors
+  size_bytes: 5276436216
+  sha256: db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e
+  tensor_count: 14
+  total_params: 2638217216
+- filename: model.safetensors-00002-of-00004.safetensors
+  size_bytes: 5335161512
+  sha256: 31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330
+  tensor_count: 53
+  total_params: 2667577344
+- filename: model.safetensors-00003-of-00004.safetensors
+  size_bytes: 5368717440
+  sha256: 7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec
+  tensor_count: 63
+  total_params: 2684354560
+- filename: model.safetensors-00004-of-00004.safetensors
+  size_bytes: 3325995712
+  sha256: b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6
+  tensor_count: 645
+  total_params: 1662955248

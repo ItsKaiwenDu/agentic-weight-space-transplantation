@@ -1,0 +1,137 @@
+{
+  "session_id": "h015_astra63_9b_08b_t1",
+  "pair": "9b_to_08b",
+  "track": "T1",
+  "tracks": [
+    "T1",
+    "C1"
+  ],
+  "agent": "Codex",
+  "agent_label_from_brief": "GPT-6.3 Astra via Codex",
+  "dev_trials_used": 10,
+  "dev_trials_by_arm": {
+    "C1": 5,
+    "T1": 5
+  },
+  "dev_trials_limit_per_arm": 12,
+  "donor_bytes_accessed": 167969792,
+  "donor_bytes_charged_by_toolbox": 167904256,
+  "donor_bytes_accessed_breakdown": {
+    "initial_probe": 135037440,
+    "retained_probe": 31752704,
+    "final_patch": 1179648
+  },
+  "charged_plus_rejected_slice": true,
+  "internal_candidate_cache_bytes": 8263680,
+  "upper_bound_including_cache_and_unscored_override_checks": 183311360,
+  "donor_forward_passes": 0,
+  "recipient_forward_passes": 482,
+  "recipient_forward_pass_unit": "one generated item or one fixed-sequence activation probe",
+  "generation_inputs_by_arm": {
+    "C0": 94,
+    "C1": 188,
+    "T1": 188
+  },
+  "activation_probe_inputs": 12,
+  "generated_tokens_by_arm": {
+    "C0": 58652,
+    "C1": 113769,
+    "T1": 115250
+  },
+  "recipient_forward_steps_including_greedy_decoding": 287683,
+  "runner_invocations": {
+    "C0": 12,
+    "C1": 32,
+    "T1": 32
+  },
+  "runner_evaluation_seconds": {
+    "C0": 536.668,
+    "C1": 1039.222,
+    "T1": 1052.103
+  },
+  "gradient_steps": 0,
+  "finalists": {
+    "T1": "T1_05",
+    "C1": "C1_01"
+  },
+  "changed_params": 1420545,
+  "changed_tensor_count": 20,
+  "overall_relative_frobenius_norm": 0.00334964710563899,
+  "frozen_vision_tensors_verified": 153,
+  "reversion_verified": true,
+  "donor_tensors_used": [
+    "model.language_model.layers.0.linear_attn.conv1d.weight",
+    "model.language_model.layers.1.linear_attn.conv1d.weight",
+    "model.language_model.layers.12.linear_attn.conv1d.weight",
+    "model.language_model.layers.13.linear_attn.conv1d.weight",
+    "model.language_model.layers.14.linear_attn.conv1d.weight",
+    "model.language_model.layers.16.linear_attn.conv1d.weight",
+    "model.language_model.layers.17.linear_attn.conv1d.weight",
+    "model.language_model.layers.18.linear_attn.conv1d.weight",
+    "model.language_model.layers.2.linear_attn.conv1d.weight",
+    "model.language_model.layers.24.linear_attn.conv1d.weight",
+    "model.language_model.layers.25.linear_attn.conv1d.weight",
+    "model.language_model.layers.26.linear_attn.conv1d.weight",
+    "model.language_model.layers.28.linear_attn.conv1d.weight",
+    "model.language_model.layers.29.linear_attn.conv1d.weight",
+    "model.language_model.layers.30.linear_attn.conv1d.weight",
+    "model.language_model.layers.4.linear_attn.conv1d.weight",
+    "model.language_model.layers.5.linear_attn.conv1d.weight",
+    "model.language_model.layers.6.linear_attn.conv1d.weight"
+  ],
+  "donor_tensor_bytes": 1179648,
+  "c1": {
+    "changed_params": 9789,
+    "changed_tensor_count": 1,
+    "overall_relative_frobenius_norm": 0.00010074336068322964,
+    "frozen_vision_tensors_verified": 153,
+    "reversion_verified": true,
+    "donor_tensors_used": [],
+    "donor_tensor_bytes": 0,
+    "donor_bytes_accessed": 0,
+    "donor_forward_passes": 0,
+    "gradient_steps": 0,
+    "dev_trials_used": 5,
+    "recipient_forward_passes": 200
+  },
+  "t1": {
+    "changed_params": 1420545,
+    "changed_tensor_count": 20,
+    "overall_relative_frobenius_norm": 0.00334964710563899,
+    "frozen_vision_tensors_verified": 153,
+    "reversion_verified": true,
+    "donor_tensors_used": [
+      "model.language_model.layers.0.linear_attn.conv1d.weight",
+      "model.language_model.layers.1.linear_attn.conv1d.weight",
+      "model.language_model.layers.12.linear_attn.conv1d.weight",
+      "model.language_model.layers.13.linear_attn.conv1d.weight",
+      "model.language_model.layers.14.linear_attn.conv1d.weight",
+      "model.language_model.layers.16.linear_attn.conv1d.weight",
+      "model.language_model.layers.17.linear_attn.conv1d.weight",
+      "model.language_model.layers.18.linear_attn.conv1d.weight",
+      "model.language_model.layers.2.linear_attn.conv1d.weight",
+      "model.language_model.layers.24.linear_attn.conv1d.weight",
+      "model.language_model.layers.25.linear_attn.conv1d.weight",
+      "model.language_model.layers.26.linear_attn.conv1d.weight",
+      "model.language_model.layers.28.linear_attn.conv1d.weight",
+      "model.language_model.layers.29.linear_attn.conv1d.weight",
+      "model.language_model.layers.30.linear_attn.conv1d.weight",
+      "model.language_model.layers.4.linear_attn.conv1d.weight",
+      "model.language_model.layers.5.linear_attn.conv1d.weight",
+      "model.language_model.layers.6.linear_attn.conv1d.weight"
+    ],
+    "donor_tensor_bytes": 1179648,
+    "donor_bytes_accessed": 167969792,
+    "donor_forward_passes": 0,
+    "gradient_steps": 0,
+    "dev_trials_used": 5,
+    "recipient_forward_passes": 188
+  },
+  "shared_pristine_recipient_forward_passes": 94,
+  "start_unix_sec": 1797790637,
+  "completed_utc": "2026-12-20T19:04:03.866569+00:00",
+  "wall_sec": 2806.87,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null,
+  "shadow_cap_usd": 6.0
+}

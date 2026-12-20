@@ -1,0 +1,1627 @@
+{
+  "screen": {
+    "C0": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4176,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1812,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1517,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2469,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 11,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 9974,
+        "loops": 3,
+        "truncated": 3,
+        "invalid": 0
+      }
+    },
+    "C1_01": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_word_hard_0001"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 4232,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1813,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1417,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 2,
+        "gains": [
+          "math_dev_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1457,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 12,
+        "gains": [
+          "dev_mult_hard_0001",
+          "math_dev_0001"
+        ],
+        "losses": [
+          "dev_word_hard_0001"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 8919,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "C1_02": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3326,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1778,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1473,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2415,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 11,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 8992,
+        "loops": 0,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "C1_03": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "dev_mult_hard_0000"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3786,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1651,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1301,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2433,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 12,
+        "gains": [
+          "dev_mult_hard_0000"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 9171,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "C1_04": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4123,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1837,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1504,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2432,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 11,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 9896,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      }
+    },
+    "C1_05": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_word_hard_0001"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 3742,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1694,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1513,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2434,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 11,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_word_hard_0001"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 9383,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      }
+    },
+    "T1_01": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3296,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 5,
+        "gains": [
+          "dev_carry_add_sub_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1793,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1514,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2410,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 13,
+        "gains": [
+          "dev_mult_hard_0001",
+          "dev_carry_add_sub_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 9013,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "T1_02": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4043,
+        "loops": 3,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2524,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1436,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3430,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 12,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 11433,
+        "loops": 3,
+        "truncated": 3,
+        "invalid": 0
+      }
+    },
+    "T1_03": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4293,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1762,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1411,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 0,
+        "gains": [],
+        "losses": [
+          "math_dev_0000"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 4096,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 10,
+        "gains": [],
+        "losses": [
+          "math_dev_0000"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 11562,
+        "loops": 4,
+        "truncated": 5,
+        "invalid": 0
+      }
+    },
+    "T1_04": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3815,
+        "loops": 3,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1919,
+        "loops": 1,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1898,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1895,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 12,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 9527,
+        "loops": 4,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "T1_05": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 4,
+        "gains": [
+          "dev_mult_hard_0000",
+          "dev_mult_hard_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 3521,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1616,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 4,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1416,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 2,
+        "correct": 2,
+        "gains": [
+          "math_dev_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1825,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "all": {
+        "n": 18,
+        "correct": 14,
+        "gains": [
+          "dev_mult_hard_0000",
+          "dev_mult_hard_0001",
+          "math_dev_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.25,
+        "tokens": 8378,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      }
+    }
+  },
+  "extend": {
+    "C0": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4094,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 1872,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 6,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3279,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 4,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3838,
+        "loops": 2,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 22,
+        "correct": 10,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 13083,
+        "loops": 3,
+        "truncated": 4,
+        "invalid": 0
+      }
+    },
+    "C1_01": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [
+          "dev_mult_hard_0003",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 0.5,
+        "tokens": 4273,
+        "loops": 3,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [
+          "dev_mult_2x2_3x1_0003"
+        ],
+        "losses": [
+          "dev_word_2step_0002"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 1815,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 6,
+        "correct": 5,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0006",
+          "gsm8k_dev_0007",
+          "gsm8k_dev_0008"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.125,
+        "tokens": 2802,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 4,
+        "correct": 2,
+        "gains": [
+          "math_dev_0005"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 5042,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "all": {
+        "n": 22,
+        "correct": 13,
+        "gains": [
+          "dev_mult_2x2_3x1_0003",
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0006",
+          "gsm8k_dev_0007",
+          "gsm8k_dev_0008",
+          "math_dev_0005"
+        ],
+        "losses": [
+          "dev_mult_hard_0003",
+          "dev_word_hard_0003",
+          "dev_word_2step_0002"
+        ],
+        "paired_exact_p": 0.5078125,
+        "tokens": 13932,
+        "loops": 4,
+        "truncated": 5,
+        "invalid": 0
+      }
+    },
+    "C1_03": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 0.5,
+        "tokens": 3992,
+        "loops": 2,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2403,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 3175,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 4,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 5180,
+        "loops": 3,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "all": {
+        "n": 22,
+        "correct": 10,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 14750,
+        "loops": 6,
+        "truncated": 6,
+        "invalid": 0
+      }
+    },
+    "T1_01": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_mult_hard_0003"
+        ],
+        "paired_exact_p": 0.5,
+        "tokens": 4325,
+        "loops": 1,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2535,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 6,
+        "correct": 2,
+        "gains": [
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2493,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 4,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4011,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 22,
+        "correct": 9,
+        "gains": [
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_mult_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 13364,
+        "loops": 2,
+        "truncated": 6,
+        "invalid": 0
+      }
+    },
+    "T1_05": {
+      "synthetic_hard": {
+        "n": 6,
+        "correct": 3,
+        "gains": [],
+        "losses": [
+          "dev_mult_hard_0002"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 4521,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 6,
+        "correct": 4,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 2482,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 1989,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 4,
+        "correct": 1,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4006,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "all": {
+        "n": 22,
+        "correct": 11,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 12998,
+        "loops": 2,
+        "truncated": 5,
+        "invalid": 0
+      }
+    }
+  },
+  "pooled": {
+    "C0": {
+      "all": {
+        "n": 40,
+        "correct": 21,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 23057,
+        "loops": 6,
+        "truncated": 7,
+        "invalid": 0
+      },
+      "synthetic_hard": {
+        "n": 12,
+        "correct": 6,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 8270,
+        "loops": 3,
+        "truncated": 4,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 12,
+        "correct": 8,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 3684,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 10,
+        "correct": 5,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4796,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 6307,
+        "loops": 3,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "C1_01": {
+      "all": {
+        "n": 40,
+        "correct": 25,
+        "gains": [
+          "dev_mult_hard_0001",
+          "math_dev_0001",
+          "dev_mult_2x2_3x1_0003",
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0006",
+          "gsm8k_dev_0007",
+          "gsm8k_dev_0008",
+          "math_dev_0005"
+        ],
+        "losses": [
+          "dev_word_hard_0001",
+          "dev_mult_hard_0003",
+          "dev_word_hard_0003",
+          "dev_word_2step_0002"
+        ],
+        "paired_exact_p": 0.3876953125,
+        "tokens": 22851,
+        "loops": 6,
+        "truncated": 7,
+        "invalid": 0
+      },
+      "synthetic_hard": {
+        "n": 12,
+        "correct": 4,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_word_hard_0001",
+          "dev_mult_hard_0003",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 0.625,
+        "tokens": 8505,
+        "loops": 5,
+        "truncated": 5,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 12,
+        "correct": 8,
+        "gains": [
+          "dev_mult_2x2_3x1_0003"
+        ],
+        "losses": [
+          "dev_word_2step_0002"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 3628,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 10,
+        "correct": 9,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0006",
+          "gsm8k_dev_0007",
+          "gsm8k_dev_0008"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.125,
+        "tokens": 4219,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 6,
+        "correct": 4,
+        "gains": [
+          "math_dev_0001",
+          "math_dev_0005"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 6499,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "C1_03": {
+      "all": {
+        "n": 40,
+        "correct": 22,
+        "gains": [
+          "dev_mult_hard_0000",
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 23921,
+        "loops": 7,
+        "truncated": 8,
+        "invalid": 0
+      },
+      "synthetic_hard": {
+        "n": 12,
+        "correct": 5,
+        "gains": [
+          "dev_mult_hard_0000"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_word_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 7778,
+        "loops": 3,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 12,
+        "correct": 8,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4054,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 10,
+        "correct": 7,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 4476,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 7613,
+        "loops": 3,
+        "truncated": 3,
+        "invalid": 0
+      }
+    },
+    "T1_01": {
+      "all": {
+        "n": 40,
+        "correct": 22,
+        "gains": [
+          "dev_mult_hard_0001",
+          "dev_carry_add_sub_0001",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_mult_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 22377,
+        "loops": 4,
+        "truncated": 8,
+        "invalid": 0
+      },
+      "synthetic_hard": {
+        "n": 12,
+        "correct": 5,
+        "gains": [
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_mult_hard_0002",
+          "dev_mult_hard_0003"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 7621,
+        "loops": 2,
+        "truncated": 4,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 12,
+        "correct": 9,
+        "gains": [
+          "dev_carry_add_sub_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4328,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 10,
+        "correct": 6,
+        "gains": [
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4007,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 6,
+        "correct": 2,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 6421,
+        "loops": 1,
+        "truncated": 2,
+        "invalid": 0
+      }
+    },
+    "T1_05": {
+      "all": {
+        "n": 40,
+        "correct": 25,
+        "gains": [
+          "dev_mult_hard_0000",
+          "dev_mult_hard_0001",
+          "math_dev_0001",
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [
+          "dev_mult_hard_0002"
+        ],
+        "paired_exact_p": 0.21875,
+        "tokens": 21376,
+        "loops": 3,
+        "truncated": 7,
+        "invalid": 0
+      },
+      "synthetic_hard": {
+        "n": 12,
+        "correct": 7,
+        "gains": [
+          "dev_mult_hard_0000",
+          "dev_mult_hard_0001"
+        ],
+        "losses": [
+          "dev_mult_hard_0002"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 8042,
+        "loops": 3,
+        "truncated": 5,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 12,
+        "correct": 8,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 4098,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 10,
+        "correct": 7,
+        "gains": [
+          "gsm8k_dev_0004",
+          "gsm8k_dev_0007"
+        ],
+        "losses": [],
+        "paired_exact_p": 0.5,
+        "tokens": 3405,
+        "loops": 0,
+        "truncated": 0,
+        "invalid": 0
+      },
+      "math": {
+        "n": 6,
+        "correct": 3,
+        "gains": [
+          "math_dev_0001"
+        ],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 5831,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      }
+    }
+  },
+  "confirm": {
+    "C0": {
+      "synthetic_hard": {
+        "n": 15,
+        "correct": 7,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 8016,
+        "loops": 1,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 15,
+        "correct": 8,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 7000,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 14,
+        "correct": 9,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 6997,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 10,
+        "correct": 3,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 13582,
+        "loops": 4,
+        "truncated": 5,
+        "invalid": 0
+      },
+      "all": {
+        "n": 54,
+        "correct": 27,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 35595,
+        "loops": 7,
+        "truncated": 10,
+        "invalid": 0
+      }
+    },
+    "C1_01": {
+      "synthetic_hard": {
+        "n": 15,
+        "correct": 6,
+        "gains": [
+          "dev_mult_hard_0005"
+        ],
+        "losses": [
+          "dev_carry_hard_0005",
+          "dev_mult_hard_0007"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 9388,
+        "loops": 2,
+        "truncated": 4,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 15,
+        "correct": 9,
+        "gains": [
+          "dev_mult_2x2_3x1_0006",
+          "dev_word_2step_0007"
+        ],
+        "losses": [
+          "dev_carry_add_sub_0008"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 7028,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 14,
+        "correct": 8,
+        "gains": [],
+        "losses": [
+          "gsm8k_dev_0020"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 7475,
+        "loops": 0,
+        "truncated": 2,
+        "invalid": 0
+      },
+      "math": {
+        "n": 10,
+        "correct": 3,
+        "gains": [],
+        "losses": [],
+        "paired_exact_p": 1.0,
+        "tokens": 14835,
+        "loops": 5,
+        "truncated": 6,
+        "invalid": 0
+      },
+      "all": {
+        "n": 54,
+        "correct": 26,
+        "gains": [
+          "dev_mult_hard_0005",
+          "dev_mult_2x2_3x1_0006",
+          "dev_word_2step_0007"
+        ],
+        "losses": [
+          "dev_carry_hard_0005",
+          "dev_mult_hard_0007",
+          "dev_carry_add_sub_0008",
+          "gsm8k_dev_0020"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 38726,
+        "loops": 9,
+        "truncated": 15,
+        "invalid": 0
+      }
+    },
+    "T1_05": {
+      "synthetic_hard": {
+        "n": 15,
+        "correct": 7,
+        "gains": [
+          "dev_carry_hard_0006",
+          "dev_mult_hard_0004",
+          "dev_mult_hard_0005"
+        ],
+        "losses": [
+          "dev_carry_hard_0005",
+          "dev_mult_hard_0008",
+          "dev_word_hard_0004"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 9635,
+        "loops": 3,
+        "truncated": 5,
+        "invalid": 0
+      },
+      "synthetic": {
+        "n": 15,
+        "correct": 6,
+        "gains": [
+          "dev_carry_add_sub_0005"
+        ],
+        "losses": [
+          "dev_carry_add_sub_0008",
+          "dev_mult_2x2_3x1_0005",
+          "dev_word_2step_0006"
+        ],
+        "paired_exact_p": 0.625,
+        "tokens": 7100,
+        "loops": 2,
+        "truncated": 3,
+        "invalid": 0
+      },
+      "gsm8k": {
+        "n": 14,
+        "correct": 6,
+        "gains": [],
+        "losses": [
+          "gsm8k_dev_0013",
+          "gsm8k_dev_0017",
+          "gsm8k_dev_0021"
+        ],
+        "paired_exact_p": 0.25,
+        "tokens": 6336,
+        "loops": 0,
+        "truncated": 1,
+        "invalid": 0
+      },
+      "math": {
+        "n": 10,
+        "correct": 3,
+        "gains": [
+          "math_dev_0007"
+        ],
+        "losses": [
+          "math_dev_0010"
+        ],
+        "paired_exact_p": 1.0,
+        "tokens": 15904,
+        "loops": 3,
+        "truncated": 7,
+        "invalid": 0
+      },
+      "all": {
+        "n": 54,
+        "correct": 22,
+        "gains": [
+          "dev_carry_hard_0006",
+          "dev_mult_hard_0004",
+          "dev_mult_hard_0005",
+          "dev_carry_add_sub_0005",
+          "math_dev_0007"
+        ],
+        "losses": [
+          "dev_carry_hard_0005",
+          "dev_mult_hard_0008",
+          "dev_word_hard_0004",
+          "dev_carry_add_sub_0008",
+          "dev_mult_2x2_3x1_0005",
+          "dev_word_2step_0006",
+          "gsm8k_dev_0013",
+          "gsm8k_dev_0017",
+          "gsm8k_dev_0021",
+          "math_dev_0010"
+        ],
+        "paired_exact_p": 0.3017578125,
+        "tokens": 38975,
+        "loops": 8,
+        "truncated": 16,
+        "invalid": 0
+      }
+    }
+  }
+}

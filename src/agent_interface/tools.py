@@ -12,6 +12,7 @@ from safetensors import safe_open
 from src.weight_io.safetensors_reader import (
     _resolve_tensor_file,
     classify_tensor_group,
+    inspect_checkpoint_inventory,
     inspect_safetensors_header,
     read_tensor_slice,
     tensor_summary_stats,
@@ -75,36 +76,56 @@ class AgentWeightToolbox:
     def _log(self, op: str, detail: dict[str, Any]) -> None:
         self.events.append({"op": op, **detail})
 
-    def list_tensors(self, which: str, group: str | None = None) -> list[dict[str, Any]]:
-        """List tensor metadata (never raw weights) for donor or recipient."""
+    def inspect_checkpoint_inventory(self, which: str) -> dict[str, Any]:
+        """Inspect multi-shard checkpoint header inventory without loading raw weights."""
         ckpt = self._checkpoint_for(which)
-        index_path = ckpt / "model.safetensors.index.json"
-        shards = (
-            sorted({ckpt / v for v in json.loads(index_path.read_text(encoding="utf-8"))["weight_map"].values()})
-            if index_path.exists()
-            else sorted(ckpt.glob("*.safetensors"))
+        inv = inspect_checkpoint_inventory(ckpt)
+        self._log(
+            "inspect_checkpoint_inventory",
+            {
+                "which": which,
+                "shard_count": inv["shard_count"],
+                "tensor_count": inv["tensor_count"],
+                "total_params": inv["total_params"],
+            },
         )
+        return inv
+
+    def list_tensors(self, which: str, group: str | None = None) -> list[dict[str, Any]]:
+        """List tensor metadata (never raw weights) for donor or recipient across all shards."""
+        ckpt = self._checkpoint_for(which)
+        inv = inspect_checkpoint_inventory(ckpt)
         out: list[dict[str, Any]] = []
-        for s in shards:
-            hdr = inspect_safetensors_header(s)
-            for name, info in hdr["tensors"].items():
-                if group is not None and info["group"] != group:
-                    continue
-                out.append(
-                    {
-                        "name": name,
-                        "group": info["group"],
-                        "shape": info["shape"],
-                        "dtype": info["dtype"],
-                        "nbytes": info["nbytes"],
-                    }
-                )
+        for name, info in inv["tensors"].items():
+            if group is not None and info["group"] != group:
+                continue
+            out.append(
+                {
+                    "name": name,
+                    "group": info["group"],
+                    "shape": info["shape"],
+                    "dtype": info["dtype"],
+                    "nbytes": info["nbytes"],
+                    "shard_file": info["shard_file"],
+                }
+            )
         self._log("list_tensors", {"which": which, "group": group, "count": len(out)})
         return out
 
     def tensor_stats(self, which: str, tensor_name: str) -> dict[str, Any]:
         """Compute bounded summary statistics for a tensor."""
         ckpt = self._checkpoint_for(which)
+        if which == "donor":
+            shard = _resolve_tensor_file(ckpt, tensor_name)
+            hdr = inspect_safetensors_header(shard)
+            if tensor_name not in hdr["tensors"]:
+                raise KeyError(f"Tensor '{tensor_name}' not in {shard}")
+            nbytes = int(hdr["tensors"][tensor_name]["nbytes"])
+            if self.donor_bytes_accessed + nbytes > self.max_donor_bytes:
+                raise BudgetExceededError(
+                    f"Operation tensor_stats({tensor_name}) needs {nbytes} bytes, "
+                    f"exceeding max_donor_bytes={self.max_donor_bytes}"
+                )
         stats = tensor_summary_stats(ckpt, tensor_name)
         if which == "donor":
             self._charge_donor_bytes(stats["nbytes"], "tensor_stats", tensor_name)
@@ -179,23 +200,33 @@ class AgentWeightToolbox:
         self._log("tensor_svd_summary", {"which": which, "tensor": tensor_name, "eff_rank": out["effective_rank"]})
         return out
 
-    def layer_alignment_diagnostics(self, layer_idx: int) -> dict[str, Any]:
+    def layer_alignment_diagnostics(
+        self,
+        layer_idx: int,
+        donor_layer_idx: int | None = None,
+    ) -> dict[str, Any]:
         """Compare donor vs recipient tensor shapes, norms, and groups for a text layer."""
         if self.track == "C1":
             raise TrackViolationError("Track C1 forbids donor comparison diagnostics")
-        prefix = f"model.language_model.layers.{layer_idx}."
-        rec_tensors = [t for t in self.list_tensors("recipient") if t["name"].startswith(prefix)]
-        don_map = {
-            t["name"]: t for t in self.list_tensors("donor") if t["name"].startswith(prefix)
+        d_idx = layer_idx if donor_layer_idx is None else int(donor_layer_idx)
+        rec_prefix = f"model.language_model.layers.{layer_idx}."
+        don_prefix = f"model.language_model.layers.{d_idx}."
+        rec_tensors = [t for t in self.list_tensors("recipient") if t["name"].startswith(rec_prefix)]
+        don_by_suffix = {
+            t["name"][len(don_prefix) :]: t
+            for t in self.list_tensors("donor")
+            if t["name"].startswith(don_prefix)
         }
         rows: list[dict[str, Any]] = []
         for rt in rec_tensors:
-            dt = don_map.get(rt["name"])
+            suffix = rt["name"][len(rec_prefix) :]
+            dt = don_by_suffix.get(suffix)
             r_stats = self.tensor_stats("recipient", rt["name"])
-            d_stats = self.tensor_stats("donor", rt["name"]) if dt else None
+            d_stats = self.tensor_stats("donor", dt["name"]) if dt else None
             rows.append(
                 {
                     "name": rt["name"],
+                    "donor_name": dt["name"] if dt else None,
                     "group": classify_tensor_group(rt["name"]),
                     "recipient_shape": rt["shape"],
                     "donor_shape": dt["shape"] if dt else None,
@@ -205,7 +236,7 @@ class AgentWeightToolbox:
                     "donor_std": round(d_stats["std"], 6) if d_stats else None,
                 }
             )
-        return {"layer_idx": layer_idx, "tensors": rows}
+        return {"layer_idx": layer_idx, "donor_layer_idx": d_idx, "tensors": rows}
 
     def record_forward_pass(self, which: str, dataset_path: str | Path, count: int = 1) -> None:
         """Enforce track isolation and development-only data isolation on forward passes."""

@@ -1,0 +1,186 @@
+{
+  "schema_version": "stage2_baseline_bundle_v1",
+  "timestamp_utc": "2026-12-19T22:52:21.666139+00:00",
+  "pair": "9b_to_2b",
+  "arm": "c3",
+  "condition": "C3",
+  "track": "control_random_donor_slice",
+  "description": "Deterministic seeded (seed=42) random unaligned 9B donor MLP down_proj slice (block-matched 32->24 layers 8..23, rank-128 SVD factored for <50 MB standalone replay, norm-matched, alpha=0.05)",
+  "gradient_steps": 0,
+  "donor_forward_passes": 0,
+  "donor_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_9b",
+  "recipient_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_2b",
+  "alpha": 0.05,
+  "seed": 42,
+  "svd_rank": 128,
+  "target_layers": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "layer_mapping": {
+    "8": 12,
+    "9": 13,
+    "10": 14,
+    "11": 15,
+    "12": 16,
+    "13": 17,
+    "14": 18,
+    "15": 19,
+    "16": 24,
+    "17": 25,
+    "18": 26,
+    "19": 27,
+    "20": 28,
+    "21": 29,
+    "22": 30,
+    "23": 31
+  },
+  "layer_type_alignment": {
+    "total_mapped_layers": 16,
+    "strict_type_match": true,
+    "matched_counts": {
+      "linear_attention": 12,
+      "full_attention": 4
+    }
+  },
+  "target_projections": [
+    "down_proj.weight"
+  ],
+  "target_tensor_count": 16,
+  "bundle_path": "hf_cache/stage2_bundles/9b_to_2b/c3_bundle.safetensors",
+  "bundle_size_bytes": 33559008,
+  "bundle_size_mb": 32.004,
+  "bundle_sha256": "557e7f1c9e0500432a8b94404dca43a58675d7a3d87a87121df0271533607368",
+  "svd_summary": {
+    "mean_explained_variance_ratio": 0.17234692947483266,
+    "min_explained_variance_ratio": 0.14979932625233447,
+    "max_explained_variance_ratio": 0.19831748410601735
+  },
+  "per_tensor_svd": {
+    "model.language_model.layers.8.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.17796184557219444,
+      "top_singular_value": 2.8488645553588867,
+      "min_kept_singular_value": 1.3122261762619019
+    },
+    "model.language_model.layers.9.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.1842075135348411,
+      "top_singular_value": 2.0589869022369385,
+      "min_kept_singular_value": 1.3134138584136963
+    },
+    "model.language_model.layers.10.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.18462809784098422,
+      "top_singular_value": 3.2039663791656494,
+      "min_kept_singular_value": 1.3112119436264038
+    },
+    "model.language_model.layers.11.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.19831748410601735,
+      "top_singular_value": 2.2558867931365967,
+      "min_kept_singular_value": 1.3406565189361572
+    },
+    "model.language_model.layers.12.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.18781694501630627,
+      "top_singular_value": 2.2188057899475098,
+      "min_kept_singular_value": 1.3244044780731201
+    },
+    "model.language_model.layers.13.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.18199663927667548,
+      "top_singular_value": 2.1748220920562744,
+      "min_kept_singular_value": 1.3233283758163452
+    },
+    "model.language_model.layers.14.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.1614020310271595,
+      "top_singular_value": 1.8067857027053833,
+      "min_kept_singular_value": 1.2951017618179321
+    },
+    "model.language_model.layers.15.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.15963796372073508,
+      "top_singular_value": 2.3904526233673096,
+      "min_kept_singular_value": 1.337372064590454
+    },
+    "model.language_model.layers.16.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.14979932625233447,
+      "top_singular_value": 1.549776315689087,
+      "min_kept_singular_value": 1.358849287033081
+    },
+    "model.language_model.layers.17.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.15432686887698618,
+      "top_singular_value": 1.5883456468582153,
+      "min_kept_singular_value": 1.3948752880096436
+    },
+    "model.language_model.layers.18.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.16944629791633006,
+      "top_singular_value": 1.854917287826538,
+      "min_kept_singular_value": 1.4462060928344727
+    },
+    "model.language_model.layers.19.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.17057456488729592,
+      "top_singular_value": 1.9932081699371338,
+      "min_kept_singular_value": 1.4348580837249756
+    },
+    "model.language_model.layers.20.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.16122099048110672,
+      "top_singular_value": 1.7869081497192383,
+      "min_kept_singular_value": 1.4409922361373901
+    },
+    "model.language_model.layers.21.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.17256023436941692,
+      "top_singular_value": 2.0980677604675293,
+      "min_kept_singular_value": 1.4585880041122437
+    },
+    "model.language_model.layers.22.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.16669880024547806,
+      "top_singular_value": 1.9998940229415894,
+      "min_kept_singular_value": 1.4390419721603394
+    },
+    "model.language_model.layers.23.mlp.down_proj.weight": {
+      "rank": 128,
+      "explained_variance_ratio": 0.1769552684734609,
+      "top_singular_value": 2.9989988803863525,
+      "min_kept_singular_value": 1.3674761056900024
+    }
+  },
+  "verification": {
+    "verified_utc": "2026-12-19T22:59:25.067762+00:00",
+    "checkpoint_replay_sha256": "45316d83a949bf8e4c3f71a24b37984ed7740a5447883ceb4744c1b924761c9e",
+    "shard_sha256s": {
+      "model.safetensors-00001-of-00001.safetensors": "f1c989a448ba5d2f146be9893c628b036ce23eb5752c7a9d4f0141c4bbdef546"
+    },
+    "deterministic_2x_replay_verified": true,
+    "total_params": 2274069824,
+    "frozen_tensors_verified": 297,
+    "changed_tensor_count": 16,
+    "changed_params": 198012587,
+    "overall_relative_frobenius_norm": 0.006730776817207294,
+    "exact_reversion_verified": true,
+    "forward_sanity_all_finite": true
+  }
+}

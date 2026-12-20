@@ -88,6 +88,88 @@ def inspect_safetensors_header(path: str | Path) -> dict[str, Any]:
     }
 
 
+def inspect_checkpoint_inventory(
+    checkpoint_or_file: str | Path,
+    frozen_prefixes: Iterable[str] = DEFAULT_FROZEN_PREFIXES,
+) -> dict[str, Any]:
+    """Inspect headers across all shards of a checkpoint directory (or single .safetensors file) without loading weights."""
+    p = Path(checkpoint_or_file)
+    frozen_tuple = tuple(frozen_prefixes)
+    index_file: str | None = None
+    weight_map: dict[str, str] | None = None
+
+    if p.is_file():
+        shards = [p]
+    else:
+        index_path = p / "model.safetensors.index.json"
+        if index_path.exists():
+            index_file = str(index_path)
+            index_data = json.loads(index_path.read_text(encoding="utf-8"))
+            weight_map = dict(index_data["weight_map"])
+            shards = sorted({p / shard_name for shard_name in weight_map.values()})
+        else:
+            shards = sorted(p.glob("*.safetensors"))
+
+    if not shards:
+        raise FileNotFoundError(f"No .safetensors files found in {p}")
+
+    shard_summaries: list[dict[str, Any]] = []
+    tensors: dict[str, dict[str, Any]] = {}
+    group_params: dict[str, int] = {}
+    total_params = 0
+    total_tensor_bytes = 0
+    total_file_size_bytes = 0
+    frozen_tensor_count = 0
+
+    for shard_path in shards:
+        if not shard_path.exists():
+            raise FileNotFoundError(f"Missing safetensors shard referenced by checkpoint: {shard_path}")
+        hdr = inspect_safetensors_header(shard_path)
+        total_params += int(hdr["total_params"])
+        total_tensor_bytes += int(hdr["total_tensor_bytes"])
+        total_file_size_bytes += int(hdr["file_size_bytes"])
+        for g, cnt in hdr["group_params"].items():
+            group_params[g] = group_params.get(g, 0) + int(cnt)
+        shard_summaries.append(
+            {
+                "filename": shard_path.name,
+                "file_size_bytes": int(hdr["file_size_bytes"]),
+                "tensor_count": int(hdr["tensor_count"]),
+                "total_params": int(hdr["total_params"]),
+                "total_tensor_bytes": int(hdr["total_tensor_bytes"]),
+            }
+        )
+        for name, info in hdr["tensors"].items():
+            if frozen_tuple and name.startswith(frozen_tuple):
+                frozen_tensor_count += 1
+            tensors[name] = {
+                **info,
+                "shard_file": shard_path.name,
+            }
+
+    if weight_map is not None:
+        missing = sorted(set(weight_map.keys()) - set(tensors.keys()))
+        if missing:
+            raise KeyError(
+                f"Index {index_file} references {len(missing)} tensor(s) missing from shard headers: {missing[:5]}"
+            )
+
+    return {
+        "checkpoint_dir": str(p),
+        "index_file": index_file,
+        "shard_count": len(shards),
+        "shards": shard_summaries,
+        "tensor_count": len(tensors),
+        "total_params": total_params,
+        "total_tensor_bytes": total_tensor_bytes,
+        "total_file_size_bytes": total_file_size_bytes,
+        "frozen_prefixes": list(frozen_tuple),
+        "frozen_tensor_count": frozen_tensor_count,
+        "group_params": dict(sorted(group_params.items())),
+        "tensors": tensors,
+    }
+
+
 def _resolve_tensor_file(checkpoint_or_file: str | Path, tensor_name: str) -> Path:
     """Resolve either a single .safetensors file or a checkpoint directory with index/single shard."""
     p = Path(checkpoint_or_file)
@@ -169,23 +251,46 @@ def read_tensor_slice(
 ) -> dict[str, Any]:
     """Read a strictly bounded slice of a tensor and return metadata + float32 list values."""
     shard_path = _resolve_tensor_file(checkpoint_or_file, tensor_name)
+    header = inspect_safetensors_header(shard_path)
+    if tensor_name not in header["tensors"]:
+        raise KeyError(f"Tensor '{tensor_name}' not in {shard_path}")
+    info = header["tensors"][tensor_name]
+    shape = list(info["shape"])
+    if len(shape) == 0:
+        raise ValueError(f"Scalar tensor '{tensor_name}' cannot be sliced by rows")
+    r0 = max(0, row_start)
+    r1 = shape[0] if row_end is None else min(shape[0], row_end)
+    if r0 >= r1:
+        raise ValueError(f"Empty row range [{r0}, {r1}) for shape {shape}")
+
+    c0: int | None = None
+    c1: int | None = None
+    if len(shape) == 1:
+        expected_shape = [r1 - r0]
+    elif col_start is not None or col_end is not None:
+        c0 = 0 if col_start is None else max(0, col_start)
+        c1 = shape[1] if col_end is None else min(shape[1], col_end)
+        if c0 >= c1:
+            raise ValueError(f"Empty col range [{c0}, {c1}) for shape {shape}")
+        expected_shape = [r1 - r0, c1 - c0, *shape[2:]]
+    else:
+        expected_shape = [r1 - r0, *shape[1:]]
+
+    expected_numel = 1
+    for dim in expected_shape:
+        expected_numel *= int(dim)
+    elem_size = int(info["nbytes"]) // max(int(info["numel"]), 1)
+    expected_bytes = expected_numel * elem_size
+    if expected_bytes > max_bytes:
+        raise ValueError(
+            f"Requested slice of '{tensor_name}' is {expected_bytes} bytes > max_bytes={max_bytes}"
+        )
+
     with safe_open(shard_path, framework="pt", device="cpu") as f:
         slice_obj = f.get_slice(tensor_name)
-        shape = list(slice_obj.get_shape())
-        if len(shape) == 0:
-            raise ValueError(f"Scalar tensor '{tensor_name}' cannot be sliced by rows")
-        r0 = max(0, row_start)
-        r1 = shape[0] if row_end is None else min(shape[0], row_end)
-        if r0 >= r1:
-            raise ValueError(f"Empty row range [{r0}, {r1}) for shape {shape}")
-
         if len(shape) == 1:
             sub = slice_obj[r0:r1]
-        elif col_start is not None or col_end is not None:
-            c0 = 0 if col_start is None else max(0, col_start)
-            c1 = shape[1] if col_end is None else min(shape[1], col_end)
-            if c0 >= c1:
-                raise ValueError(f"Empty col range [{c0}, {c1}) for shape {shape}")
+        elif c0 is not None and c1 is not None:
             sub = slice_obj[r0:r1, c0:c1]
         else:
             sub = slice_obj[r0:r1]

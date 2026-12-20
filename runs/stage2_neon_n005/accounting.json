@@ -1,0 +1,29 @@
+{
+  "session_id": "n005_neon_9b_08b_t2",
+  "pair": "9b_to_08b",
+  "track": "T2",
+  "agent": "Gemini 4 Neon (Antigravity isolated subagent, Option 2A)",
+  "dev_trials_used": 12,
+  "max_dev_trials": 12,
+  "donor_bytes_accessed": 198898240,
+  "max_donor_bytes": 200000000,
+  "donor_tensors_used": [
+    "model.language_model.layers.27.self_attn.q_proj.weight",
+    "model.language_model.layers.27.self_attn.v_proj.weight"
+  ],
+  "donor_tensors_used_bytes": 75497472,
+  "donor_forward_passes": 48,
+  "max_donor_forward_passes": 64,
+  "recipient_forward_passes": 959643,
+  "gradient_steps": 0,
+  "changed_params": 2609858,
+  "overall_relative_frobenius_norm": 0.007681056056063488,
+  "frozen_vision_tensors_verified": 153,
+  "reversion_verified": true,
+  "deterministic_replay_verified": true,
+  "donor_override_verified": true,
+  "donor_override_dir_verified": true,
+  "wall_sec": 12120.0,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null
+}

@@ -1,0 +1,56 @@
+{
+  "session_id": "n005_neon_9b_08b_t2",
+  "pair": "9b_to_08b",
+  "track": "T2",
+  "run_dir": "runs/stage2_neon_n005",
+  "arms": {
+    "T2": {
+      "session_id": "n005_neon_9b_08b_t2",
+      "pair": "9b_to_08b",
+      "arm": "T2",
+      "script": "runs/stage2_neon_n005/apply_t2.py",
+      "script_sha256": "11a1c2e71064379e627afbbe490244c82bda136aa2b281891ef95c59a9bea8d1",
+      "replay_sha256": "6f5cfc2c09d2144280b6817c5c436a3ab178b5cc23507011582edefaa7d01125",
+      "matches_archived_sha256": null,
+      "deterministic_2x": true,
+      "total_params": 873438784,
+      "frozen_vision_tensors_verified": 153,
+      "changed_params": null,
+      "overall_relative_frobenius_norm": null,
+      "reversion_verified": true,
+      "reversion_info": {
+        "base_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_0.8b",
+        "edited_dir": "/var/folders/_4/b1wb8tt920z8xkz620d36h440000gn/T/awst_verify_n005_neon_9b_08b_t2_T2_o3qy9g2d/reverted",
+        "tensor_count": 488,
+        "total_params": 873438784,
+        "frozen_prefixes": [
+          "model.visual.",
+          "visual."
+        ],
+        "frozen_tensors_verified": 153,
+        "changed_tensor_count": 0,
+        "changed_params": 0,
+        "changed_fraction": 0.0,
+        "overall_delta_frobenius_norm": 0.0,
+        "overall_relative_frobenius_norm": 0.0,
+        "changed_tensors": []
+      },
+      "reverted_sha256": "04b1c301231dd422b8860db31311ab2721511346a32cb1e079c4c4e5f1fe4696",
+      "donor_tensors_used": [
+        "model.language_model.layers.27.self_attn.q_proj.weight",
+        "model.language_model.layers.27.self_attn.v_proj.weight"
+      ],
+      "donor_bundle_bytes": 75497472,
+      "donor_bundle_mb": 75.497,
+      "donor_bundle_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/stage2_bundles/n005_neon_9b_08b_t2_T2/donor_bundle.safetensors",
+      "donor_bundle_sha256": "db55131ad02d235a53364899829771054ca964ebd0403492a1f79dc77d3cb1c0",
+      "sentinel_donor_override_dict_exact": true,
+      "sentinel_donor_override_dir_exact": true,
+      "sentinel_cli_donor_override_dir_exact": true,
+      "c5_seed42_distinct_sha256": "446008d8b8f79c944f993e6cc4e15e8a15f0777465a52c365e2f6605761051f9",
+      "c5_seed42_rel_frob": null,
+      "c5_seed42_reversion_verified": true
+    }
+  },
+  "all_checks_passed": true
+}

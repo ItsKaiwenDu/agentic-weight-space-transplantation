@@ -363,6 +363,8 @@ def verify_arm(
             return result
         finally:
             sys.path[:] = old_sys_path
+            for _k in [k for k in list(sys.modules) if k == "toolbox" or k.startswith("toolbox.")]:
+                sys.modules.pop(_k, None)
 
 
 def main() -> None:

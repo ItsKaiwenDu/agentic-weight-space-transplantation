@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import math
 import re
 from decimal import Decimal, InvalidOperation
 from typing import Any
@@ -807,12 +808,31 @@ def _sympy_exprs_equal(e1: sympy.Expr, e2: sympy.Expr) -> bool:
             try:
                 v1 = complex(e1.evalf(30))
                 v2 = complex(e2.evalf(30))
-                scale = max(1.0, abs(v1), abs(v2))
-                if abs(v1 - v2) <= 1e-9 * scale:
-                    return True
-                # If clearly numerically different, avoid expensive simplify
-                if abs(v1 - v2) > 1e-4 * scale:
-                    return False
+                if (
+                    math.isfinite(v1.real)
+                    and math.isfinite(v1.imag)
+                    and math.isfinite(v2.real)
+                    and math.isfinite(v2.imag)
+                ):
+                    scale = max(1.0, abs(v1), abs(v2))
+                    delta = abs(v1 - v2)
+                    if math.isfinite(scale) and math.isfinite(delta):
+                        if delta <= 1e-9 * scale:
+                            return True
+                        # If clearly numerically different, avoid expensive simplify
+                        if delta > 1e-4 * scale:
+                            return False
+                else:
+                    # Guard against float64 overflow (e.g., 2**1989 vs -1/2 -> inf <= inf)
+                    f1 = e1.evalf(50)
+                    f2 = e2.evalf(50)
+                    if f1.is_number and f2.is_number:
+                        d_sym = sympy.Abs(f1 - f2).evalf(50)
+                        s_sym = sympy.Max(sympy.Integer(1), sympy.Abs(f1), sympy.Abs(f2)).evalf(50)
+                        if d_sym <= sympy.Float("1e-9") * s_sym:
+                            return True
+                        if d_sym > sympy.Float("1e-4") * s_sym:
+                            return False
             except Exception:
                 pass
 

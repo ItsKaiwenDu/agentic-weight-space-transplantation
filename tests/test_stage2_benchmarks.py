@@ -264,6 +264,20 @@ def test_math_grader_extraction_methods_and_no_eval() -> None:
     assert "parse_expr" not in called_names
 
 
+def test_math_grader_huge_power_overflow_regression() -> None:
+    """Regression guard for H014 finding: 2^{1989} must not overflow to inf <= inf against -1/2."""
+    ok, pred, method = math_answers_match(r"Therefore \boxed{2^{1989}}.", r"-\frac{1}{2}")
+    assert ok is False
+    assert pred == "2^{1989}"
+    assert method == "boxed"
+
+    ok_eq, _, _ = math_answers_match(r"\boxed{2^{1989}}", r"2^{1989}")
+    assert ok_eq is True
+
+    ok_neq, _, _ = math_answers_match(r"\boxed{2^{1989}}", r"2^{1988}")
+    assert ok_neq is False
+
+
 def test_math_grader_self_consistency_on_math_dev_and_val() -> None:
     for rel in ("data/development/math_dev.jsonl", "data/validation/math_val.jsonl"):
         p = REPO_ROOT / rel

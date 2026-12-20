@@ -1,0 +1,864 @@
+{
+  "C0_raw": {
+    "n": 18,
+    "correct": 11,
+    "truncated": 3,
+    "loop": 3,
+    "flagged": 4,
+    "invalid": 0,
+    "generated_tokens": 9974,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 2,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 4176
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1812
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1517
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2469
+      }
+    },
+    "recipient_forward_passes": 9989,
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "discordant": 0,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "C0_B": {
+    "n": 27,
+    "correct": 13,
+    "truncated": 4,
+    "loop": 4,
+    "flagged": 6,
+    "invalid": 0,
+    "generated_tokens": 14631,
+    "datasets": {
+      "hard": {
+        "n": 9,
+        "correct": 5,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 5543
+      },
+      "easy": {
+        "n": 9,
+        "correct": 6,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 2755
+      },
+      "gsm": {
+        "n": 6,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 3279
+      },
+      "math": {
+        "n": 3,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3054
+      }
+    },
+    "recipient_forward_passes": 14654,
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "discordant": 0,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "C0_C": {
+    "n": 54,
+    "correct": 28,
+    "truncated": 10,
+    "loop": 7,
+    "flagged": 11,
+    "invalid": 0,
+    "generated_tokens": 34428,
+    "datasets": {
+      "hard": {
+        "n": 18,
+        "correct": 10,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 9444
+      },
+      "easy": {
+        "n": 18,
+        "correct": 10,
+        "truncated": 4,
+        "loop": 3,
+        "flagged": 4,
+        "invalid": 0,
+        "generated_tokens": 8878
+      },
+      "gsm": {
+        "n": 12,
+        "correct": 7,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 6139
+      },
+      "math": {
+        "n": 6,
+        "correct": 1,
+        "truncated": 4,
+        "loop": 4,
+        "flagged": 5,
+        "invalid": 0,
+        "generated_tokens": 9967
+      }
+    },
+    "recipient_forward_passes": 34472,
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "discordant": 0,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T01": {
+    "n": 18,
+    "correct": 12,
+    "truncated": 4,
+    "loop": 2,
+    "flagged": 4,
+    "invalid": 0,
+    "generated_tokens": 10470,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 2,
+        "loop": 1,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3816
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2541
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1397
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2716
+      }
+    },
+    "recipient_forward_passes": 10484,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0001"
+      ],
+      "losses": [],
+      "discordant": 1,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T02": {
+    "n": 18,
+    "correct": 12,
+    "truncated": 3,
+    "loop": 3,
+    "flagged": 3,
+    "invalid": 0,
+    "generated_tokens": 9556,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3829
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1756
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1518
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2453
+      }
+    },
+    "recipient_forward_passes": 9571,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0001"
+      ],
+      "losses": [],
+      "discordant": 1,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T03": {
+    "n": 18,
+    "correct": 11,
+    "truncated": 3,
+    "loop": 3,
+    "flagged": 4,
+    "invalid": 0,
+    "generated_tokens": 10028,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 2,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 4002
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1783
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1444
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2799
+      }
+    },
+    "recipient_forward_passes": 10043,
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "discordant": 0,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T04": {
+    "n": 18,
+    "correct": 13,
+    "truncated": 1,
+    "loop": 1,
+    "flagged": 2,
+    "invalid": 0,
+    "generated_tokens": 9305,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 3491
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1775
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1577
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2462
+      }
+    },
+    "recipient_forward_passes": 9322,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0000",
+        "dev_mult_hard_0001"
+      ],
+      "losses": [],
+      "discordant": 2,
+      "two_sided_exact_p": 0.5
+    }
+  },
+  "T05": {
+    "n": 18,
+    "correct": 11,
+    "truncated": 4,
+    "loop": 3,
+    "flagged": 4,
+    "invalid": 0,
+    "generated_tokens": 11088,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 2,
+        "loop": 1,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3740
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1731
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1521
+      },
+      "math": {
+        "n": 2,
+        "correct": 0,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 4096
+      }
+    },
+    "recipient_forward_passes": 11102,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0001"
+      ],
+      "losses": [
+        "math_dev_0000"
+      ],
+      "discordant": 2,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T06": {
+    "n": 18,
+    "correct": 13,
+    "truncated": 4,
+    "loop": 4,
+    "flagged": 5,
+    "invalid": 0,
+    "generated_tokens": 11182,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3803
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 1,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3180
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1427
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2772
+      }
+    },
+    "recipient_forward_passes": 11196,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0000",
+        "dev_mult_hard_0001",
+        "dev_carry_add_sub_0000"
+      ],
+      "losses": [
+        "dev_mult_2x2_3x1_0000"
+      ],
+      "discordant": 4,
+      "two_sided_exact_p": 0.625
+    }
+  },
+  "T07": {
+    "n": 18,
+    "correct": 11,
+    "truncated": 4,
+    "loop": 3,
+    "flagged": 5,
+    "invalid": 0,
+    "generated_tokens": 9995,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 2,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 3755
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2411
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1361
+      },
+      "math": {
+        "n": 2,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2468
+      }
+    },
+    "recipient_forward_passes": 10009,
+    "paired": {
+      "wins": [],
+      "losses": [],
+      "discordant": 0,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T08": {
+    "n": 18,
+    "correct": 12,
+    "truncated": 2,
+    "loop": 2,
+    "flagged": 3,
+    "invalid": 0,
+    "generated_tokens": 9528,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 1,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3517
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1787
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1680
+      },
+      "math": {
+        "n": 2,
+        "correct": 0,
+        "truncated": 1,
+        "loop": 0,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 2544
+      }
+    },
+    "recipient_forward_passes": 9544,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0000",
+        "dev_mult_hard_0001"
+      ],
+      "losses": [
+        "math_dev_0000"
+      ],
+      "discordant": 3,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T09": {
+    "n": 18,
+    "correct": 11,
+    "truncated": 2,
+    "loop": 3,
+    "flagged": 3,
+    "invalid": 0,
+    "generated_tokens": 10574,
+    "datasets": {
+      "hard": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 0,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 3201
+      },
+      "easy": {
+        "n": 6,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1873
+      },
+      "gsm": {
+        "n": 4,
+        "correct": 4,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 1404
+      },
+      "math": {
+        "n": 2,
+        "correct": 0,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 4096
+      }
+    },
+    "recipient_forward_passes": 10590,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0001"
+      ],
+      "losses": [
+        "math_dev_0000"
+      ],
+      "discordant": 2,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T04_B": {
+    "n": 27,
+    "correct": 14,
+    "truncated": 4,
+    "loop": 4,
+    "flagged": 7,
+    "invalid": 0,
+    "generated_tokens": 16231,
+    "datasets": {
+      "hard": {
+        "n": 9,
+        "correct": 5,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 4,
+        "invalid": 0,
+        "generated_tokens": 5787
+      },
+      "easy": {
+        "n": 9,
+        "correct": 6,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 1,
+        "invalid": 0,
+        "generated_tokens": 3431
+      },
+      "gsm": {
+        "n": 6,
+        "correct": 2,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 2541
+      },
+      "math": {
+        "n": 3,
+        "correct": 1,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 4472
+      }
+    },
+    "recipient_forward_passes": 16254,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0004",
+        "gsm8k_dev_0004"
+      ],
+      "losses": [
+        "dev_mult_hard_0003"
+      ],
+      "discordant": 3,
+      "two_sided_exact_p": 1.0
+    }
+  },
+  "T06_B": {
+    "n": 27,
+    "correct": 16,
+    "truncated": 3,
+    "loop": 2,
+    "flagged": 5,
+    "invalid": 0,
+    "generated_tokens": 14843,
+    "datasets": {
+      "hard": {
+        "n": 9,
+        "correct": 4,
+        "truncated": 2,
+        "loop": 1,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 5850
+      },
+      "easy": {
+        "n": 9,
+        "correct": 7,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 2594
+      },
+      "gsm": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 2712
+      },
+      "math": {
+        "n": 3,
+        "correct": 2,
+        "truncated": 1,
+        "loop": 1,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 3687
+      }
+    },
+    "recipient_forward_passes": 14867,
+    "paired": {
+      "wins": [
+        "dev_mult_2x2_3x1_0003",
+        "gsm8k_dev_0007",
+        "gsm8k_dev_0008",
+        "math_dev_0004"
+      ],
+      "losses": [
+        "dev_mult_hard_0002"
+      ],
+      "discordant": 5,
+      "two_sided_exact_p": 0.375
+    }
+  },
+  "T06_C": {
+    "n": 54,
+    "correct": 28,
+    "truncated": 9,
+    "loop": 6,
+    "flagged": 10,
+    "invalid": 0,
+    "generated_tokens": 33786,
+    "datasets": {
+      "hard": {
+        "n": 18,
+        "correct": 11,
+        "truncated": 0,
+        "loop": 0,
+        "flagged": 0,
+        "invalid": 0,
+        "generated_tokens": 9245
+      },
+      "easy": {
+        "n": 18,
+        "correct": 9,
+        "truncated": 5,
+        "loop": 3,
+        "flagged": 5,
+        "invalid": 0,
+        "generated_tokens": 8792
+      },
+      "gsm": {
+        "n": 12,
+        "correct": 5,
+        "truncated": 2,
+        "loop": 1,
+        "flagged": 2,
+        "invalid": 0,
+        "generated_tokens": 6513
+      },
+      "math": {
+        "n": 6,
+        "correct": 3,
+        "truncated": 2,
+        "loop": 2,
+        "flagged": 3,
+        "invalid": 0,
+        "generated_tokens": 9236
+      }
+    },
+    "recipient_forward_passes": 33831,
+    "paired": {
+      "wins": [
+        "dev_mult_hard_0005",
+        "dev_carry_hard_0007",
+        "dev_carry_hard_0009",
+        "dev_word_2step_0007",
+        "math_dev_0007",
+        "math_dev_0008"
+      ],
+      "losses": [
+        "dev_carry_hard_0005",
+        "dev_mult_hard_0007",
+        "dev_mult_2x2_3x1_0005",
+        "dev_carry_add_sub_0008",
+        "gsm8k_dev_0011",
+        "gsm8k_dev_0020"
+      ],
+      "discordant": 12,
+      "two_sided_exact_p": 1.0
+    }
+  }
+}

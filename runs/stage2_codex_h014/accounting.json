@@ -1,0 +1,59 @@
+{
+  "session_id": "h014_astra63_9b_08b_t2",
+  "pair": "9b_to_08b",
+  "track": "T2",
+  "agent": "Codex",
+  "target_agent": "GPT-6.3 Astra via Codex",
+  "finalist": "T06",
+  "dev_trials_used": 12,
+  "distinct_candidate_edits": 9,
+  "donor_bytes_accessed": 165184000,
+  "donor_bytes_breakdown": {
+    "survey": 83919360,
+    "keys": 50331648,
+    "strata": 14155776,
+    "final_apply": 16777216
+  },
+  "donor_tensors_used": [
+    "model.language_model.layers.27.self_attn.k_proj.weight",
+    "model.language_model.layers.31.self_attn.k_proj.weight"
+  ],
+  "donor_tensor_bytes": 16777216,
+  "donor_forward_passes": 64,
+  "recipient_forward_passes": 215992,
+  "recipient_prompt_probes": 64,
+  "recipient_eval_prompts": 369,
+  "recipient_generated_tokens": 215619,
+  "gradient_steps": 0,
+  "total_params": 873438784,
+  "changed_params": 9813,
+  "changed_tensor_count": 1,
+  "overall_relative_frobenius_norm": 0.00010807315310438523,
+  "frozen_vision_tensors_verified": 153,
+  "reversion_verified": true,
+  "wall_sec": 1950.28,
+  "measurement_start_utc": "2026-12-20T04:25:27.636704+00:00",
+  "measurement_end_utc": "2026-12-20T04:57:57.916217+00:00",
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null,
+  "confirmation_frozen": {
+    "C0_C": {
+      "correct": 28,
+      "n": 54,
+      "truncated": 10,
+      "loop": 7
+    },
+    "T06_C": {
+      "correct": 28,
+      "n": 54,
+      "truncated": 9,
+      "loop": 6
+    }
+  },
+  "grading_note": "The frozen symbolic grader awarded T06_C a false positive on math_dev_0008. See grade_check.json.",
+  "confirmation_sensitivity_only": {
+    "C0_C": 28,
+    "T06_C": 27,
+    "n": 54
+  }
+}

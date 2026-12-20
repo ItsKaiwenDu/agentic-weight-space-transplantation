@@ -1,0 +1,24 @@
+{
+  "accepted_string_mismatches": [
+    [
+      "T06_C",
+      "math_dev_0008",
+      "2^{1989}",
+      "-\\frac{1}{2}"
+    ]
+  ],
+  "id": "math_dev_0008",
+  "run": "T06_C",
+  "pred_answer": "2^{1989}",
+  "gold_answer": "-\\frac{1}{2}",
+  "exact_equal": false,
+  "frozen_grade": true,
+  "float_error": "inf",
+  "float_tolerance": "inf",
+  "float_comparison": true,
+  "sensitivity_only": {
+    "C0_C": 28,
+    "T06_C": 27,
+    "n": 54
+  }
+}

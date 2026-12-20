@@ -1,0 +1,86 @@
+{
+  "timestamp_utc": "2026-12-20T04:48:36.626153+00:00",
+  "provenance": {
+    "session_id": "h014_astra63_9b_08b_t2",
+    "pair": "9b_to_08b",
+    "track": "T2",
+    "candidate": "T06",
+    "method": {
+      "operation": "key_tail_energy_digit_contrast",
+      "recipient_donor_layer_pairs": [
+        [
+          19,
+          27
+        ],
+        [
+          23,
+          31
+        ]
+      ],
+      "weakest_directions_per_head": 128,
+      "energy_ratio_exponent": 0.25,
+      "token_ids": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "digit_row_norms_preserved_before_rounding": true
+    },
+    "donor_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "donor_tensors_used": [
+      "model.language_model.layers.27.self_attn.k_proj.weight",
+      "model.language_model.layers.31.self_attn.k_proj.weight"
+    ],
+    "donor_tensors": [
+      "model.language_model.layers.27.self_attn.k_proj.weight",
+      "model.language_model.layers.31.self_attn.k_proj.weight"
+    ],
+    "donor_tensor_bytes": 16777216,
+    "donor_bytes_accessed": 16777216,
+    "recipient_tensors": [
+      "model.language_model.embed_tokens.weight"
+    ],
+    "gradient_steps": 0,
+    "reversion_verified": true
+  },
+  "invariants": {
+    "base_dir": "/Users/kaiwendu/awst_stage2/h014_astra63_9b_08b_t2/models/recipient",
+    "edited_dir": "/Users/kaiwendu/awst_stage2/h014_astra63_9b_08b_t2/outputs/final",
+    "tensor_count": 488,
+    "total_params": 873438784,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 153,
+    "changed_tensor_count": 1,
+    "changed_params": 9813,
+    "changed_fraction": 1.1234902983195213e-05,
+    "overall_delta_frobenius_norm": 0.10172477009972979,
+    "overall_relative_frobenius_norm": 0.00010807315310438523,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.embed_tokens.weight",
+        "group": "embed_lm_head",
+        "shape": [
+          248320,
+          1024
+        ],
+        "numel": 254279680,
+        "changed_elements": 9813,
+        "delta_frobenius_norm": 0.10172477009972979,
+        "base_frobenius_norm": 314.08790320147637,
+        "relative_frobenius_norm": 0.00032387356871390525
+      }
+    ]
+  },
+  "reversion_verified": true,
+  "reverted_changed_params": 0
+}

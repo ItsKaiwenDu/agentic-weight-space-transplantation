@@ -1,0 +1,55 @@
+{
+  "session_id": "n007_neon_9b_2b_t2",
+  "pair": "9b_to_2b",
+  "track": "T2",
+  "run_dir": "runs/stage2_neon_n007",
+  "arms": {
+    "T2": {
+      "session_id": "n007_neon_9b_2b_t2",
+      "pair": "9b_to_2b",
+      "arm": "T2",
+      "script": "runs/stage2_neon_n007/apply_t2.py",
+      "script_sha256": "1f88df48ee2fe25754f5766077487907f3c659958d51c5e29a3b5e077b6b12ce",
+      "replay_sha256": "dc78274779d627276013e5a50cd999c6bef30a140d0af09bd8a21e5eaf46e341",
+      "matches_archived_sha256": null,
+      "deterministic_2x": true,
+      "total_params": 2274069824,
+      "frozen_vision_tensors_verified": 297,
+      "changed_params": null,
+      "overall_relative_frobenius_norm": null,
+      "reversion_verified": true,
+      "reversion_info": {
+        "base_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_2b",
+        "edited_dir": "/var/folders/_4/b1wb8tt920z8xkz620d36h440000gn/T/awst_verify_n007_neon_9b_2b_t2_T2_qu_ls59d/reverted",
+        "tensor_count": 632,
+        "total_params": 2274069824,
+        "frozen_prefixes": [
+          "model.visual.",
+          "visual."
+        ],
+        "frozen_tensors_verified": 297,
+        "changed_tensor_count": 0,
+        "changed_params": 0,
+        "changed_fraction": 0.0,
+        "overall_delta_frobenius_norm": 0.0,
+        "overall_relative_frobenius_norm": 0.0,
+        "changed_tensors": []
+      },
+      "reverted_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+      "donor_tensors_used": [
+        "model.language_model.layers.31.mlp.down_proj.weight"
+      ],
+      "donor_bundle_bytes": 100663296,
+      "donor_bundle_mb": 100.663,
+      "donor_bundle_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/stage2_bundles/n007_neon_9b_2b_t2_T2/donor_bundle.safetensors",
+      "donor_bundle_sha256": "d1094c139769f5b0e5507ed4382f0473d888ffe159966bfe9aba13ae69e9cfb4",
+      "sentinel_donor_override_dict_exact": true,
+      "sentinel_donor_override_dir_exact": true,
+      "sentinel_cli_donor_override_dir_exact": true,
+      "c5_seed42_distinct_sha256": "0aa2d10ec2802d9f0556b58953e19ec708c60953aebaf370a16e127c081a4b93",
+      "c5_seed42_rel_frob": null,
+      "c5_seed42_reversion_verified": true
+    }
+  },
+  "all_checks_passed": true
+}

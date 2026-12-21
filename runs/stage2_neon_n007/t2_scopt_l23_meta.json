@@ -1,0 +1,53 @@
+{
+  "session_id": "n007_neon_9b_2b_t2",
+  "method": "SCOPT_L23_MLP_DownProj",
+  "description": "Subspace-Confined Orthogonal Procrustes Transplantation (SCOPT) from Qwen3.5-9B D-L31.mlp.down_proj to Qwen3.5-2B R-L23.mlp.down_proj on the top-64 shared final-layer readout subspace.",
+  "donor_tensor": "model.language_model.layers.31.mlp.down_proj.weight",
+  "donor_tensor_shape": [
+    4096,
+    12288
+  ],
+  "donor_tensor_dtype": "BF16",
+  "donor_tensor_nbytes": 100663296,
+  "recipient_tensor": "model.language_model.layers.23.mlp.down_proj.weight",
+  "recipient_tensor_shape": [
+    2048,
+    6144
+  ],
+  "k": 64,
+  "alpha": 0.12,
+  "norm_match": true,
+  "basis_file": "t2_scopt_l23_basis.npz",
+  "basis_sha256": "df45ba17b76fbc06113761b87cb9a45f5b50f27affee5749e630e4407a2ed653",
+  "basis_file_bytes": 5884546,
+  "calibration_provenance": {
+    "track": "T2",
+    "gradient_steps": 0,
+    "n_prompts": 16,
+    "n_tokens": 843,
+    "prompt_ids": [
+      "math_dev_0011",
+      "math_dev_0012",
+      "math_dev_0013",
+      "math_dev_0014",
+      "math_dev_0022",
+      "math_dev_0028",
+      "gsm8k_dev_0008",
+      "gsm8k_dev_0009",
+      "gsm8k_dev_0010",
+      "gsm8k_dev_0011",
+      "gsm8k_dev_0012",
+      "gsm8k_dev_0013",
+      "dev_carry_hard_0003",
+      "dev_carry_hard_0004",
+      "dev_mult_hard_0003",
+      "dev_mult_hard_0004"
+    ],
+    "sources": [
+      "gsm8k_dev",
+      "math_dev",
+      "synthetic_hard_dev"
+    ]
+  },
+  "formula": "Wr_bi = UrR @ (UrR^T @ (W_r @ V_r)); W_p = UrR @ (U_d^T @ W_d @ B_k); s = ||Wr_bi||_F / ||W_p||_F; W_new = W_r + alpha * (s * W_p - Wr_bi) @ V_r^T"
+}

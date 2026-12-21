@@ -1,0 +1,87 @@
+{
+  "timestamp_utc": "2026-12-20T23:32:08.624809+00:00",
+  "provenance": {
+    "session_id": "n007_neon_9b_2b_t2",
+    "pair": "9b_to_2b",
+    "track": "T2",
+    "method": "SCOPT_L23_MLP_DownProj",
+    "formula": "Wr_bi = UrR @ (UrR^T @ (W_r @ V_r)); W_p = UrR @ (U_d^T @ W_d @ B_k); s = ||Wr_bi||_F / ||W_p||_F; W_new = W_r + alpha * (s * W_p - Wr_bi) @ V_r^T",
+    "k": 64,
+    "alpha": 0.12,
+    "norm_match": true,
+    "donor_source_mode": "donor_dir",
+    "donor_tensors_used": [
+      "model.language_model.layers.31.mlp.down_proj.weight"
+    ],
+    "donor_tensors": [
+      "model.language_model.layers.31.mlp.down_proj.weight"
+    ],
+    "donor_tensors_total_bytes": 100663296,
+    "recipient_tensors_modified": [
+      "model.language_model.layers.23.mlp.down_proj.weight"
+    ],
+    "basis_file": "t2_scopt_l23_basis.npz",
+    "basis_sha256": "df45ba17b76fbc06113761b87cb9a45f5b50f27affee5749e630e4407a2ed653",
+    "calibration_provenance": {
+      "track": "T2",
+      "gradient_steps": 0,
+      "n_prompts": 16,
+      "n_tokens": 843,
+      "prompt_ids": [
+        "math_dev_0011",
+        "math_dev_0012",
+        "math_dev_0013",
+        "math_dev_0014",
+        "math_dev_0022",
+        "math_dev_0028",
+        "gsm8k_dev_0008",
+        "gsm8k_dev_0009",
+        "gsm8k_dev_0010",
+        "gsm8k_dev_0011",
+        "gsm8k_dev_0012",
+        "gsm8k_dev_0013",
+        "dev_carry_hard_0003",
+        "dev_carry_hard_0004",
+        "dev_mult_hard_0003",
+        "dev_mult_hard_0004"
+      ],
+      "sources": [
+        "gsm8k_dev",
+        "math_dev",
+        "synthetic_hard_dev"
+      ]
+    },
+    "gradient_steps": 0
+  },
+  "invariants": {
+    "base_dir": "/private/tmp/awst_stage2/n007_neon_9b_2b_t2/models/recipient",
+    "edited_dir": "/private/tmp/awst_stage2/n007_neon_9b_2b_t2/work/tmp_ckpts/finalist_t2",
+    "tensor_count": 632,
+    "total_params": 2274069824,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 297,
+    "changed_tensor_count": 1,
+    "changed_params": 5361730,
+    "changed_fraction": 0.002357768413007181,
+    "overall_delta_frobenius_norm": 0.22502100998748786,
+    "overall_relative_frobenius_norm": 0.000168792729622006,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.layers.23.mlp.down_proj.weight",
+        "group": "text_mlp",
+        "shape": [
+          2048,
+          6144
+        ],
+        "numel": 12582912,
+        "changed_elements": 5361730,
+        "delta_frobenius_norm": 0.22502100998748786,
+        "base_frobenius_norm": 32.62815216153931,
+        "relative_frobenius_norm": 0.00689652937970337
+      }
+    ]
+  }
+}

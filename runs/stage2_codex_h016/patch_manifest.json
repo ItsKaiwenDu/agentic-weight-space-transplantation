@@ -1,0 +1,144 @@
+{
+  "timestamp_utc": "2026-12-21T01:28:59.123415+00:00",
+  "provenance": {
+    "session_id": "h016_astra63_9b_2b_t2",
+    "track": "T2",
+    "pair": "9b_to_2b",
+    "trial": "T10",
+    "method": "signed final-MLP column agreement on strategy tokens",
+    "donor_tensors_used": [
+      "model.language_model.layers.31.mlp.down_proj.weight"
+    ],
+    "donor_tensors": [
+      "model.language_model.layers.31.mlp.down_proj.weight"
+    ],
+    "donor_tensor_bytes": 100663296,
+    "donor_bytes": 100663296,
+    "donor_bytes_accessed": 196608,
+    "donor_source": "checkpoint",
+    "donor_columns": [
+      46,
+      185,
+      591,
+      1019,
+      1085,
+      2038,
+      2340,
+      2439,
+      3998,
+      4151,
+      4602,
+      5063,
+      5366,
+      7239,
+      7468,
+      7675,
+      8153,
+      8674,
+      10225,
+      10251,
+      10431,
+      10715,
+      10794,
+      11693
+    ],
+    "donor_row_selector": "8i and 8i+1, 0 <= i < 512",
+    "recipient_tensors": [
+      "model.language_model.embed_tokens.weight"
+    ],
+    "row_scales": [
+      {
+        "token_id": 1387,
+        "coefficient": 1.5,
+        "signed_columns": [
+          3998,
+          -10225,
+          -4151,
+          8674,
+          -7468,
+          -10794
+        ],
+        "agreement": 0.06040081572197911,
+        "gain": 1.0906012235829687
+      },
+      {
+        "token_id": 5129,
+        "coefficient": -1.5,
+        "signed_columns": [
+          -46,
+          -2340,
+          7675,
+          -1085,
+          185,
+          -7239
+        ],
+        "agreement": 0.0948016726771764,
+        "gain": 0.8577974909842354
+      },
+      {
+        "token_id": 5774,
+        "coefficient": 1.75,
+        "signed_columns": [
+          2038,
+          10431,
+          -10251,
+          -5366,
+          -11693,
+          -1019
+        ],
+        "agreement": 0.12615252363017207,
+        "gain": 1.2207669163528012
+      },
+      {
+        "token_id": 2923,
+        "coefficient": -1.0,
+        "signed_columns": [
+          4602,
+          -591,
+          -10715,
+          8153,
+          -5063,
+          -2439
+        ],
+        "agreement": 0.08957315524466733,
+        "gain": 0.9104268447553326
+      }
+    ],
+    "gradient_steps": 0
+  },
+  "invariants": {
+    "base_dir": "/Users/kaiwendu/awst_stage2/h016_astra63_9b_2b_t2/models/recipient",
+    "edited_dir": "/Users/kaiwendu/awst_stage2/h016_astra63_9b_2b_t2/outputs/scratch/final",
+    "tensor_count": 632,
+    "total_params": 2274069824,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 297,
+    "changed_tensor_count": 1,
+    "changed_params": 8192,
+    "changed_fraction": 3.6023520093989867e-06,
+    "overall_delta_frobenius_norm": 0.20190140008289795,
+    "overall_relative_frobenius_norm": 0.00015145025096275242,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.embed_tokens.weight",
+        "group": "embed_lm_head",
+        "shape": [
+          248320,
+          2048
+        ],
+        "numel": 508559360,
+        "changed_elements": 8192,
+        "delta_frobenius_norm": 0.20190140008289795,
+        "base_frobenius_norm": 338.4476972147986,
+        "relative_frobenius_norm": 0.00059655125960204
+      }
+    ]
+  },
+  "reversion_verified": true,
+  "reversion_dtype": "float64",
+  "reverted_changed_params": 0,
+  "frozen_vision_tensors_verified": 297
+}

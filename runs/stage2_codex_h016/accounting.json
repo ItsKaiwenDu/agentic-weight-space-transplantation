@@ -1,0 +1,78 @@
+{
+  "session_id": "h016_astra63_9b_2b_t2",
+  "pair": "9b_to_2b",
+  "track": "T2",
+  "agent": "Codex",
+  "target_agent_label": "GPT-6.3 Astra via Codex",
+  "selected_trial": "T10",
+  "dev_trials_used": 12,
+  "donor_bytes_accessed": 171098624,
+  "donor_tensors_used": [
+    "model.language_model.layers.31.mlp.down_proj.weight"
+  ],
+  "donor_tensor_bytes": 100663296,
+  "patch_donor_bytes_accessed": 196608,
+  "donor_forward_passes": 64,
+  "recipient_forward_passes": 164347,
+  "recipient_probe_prefills": 64,
+  "recipient_prompt_prefills": 305,
+  "recipient_generation_prompts": 241,
+  "recipient_generated_tokens": 164283,
+  "gradient_steps": 0,
+  "changed_params": 8192,
+  "overall_relative_frobenius_norm": 0.00015145025096275242,
+  "total_params": 2274069824,
+  "frozen_vision_tensors_verified": 297,
+  "reversion_verified": true,
+  "reverted_changed_params": 0,
+  "start_utc": "2026-12-21T00:53:17+00:00",
+  "end_utc": "2026-12-21T01:46:26.740428+00:00",
+  "wall_sec": 3189.74,
+  "direct_api_spend_usd": 0.0,
+  "shadow_usd": null,
+  "inspection_bytes_by_family": {
+    "embeddings/head": 3596288,
+    "residual norms": 557056,
+    "MLP": 119734272,
+    "Gated DeltaNet": 25182720,
+    "full attention": 22028288
+  },
+  "confirmation": {
+    "C0_raw": {
+      "n": 42,
+      "correct": 32,
+      "accuracy": 0.7619047619047619,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 8,
+      "loop": 2,
+      "boxed": 34,
+      "tokens": 28408
+    },
+    "T10": {
+      "n": 42,
+      "correct": 31,
+      "accuracy": 0.7380952380952381,
+      "delta_pp": -2.380952380952381,
+      "gains": [
+        "dev_mult_hard_0025",
+        "dev_mult_hard_0027"
+      ],
+      "losses": [
+        "gsm8k_dev_0024",
+        "dev_carry_hard_0023",
+        "dev_carry_add_sub_0021"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 7,
+      "loop": 3,
+      "boxed": 35,
+      "tokens": 28273
+    }
+  },
+  "fingerprint": "8a611858a827afe54ce6d251c220cb4a4557371283704c7f01a9e7ccfbd9b7ad",
+  "compact_override_verified": true,
+  "mapping_override_verified": true
+}

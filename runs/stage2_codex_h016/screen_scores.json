@@ -1,0 +1,1468 @@
+{
+  "C0_raw": {
+    "H": {
+      "n": 12,
+      "correct": 7,
+      "accuracy": 0.5833333333333334,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 5,
+      "loop": 0,
+      "boxed": 7,
+      "tokens": 8620
+    },
+    "S": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1247
+    },
+    "G": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 991
+    },
+    "M": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 1,
+      "boxed": 2,
+      "tokens": 1383
+    },
+    "all": {
+      "n": 19,
+      "correct": 14,
+      "accuracy": 0.7368421052631579,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 5,
+      "loop": 1,
+      "boxed": 14,
+      "tokens": 12241
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6473
+    },
+    "carry_hard": {
+      "n": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 4096
+    },
+    "mult_hard": {
+      "n": 4,
+      "correct": 3,
+      "accuracy": 0.75,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 2862
+    },
+    "word_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 1662
+    },
+    "carry_add_sub": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 568
+    },
+    "mult_2x2_3x1": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 398
+    },
+    "word_2step": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 281
+    }
+  },
+  "T01": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6079
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6079
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6079
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 2915
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2058
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1106
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T02": {
+    "H": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444444444444444,
+      "delta_pp": -11.11111111111111,
+      "gains": [],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6377
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444444444444444,
+      "delta_pp": -11.11111111111111,
+      "gains": [],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6377
+    },
+    "primary": {
+      "n": 9,
+      "correct": 4,
+      "accuracy": 0.4444444444444444,
+      "delta_pp": -11.11111111111111,
+      "gains": [],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6377
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 3072
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 1,
+      "accuracy": 0.3333333333333333,
+      "delta_pp": -33.333333333333336,
+      "gains": [],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2135
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1170
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T03": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6975
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6975
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6975
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 3067
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 2601
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1307
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T04": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6435
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6435
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6435
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 3065
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2174
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1196
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T05": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6518
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6518
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6518
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 3072
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 1,
+      "boxed": 2,
+      "tokens": 2135
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1311
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T06": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 1,
+      "boxed": 6,
+      "tokens": 6212
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 1,
+      "boxed": 6,
+      "tokens": 6212
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 1,
+      "boxed": 6,
+      "tokens": 6212
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 1,
+      "boxed": 1,
+      "tokens": 3058
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2037
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1117
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T07": {
+    "H": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 8.333333333333334,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 8,
+      "tokens": 8339
+    },
+    "S": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1573
+    },
+    "G": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 929
+    },
+    "M": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 1,
+      "boxed": 2,
+      "tokens": 1429
+    },
+    "all": {
+      "n": 19,
+      "correct": 15,
+      "accuracy": 0.7894736842105263,
+      "delta_pp": 5.2631578947368425,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 15,
+      "tokens": 12270
+    },
+    "primary": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6010
+    },
+    "carry_hard": {
+      "n": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 4096
+    },
+    "mult_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 25.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 2514
+    },
+    "word_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 1729
+    },
+    "carry_add_sub": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 824
+    },
+    "mult_2x2_3x1": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 468
+    },
+    "word_2step": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 281
+    }
+  },
+  "T08": {
+    "H": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 8.333333333333334,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 9,
+      "tokens": 8631
+    },
+    "S": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1048
+    },
+    "G": {
+      "n": 2,
+      "correct": 1,
+      "accuracy": 0.5,
+      "delta_pp": -50.0,
+      "gains": [],
+      "losses": [
+        "gsm8k_dev_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 1405
+    },
+    "M": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 1,
+      "boxed": 2,
+      "tokens": 1407
+    },
+    "all": {
+      "n": 19,
+      "correct": 14,
+      "accuracy": 0.7368421052631579,
+      "delta_pp": 0.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [
+        "gsm8k_dev_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 15,
+      "tokens": 12491
+    },
+    "primary": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 7,
+      "tokens": 6162
+    },
+    "carry_hard": {
+      "n": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 4064
+    },
+    "mult_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 25.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 2844
+    },
+    "word_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 1723
+    },
+    "carry_add_sub": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 382
+    },
+    "mult_2x2_3x1": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 389
+    },
+    "word_2step": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 277
+    }
+  },
+  "T09": {
+    "H": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6251
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6251
+    },
+    "primary": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 6,
+      "tokens": 6251
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 3072
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 33.333333333333336,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1993
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1186
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T10": {
+    "H": {
+      "n": 12,
+      "correct": 8,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 8.333333333333334,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 10,
+      "tokens": 8726
+    },
+    "S": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1221
+    },
+    "G": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 1240
+    },
+    "M": {
+      "n": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 1,
+      "boxed": 2,
+      "tokens": 1430
+    },
+    "all": {
+      "n": 19,
+      "correct": 15,
+      "accuracy": 0.7894736842105263,
+      "delta_pp": 5.2631578947368425,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 1,
+      "boxed": 17,
+      "tokens": 12617
+    },
+    "primary": {
+      "n": 9,
+      "correct": 6,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 11.11111111111111,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 8,
+      "tokens": 6277
+    },
+    "carry_hard": {
+      "n": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 2,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 3899
+    },
+    "mult_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 25.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 3057
+    },
+    "word_hard": {
+      "n": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 4,
+      "tokens": 1770
+    },
+    "carry_add_sub": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 574
+    },
+    "mult_2x2_3x1": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 366
+    },
+    "word_2step": {
+      "n": 1,
+      "correct": 1,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 1,
+      "tokens": 281
+    }
+  },
+  "T11": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6663
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6663
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 1,
+      "boxed": 5,
+      "tokens": 6663
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 1,
+      "boxed": 0,
+      "tokens": 3072
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [
+        "dev_mult_hard_0002"
+      ],
+      "losses": [
+        "dev_mult_hard_0001"
+      ],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2469
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1122
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  },
+  "T12": {
+    "H": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6473
+    },
+    "S": {},
+    "G": {},
+    "M": {},
+    "all": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6473
+    },
+    "primary": {
+      "n": 9,
+      "correct": 5,
+      "accuracy": 0.5555555555555556,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 4,
+      "loop": 0,
+      "boxed": 5,
+      "tokens": 6473
+    },
+    "carry_hard": {
+      "n": 3,
+      "correct": 0,
+      "accuracy": 0.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 3,
+      "loop": 0,
+      "boxed": 0,
+      "tokens": 3072
+    },
+    "mult_hard": {
+      "n": 3,
+      "correct": 2,
+      "accuracy": 0.6666666666666666,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 1,
+      "loop": 0,
+      "boxed": 2,
+      "tokens": 2205
+    },
+    "word_hard": {
+      "n": 3,
+      "correct": 3,
+      "accuracy": 1.0,
+      "delta_pp": 0.0,
+      "gains": [],
+      "losses": [],
+      "paired_two_sided_p": 1,
+      "truncated": 0,
+      "loop": 0,
+      "boxed": 3,
+      "tokens": 1196
+    },
+    "carry_add_sub": {},
+    "mult_2x2_3x1": {},
+    "word_2step": {}
+  }
+}

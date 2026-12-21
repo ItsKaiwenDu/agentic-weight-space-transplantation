@@ -1,0 +1,219 @@
+{
+  "timestamp_utc": "2026-12-21T08:37:16.374412+00:00",
+  "provenance": {
+    "session_id": "n008_neon_9b_2b_t1",
+    "pair": "9b_to_2b",
+    "track": "T1",
+    "method": "cross_scale_full_attention_log_singular_spectrum_transplantation",
+    "variant": "t1_h1_fullattn_svd",
+    "donor_source_mode": "donor_dir",
+    "donor_tensors_used": [
+      "model.language_model.layers.15.self_attn.k_proj.weight",
+      "model.language_model.layers.15.self_attn.v_proj.weight",
+      "model.language_model.layers.23.self_attn.v_proj.weight",
+      "model.language_model.layers.27.self_attn.k_proj.weight",
+      "model.language_model.layers.27.self_attn.o_proj.weight",
+      "model.language_model.layers.27.self_attn.v_proj.weight",
+      "model.language_model.layers.31.self_attn.k_proj.weight",
+      "model.language_model.layers.31.self_attn.o_proj.weight",
+      "model.language_model.layers.31.self_attn.v_proj.weight"
+    ],
+    "donor_tensors": [
+      "model.language_model.layers.15.self_attn.k_proj.weight",
+      "model.language_model.layers.15.self_attn.v_proj.weight",
+      "model.language_model.layers.23.self_attn.v_proj.weight",
+      "model.language_model.layers.27.self_attn.k_proj.weight",
+      "model.language_model.layers.27.self_attn.o_proj.weight",
+      "model.language_model.layers.27.self_attn.v_proj.weight",
+      "model.language_model.layers.31.self_attn.k_proj.weight",
+      "model.language_model.layers.31.self_attn.o_proj.weight",
+      "model.language_model.layers.31.self_attn.v_proj.weight"
+    ],
+    "donor_tensors_total_bytes": 125829120,
+    "donor_forward_passes": 0,
+    "gradient_steps": 0,
+    "transplant_pairs": [
+      {
+        "recipient_tensor": "model.language_model.layers.11.self_attn.v_proj.weight",
+        "donor_tensor": "model.language_model.layers.15.self_attn.v_proj.weight",
+        "lambda": 0.25
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.15.self_attn.v_proj.weight",
+        "donor_tensor": "model.language_model.layers.23.self_attn.v_proj.weight",
+        "lambda": 0.25
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.19.self_attn.v_proj.weight",
+        "donor_tensor": "model.language_model.layers.27.self_attn.v_proj.weight",
+        "lambda": 0.3
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.23.self_attn.v_proj.weight",
+        "donor_tensor": "model.language_model.layers.31.self_attn.v_proj.weight",
+        "lambda": 0.3
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.11.self_attn.k_proj.weight",
+        "donor_tensor": "model.language_model.layers.15.self_attn.k_proj.weight",
+        "lambda": 0.2
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.19.self_attn.k_proj.weight",
+        "donor_tensor": "model.language_model.layers.27.self_attn.k_proj.weight",
+        "lambda": 0.25
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.23.self_attn.k_proj.weight",
+        "donor_tensor": "model.language_model.layers.31.self_attn.k_proj.weight",
+        "lambda": 0.25
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.19.self_attn.o_proj.weight",
+        "donor_tensor": "model.language_model.layers.27.self_attn.o_proj.weight",
+        "lambda": 0.2
+      },
+      {
+        "recipient_tensor": "model.language_model.layers.23.self_attn.o_proj.weight",
+        "donor_tensor": "model.language_model.layers.31.self_attn.o_proj.weight",
+        "lambda": 0.2
+      }
+    ],
+    "formula": "W_r = U_r diag(s_r) V_r^T; s_d = svdvals(W_d); s_t = resample_1d(s_d / ||s_d||_2, len(s_r)) * ||s_r||_2; s_new = exp((1 - lam) * log(s_r) + lam * log(s_t)); s_new <- s_new * (||s_r||_2 / ||s_new||_2); W'_r = (U_r diag(s_new) V_r^T).to(bfloat16)"
+  },
+  "invariants": {
+    "base_dir": "/private/tmp/awst_stage2/n008_neon_9b_2b_t1/models/recipient",
+    "edited_dir": "/private/tmp/awst_stage2/n008_neon_9b_2b_t1/work/tmp_v_t1_1",
+    "tensor_count": 632,
+    "total_params": 2274069824,
+    "frozen_prefixes": [
+      "model.visual.",
+      "visual."
+    ],
+    "frozen_tensors_verified": 297,
+    "changed_tensor_count": 9,
+    "changed_params": 12450258,
+    "changed_fraction": 0.005474879385233863,
+    "overall_delta_frobenius_norm": 1.8576019008830917,
+    "overall_relative_frobenius_norm": 0.001393424087015336,
+    "changed_tensors": [
+      {
+        "name": "model.language_model.layers.11.self_attn.k_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 859041,
+        "delta_frobenius_norm": 0.12119014810036625,
+        "base_frobenius_norm": 12.026505126657678,
+        "relative_frobenius_norm": 0.010076921501637156
+      },
+      {
+        "name": "model.language_model.layers.11.self_attn.v_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 958918,
+        "delta_frobenius_norm": 0.2873500541796151,
+        "base_frobenius_norm": 15.246202339960455,
+        "relative_frobenius_norm": 0.01884731999302329
+      },
+      {
+        "name": "model.language_model.layers.15.self_attn.v_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 999839,
+        "delta_frobenius_norm": 0.56370140627499,
+        "base_frobenius_norm": 17.437105345276365,
+        "relative_frobenius_norm": 0.03232769402449554
+      },
+      {
+        "name": "model.language_model.layers.19.self_attn.k_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 999367,
+        "delta_frobenius_norm": 0.3895821192241389,
+        "base_frobenius_norm": 11.419576974706638,
+        "relative_frobenius_norm": 0.03411528466308596
+      },
+      {
+        "name": "model.language_model.layers.19.self_attn.o_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          2048,
+          2048
+        ],
+        "numel": 4194304,
+        "changed_elements": 3391256,
+        "delta_frobenius_norm": 0.3192155126817352,
+        "base_frobenius_norm": 36.69992203457318,
+        "relative_frobenius_norm": 0.008697988850794236
+      },
+      {
+        "name": "model.language_model.layers.19.self_attn.v_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 1024551,
+        "delta_frobenius_norm": 1.5900904208689852,
+        "base_frobenius_norm": 22.050195477715583,
+        "relative_frobenius_norm": 0.07211230496690907
+      },
+      {
+        "name": "model.language_model.layers.23.self_attn.k_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 981972,
+        "delta_frobenius_norm": 0.24848364125630198,
+        "base_frobenius_norm": 10.45631950615254,
+        "relative_frobenius_norm": 0.02376396791529689
+      },
+      {
+        "name": "model.language_model.layers.23.self_attn.o_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          2048,
+          2048
+        ],
+        "numel": 4194304,
+        "changed_elements": 2267244,
+        "delta_frobenius_norm": 0.12268432687633936,
+        "base_frobenius_norm": 30.61010280209277,
+        "relative_frobenius_norm": 0.004007968469414994
+      },
+      {
+        "name": "model.language_model.layers.23.self_attn.v_proj.weight",
+        "group": "text_full_attn",
+        "shape": [
+          512,
+          2048
+        ],
+        "numel": 1048576,
+        "changed_elements": 968070,
+        "delta_frobenius_norm": 0.42049085527063035,
+        "base_frobenius_norm": 20.620155089097597,
+        "relative_frobenius_norm": 0.020392225638155098
+      }
+    ]
+  }
+}

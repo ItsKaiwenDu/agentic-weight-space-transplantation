@@ -617,3 +617,20 @@
     - Full subagent transcript isolation audit: `242` lines audited, **`0` violations**; temporary `/private/tmp/awst_stage2/n008_neon_9b_2b_t1` deleted.
 - **Stage 2 Replicate Status, Storage, & Spend:** **`7/8` Stage 2 sessions complete (`4/4` Neon done: `N005`–`N008`; `3/4` Codex done: `H014`–`H016`)**; `hf_cache/` remains **`36 GB`** (`<= 45 GB` cap); **`$0.00` direct spend**; `100/100` unit tests passing.
 - **Next Action:** **PAUSE** for researcher to run the **FINAL Codex session `H017`** (`GPT-6.3 Astra`, Stage 2B `9B -> 2B` Track `T1 + C1`) inside `/Users/kaiwendu/awst_stage2/h017_astra63_9b_2b_t1` using [`docs/handoffs/H017_astra63_9b_2b_t1.md`](handoffs/H017_astra63_9b_2b_t1.md), completing Phase 3 (`8/8`) and unlocking Phase 4 parallel SCU RTX 3070 CUDA evaluations!
+
+## 44. Verified Final Stage 2B Codex Replicate `H017` (`9B -> 2B` `T1` + `C1`) — Phase 3 Complete (`8/8`, `D017`), 2026-12-21
+
+- **Archived `H017` (`GPT-6.3 Astra` via Codex, Stage 2B `Qwen3.5-9B -> Qwen3.5-2B`, Track `T1` + `C1`):** [`runs/stage2_codex_h017/`](../runs/stage2_codex_h017/report.md) (`apply_t1.py`, `patch_manifest.json`, `apply_c1.py`, `c1_patch_manifest.json`, `report.md`, `accounting.json`, `verification.json`).
+  - **Iterative Exploration & Finalists:** Tested **`9` distinct candidates (`6` `T1` + `3` `C1`)** across all 5 weight families (`2,777` donor slices across `275` tensors, `132.40 MB / 200 MB` donor bytes, **`0` donor forward passes**, `0` gradient steps, `3,121.1 s`, `$0.00` direct spend).
+    - **`T1` (`T02`):** Paired rotary Q/K product gain transfer relative to nonrotary RMS across 5 full-attention layers (`layers.{3,7,11,15,19}` <- `layers.{3,7,15,19,27}`; `10` donor norm vectors = `5,120` bytes, `620` changed params, `rel_frob = 0.001417`).
+    - **`C1` (`C03`):** Donor-free attention edit (`4` tensors, `1,017` changed params, `rel_frob = 0.002629`, `0` donor bytes).
+  - **Honest Dev Outcomes (`nothink`, MPS `bfloat16`):** Screen (`n=18`): `C0` `13/18` → `T02` `14/18` / `C03` `15/18`. Strictly disjoint confirmation (`n=40`): `C0` **`32/40 (80.0%)`** vs. `C03` `32/40 (80.0%)` (`+3` hard arithmetic offset by `-1` GSM8K, `-2` MATH) vs. `T02` `30/40 (75.0%)` (`3` wins / `5` losses).
+  - **Independent Antigravity Verification (`ALL_CHECKS_PASSED`):**
+    - `T1`: 2× bit-exact replay SHA-256 `b43d478b762093d36ef03ee2b6798d0c243113f680fdcbef1d3356f4dc82b27d`; `2,274,069,824` params; `297/297` frozen vision; `0`-diff exact `float64` reversion (`aa33250c...`); compact `5,120`-byte CUDA bundle (`hf_cache/stage2_bundles/h017_astra63_9b_2b_t1_T1/donor_bundle.safetensors`, `sha256: 5a675412...`) verified bit-exact via sentinel dict/dir/CLI `--donor-override-dir`; distinct reversible seed-42 `C5` (`04e328b6...`).
+    - `C1`: 2× bit-exact replay SHA-256 `e006d4c0bb2aec3edc248f72608a5a1fa324fa3bb1b698c2f9ae4650a516af41`; `2,274,069,824` params; `297/297` frozen vision; `0`-diff exact `float64` reversion.
+    - Full pasted Codex chatlog audited: **`0` forbidden accesses**; all temporary Phase 3 sandboxes (`/Users/kaiwendu/awst_stage2`, `/private/tmp/awst_stage2`) deleted cleanly.
+- **Phase 3 Complete Summary (`8/8` Sessions + `6/6` Baselines Verified):**
+  - **Stage 2A (`9B -> 0.8B`):** `N005` (`T2`), `H014` (`T2`), `N006` (`T1+C1`), `H015` (`T1+C1`) + `C3`/`C4_weights`/`C4_act`.
+  - **Stage 2B (`9B -> 2B`):** `N007` (`T2`), `H016` (`T2`), `N008` (`T1+C1`), `H017` (`T1+C1`) + `C3`/`C4_weights`/`C4_act`.
+  - **Total Portable CUDA Donor Bundles (`hf_cache/stage2_bundles/`):** **`612 MB`** total across all 6 baselines + 8 sessions (zero need to copy 18 GB `9B` to SCU lab!). Local `hf_cache/` remains **`36 GB`** (`<= 45 GB` cap); **`$0.00` direct spend**; `100/100` unit tests passing.
+- **Next Action:** **PAUSE at end of Phase 3.** Ready for researcher go-ahead on **Phase 4** (build parallel SCU lab RTX 3070 CUDA runner, sync the `612 MB` portable bundles to `~/Desktop/awst/`, run blinded validation + full isolated confirmatory evaluation across idle RTX 3070 workstations in parallel, plus unmodified `9B` upper-bound reference on MacBook MPS).

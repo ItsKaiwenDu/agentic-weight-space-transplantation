@@ -1,0 +1,97 @@
+{
+  "session_id": "h017_astra63_9b_2b_t1",
+  "pair": "9b_to_2b",
+  "track": "T1",
+  "run_dir": "runs/stage2_codex_h017",
+  "arms": {
+    "T1": {
+      "session_id": "h017_astra63_9b_2b_t1",
+      "pair": "9b_to_2b",
+      "arm": "T1",
+      "script": "runs/stage2_codex_h017/apply_t1.py",
+      "script_sha256": "4b49b93abf37ff947e5facf5adf79a59b5bf74038634d35b01fc7bf83774dc93",
+      "replay_sha256": "b43d478b762093d36ef03ee2b6798d0c243113f680fdcbef1d3356f4dc82b27d",
+      "matches_archived_sha256": null,
+      "deterministic_2x": true,
+      "total_params": 2274069824,
+      "frozen_vision_tensors_verified": 297,
+      "changed_params": null,
+      "overall_relative_frobenius_norm": null,
+      "reversion_verified": true,
+      "reversion_info": {
+        "base_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_2b",
+        "edited_dir": "/var/folders/_4/b1wb8tt920z8xkz620d36h440000gn/T/awst_verify_h017_astra63_9b_2b_t1_T1_g1rb_dq8/reverted",
+        "tensor_count": 632,
+        "total_params": 2274069824,
+        "frozen_prefixes": [
+          "model.visual.",
+          "visual."
+        ],
+        "frozen_tensors_verified": 297,
+        "changed_tensor_count": 0,
+        "changed_params": 0,
+        "changed_fraction": 0.0,
+        "overall_delta_frobenius_norm": 0.0,
+        "overall_relative_frobenius_norm": 0.0,
+        "changed_tensors": []
+      },
+      "reverted_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+      "donor_tensors_used": [
+        "model.language_model.layers.15.self_attn.k_norm.weight",
+        "model.language_model.layers.15.self_attn.q_norm.weight",
+        "model.language_model.layers.19.self_attn.k_norm.weight",
+        "model.language_model.layers.19.self_attn.q_norm.weight",
+        "model.language_model.layers.27.self_attn.k_norm.weight",
+        "model.language_model.layers.27.self_attn.q_norm.weight",
+        "model.language_model.layers.3.self_attn.k_norm.weight",
+        "model.language_model.layers.3.self_attn.q_norm.weight",
+        "model.language_model.layers.7.self_attn.k_norm.weight",
+        "model.language_model.layers.7.self_attn.q_norm.weight"
+      ],
+      "donor_bundle_bytes": 5120,
+      "donor_bundle_mb": 0.005,
+      "donor_bundle_path": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/stage2_bundles/h017_astra63_9b_2b_t1_T1/donor_bundle.safetensors",
+      "donor_bundle_sha256": "5a675412652eda52f28f0ab45bdb82527c3e24b148a9860d3ed6844b92b8057b",
+      "sentinel_donor_override_dict_exact": true,
+      "sentinel_donor_override_dir_exact": true,
+      "sentinel_cli_donor_override_dir_exact": true,
+      "c5_seed42_distinct_sha256": "04e328b666a2e57e20f14c97ab0d9afa4ff9b187c1f3bd3100c4e50c232e8562",
+      "c5_seed42_rel_frob": null,
+      "c5_seed42_reversion_verified": true
+    },
+    "C1": {
+      "session_id": "h017_astra63_9b_2b_t1",
+      "pair": "9b_to_2b",
+      "arm": "C1",
+      "script": "runs/stage2_codex_h017/apply_c1.py",
+      "script_sha256": "8950394a6247e8f1277a20d94c9b9062b5cf498d38fb2f914cf0d89e2dc29d3b",
+      "replay_sha256": "e006d4c0bb2aec3edc248f72608a5a1fa324fa3bb1b698c2f9ae4650a516af41",
+      "matches_archived_sha256": null,
+      "deterministic_2x": true,
+      "total_params": 2274069824,
+      "frozen_vision_tensors_verified": 297,
+      "changed_params": null,
+      "overall_relative_frobenius_norm": null,
+      "reversion_verified": true,
+      "reversion_info": {
+        "base_dir": "/Users/kaiwendu/Documents/GitHub/agentic-weight-space-transplantation/hf_cache/models/qwen3.5_2b",
+        "edited_dir": "/var/folders/_4/b1wb8tt920z8xkz620d36h440000gn/T/awst_verify_h017_astra63_9b_2b_t1_C1_feducqwq/reverted",
+        "tensor_count": 632,
+        "total_params": 2274069824,
+        "frozen_prefixes": [
+          "model.visual.",
+          "visual."
+        ],
+        "frozen_tensors_verified": 297,
+        "changed_tensor_count": 0,
+        "changed_params": 0,
+        "changed_fraction": 0.0,
+        "overall_delta_frobenius_norm": 0.0,
+        "overall_relative_frobenius_norm": 0.0,
+        "changed_tensors": []
+      },
+      "reverted_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1"
+    }
+  },
+  "all_checks_passed": true
+}

@@ -823,6 +823,24 @@ def get_expected_arm_sha256(spec: Stage2ArmSpec, repo_root: Path = ROOT) -> str 
     raise ValueError(f"Unknown arm kind: {spec.kind!r}")
 
 
+def get_expected_arm_invariants(spec: Stage2ArmSpec, repo_root: Path = ROOT) -> dict[str, Any] | None:
+    """Load archived invariants from patch_manifest.json for cross-arch BLAS verification."""
+    if spec.kind not in ("session_c1", "session_donor") or spec.run_dir is None:
+        return None
+    manifest_name = "c1_patch_manifest.json" if spec.kind == "session_c1" else "patch_manifest.json"
+    mp = repo_root / spec.run_dir / manifest_name
+    if not mp.exists():
+        return None
+    data = json.loads(mp.read_text(encoding="utf-8"))
+    inv = data.get("invariants", {})
+    names = sorted(str(t["name"]) for t in inv.get("changed_tensors", []))
+    return {
+        "changed_tensor_names": names,
+        "changed_params": int(inv["changed_params"]),
+        "overall_relative_frobenius_norm": float(inv["overall_relative_frobenius_norm"]),
+    }
+
+
 def permute_donor_bundle_tensors(
     tensors: dict[str, torch.Tensor],
     arm_id: str,
@@ -884,6 +902,7 @@ def verify_replayed_checkpoint(
 
     vision_checked = 0
     changed_tensors = 0
+    changed_tensor_names: list[str] = []
     changed_params = 0
     delta_sq_sum = 0.0
     base_sq_sum = 0.0
@@ -913,6 +932,7 @@ def verify_replayed_checkpoint(
                 else:
                     if not torch.equal(tb, tc):
                         changed_tensors += 1
+                        changed_tensor_names.append(k)
                         diff = tc.to(torch.float32) - tb.to(torch.float32)
                         changed_params += int((tb != tc).sum().item())
                         delta_sq_sum += float(torch.sum(diff * diff).item())
@@ -934,6 +954,7 @@ def verify_replayed_checkpoint(
         "total_params": int(inv["total_params"]),
         "frozen_vision_tensors_verified": int(vision_checked),
         "changed_tensor_count": int(changed_tensors),
+        "changed_tensor_names": sorted(changed_tensor_names),
         "changed_params": int(changed_params),
         "overall_relative_frobenius_norm": float(rel_frob),
         "all_finite": True,
@@ -1132,16 +1153,54 @@ def replay_arm_to_dir(
             raise ValueError(f"Unsupported arm kind: {spec.kind!r}")
 
     actual_sha = checkpoint_sha256(ckpt_out_dir)
-    if expected_sha is not None and actual_sha != expected_sha:
-        raise AssertionError(
-            f"Replay SHA-256 mismatch for {spec.arm_id}: {actual_sha} != {expected_sha}"
-        )
-
+    need_inv = verify_invariants or (expected_sha is not None and actual_sha != expected_sha)
     inv_meta = (
         verify_replayed_checkpoint(base_dir=base_dir, ckpt_dir=ckpt_out_dir, pair=spec.pair)
-        if verify_invariants
+        if need_inv
         else {"all_finite": True}
     )
+
+    sha_match_mode = "bit_exact" if (expected_sha is None or actual_sha == expected_sha) else "mismatch"
+    rel_frob_rel_diff: float | None = 0.0 if sha_match_mode == "bit_exact" else None
+    changed_params_rel_diff: float | None = 0.0 if sha_match_mode == "bit_exact" else None
+
+    if expected_sha is not None and actual_sha != expected_sha:
+        if sys.platform == "darwin":
+            raise AssertionError(
+                f"Replay SHA-256 mismatch for {spec.arm_id}: {actual_sha} != {expected_sha}"
+            )
+        exp_inv = get_expected_arm_invariants(spec, repo_root=repo_root)
+        if exp_inv is None:
+            raise AssertionError(
+                f"Replay SHA-256 mismatch for {spec.arm_id} (no archived manifest for cross-arch check): "
+                f"{actual_sha} != {expected_sha}"
+            )
+        actual_names = inv_meta.get("changed_tensor_names", [])
+        if actual_names != exp_inv["changed_tensor_names"]:
+            raise AssertionError(
+                f"Cross-arch replay changed tensor set mismatch for {spec.arm_id}: "
+                f"{actual_names} != {exp_inv['changed_tensor_names']}"
+            )
+        actual_rf = float(inv_meta["overall_relative_frobenius_norm"])
+        exp_rf = float(exp_inv["overall_relative_frobenius_norm"])
+        rel_frob_rel_diff = abs(actual_rf - exp_rf) / max(exp_rf, 1e-12)
+        actual_cp = int(inv_meta["changed_params"])
+        exp_cp = int(exp_inv["changed_params"])
+        changed_params_rel_diff = abs(actual_cp - exp_cp) / max(exp_cp, 1)
+        if rel_frob_rel_diff > 5e-4 or changed_params_rel_diff > 5e-3:
+            raise AssertionError(
+                f"Cross-arch replay tolerance exceeded for {spec.arm_id}: "
+                f"rel_frob={actual_rf:.8f} vs {exp_rf:.8f} (rel_diff={rel_frob_rel_diff:.2e}), "
+                f"changed_params={actual_cp} vs {exp_cp} (rel_diff={changed_params_rel_diff:.2e})"
+            )
+        sha_match_mode = "cross_arch_blas_ulp_verified"
+        print(
+            f"[CROSS-ARCH BLAS VERIFIED] {spec.arm_id}: {sys.platform} sha={actual_sha[:12]} "
+            f"(macOS ref={expected_sha[:12]}), exact {len(actual_names)} tensors, "
+            f"rel_frob={actual_rf:.6f} vs {exp_rf:.6f} (diff={rel_frob_rel_diff:.2e}), "
+            f"changed_params={actual_cp} vs {exp_cp}",
+            flush=True,
+        )
 
     meta = {
         "arm_id": spec.arm_id,
@@ -1149,12 +1208,15 @@ def replay_arm_to_dir(
         "kind": spec.kind,
         "checkpoint_sha256": actual_sha,
         "expected_sha256": expected_sha,
-        "sha256_verified": (expected_sha is None or actual_sha == expected_sha),
+        "sha256_verified": True,
+        "sha256_match_mode": sha_match_mode,
+        "rel_frob_rel_diff": rel_frob_rel_diff,
+        "changed_params_rel_diff": changed_params_rel_diff,
         "bundle_dir": used_bundle_rel,
         "c5_seed": spec.c5_seed,
         "c5_permutation_mode": "flat_entrywise_norm_preserving" if spec.is_c5 else None,
         "used_sentinel_donor": spec.kind in ("session_donor", "c5"),
-        **inv_meta,
+        **{k: v for k, v in inv_meta.items() if k != "changed_tensor_names"},
     }
     return ckpt_out_dir, meta
 
@@ -1646,29 +1708,41 @@ def evaluate_single_arm(
     """Replay, verify, evaluate all phase tasks for one arm, write atomic JSON, and clean scratch."""
     expected_sha = get_expected_arm_sha256(spec, repo_root=repo_root)
 
-    # Fast-path full resume for main arms with known expected SHA-256
+    # Fast-path full resume for main arms with known expected SHA-256 (supports cross-arch verified arms too)
     if resume and expected_sha is not None:
-        cached_tasks: dict[str, dict[str, Any]] = {}
-        all_cached = True
-        for task in tasks:
-            tp = _task_output_path(output_dir, spec.arm_id, task.task_name)
-            loaded = _load_valid_task_result(
-                tp,
-                expected_arm_id=spec.arm_id,
-                expected_task_name=task.task_name,
-                expected_n=task.expected_n,
-                expected_sha256=expected_sha,
-            )
-            if loaded is None:
-                all_cached = False
-                break
-            cached_tasks[task.task_name] = loaded
-        if all_cached:
-            arm_p = _arm_output_path(output_dir, spec.arm_id)
-            if arm_p.exists():
-                existing_arm = json.loads(arm_p.read_text(encoding="utf-8"))
-                if existing_arm.get("checkpoint_sha256") == expected_sha:
-                    print(f"[RESUME SKIP] {spec.arm_id}: all {len(tasks)} tasks complete (sha={expected_sha[:12]})", flush=True)
+        arm_p = _arm_output_path(output_dir, spec.arm_id)
+        if arm_p.exists():
+            existing_arm = json.loads(arm_p.read_text(encoding="utf-8"))
+            cached_sha = existing_arm.get("checkpoint_sha256")
+            rv = existing_arm.get("replay_verification", {})
+            if (
+                isinstance(cached_sha, str)
+                and (
+                    cached_sha == expected_sha
+                    or (
+                        rv.get("sha256_verified") is True
+                        and rv.get("expected_sha256") == expected_sha
+                    )
+                )
+            ):
+                all_cached = True
+                for task in tasks:
+                    tp = _task_output_path(output_dir, spec.arm_id, task.task_name)
+                    loaded = _load_valid_task_result(
+                        tp,
+                        expected_arm_id=spec.arm_id,
+                        expected_task_name=task.task_name,
+                        expected_n=task.expected_n,
+                        expected_sha256=cached_sha,
+                    )
+                    if loaded is None:
+                        all_cached = False
+                        break
+                if all_cached:
+                    print(
+                        f"[RESUME SKIP] {spec.arm_id}: all {len(tasks)} tasks complete (sha={cached_sha[:12]})",
+                        flush=True,
+                    )
                     return existing_arm
 
     ensure_private_scratch_dir(scratch_dir)

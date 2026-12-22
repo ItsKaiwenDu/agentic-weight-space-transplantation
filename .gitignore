@@ -47,6 +47,7 @@ docs/literature/*.pdf
 runs/logs/*.jsonl
 runs/logs/*.log
 runs/logs/*.txt
+runs/stage2_eval_*/
 *.tmp
 
 # macOS and editor metadata

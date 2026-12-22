@@ -936,9 +936,9 @@ def verify_replayed_checkpoint(
                         diff = tc.to(torch.float32) - tb.to(torch.float32)
                         changed_params += int((tb != tc).sum().item())
                         delta_sq_sum += float(torch.sum(diff * diff).item())
-                    if tb.is_floating_point():
-                        bf = tb.to(torch.float32)
-                        base_sq_sum += float(torch.sum(bf * bf).item())
+                if tb.is_floating_point():
+                    bf = tb.to(torch.float32)
+                    base_sq_sum += float(torch.sum(bf * bf).item())
 
         if pair_spec["expected_vision_tensors"] is not None:
             if vision_checked != pair_spec["expected_vision_tensors"]:

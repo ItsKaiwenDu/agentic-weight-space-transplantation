@@ -163,3 +163,30 @@ To measure cross-session variance (`N=4` per track) and test cross-editor genera
   - Track `T2` (activation-assisted, `<= 64` donor forwards, `<= 12` dev trials): `H003` (`Astra` S1), `H007` (`Astra` S2), `N003` (`Neon` S3), `N004` (`Neon` S4).
 - **Hardened Blinding & Neutral Prompts:** New sessions execute strictly inside standalone external sandboxes with strategy-neutral `BRIEF.md` templates disclosing only pre-AWST M1/M2a baselines (`C0_raw`, `Qwen3.5-2B`, `C2`, `C3`, `C4_weights`/`C4_act`) and forbidding access to repository logs, prior sessions, validation sets, or `/Users/kaiwendu/.awst_isolated_eval/`.
 - **Verification & Hierarchical Inference:** Every finalist must pass `873,438,784` param and `153/153` frozen vision invariants, `0` gradient steps, deterministic `float64` reversion, and 3-seed (`42, 43, 44`) `C5` shuffled-donor controls. Confirmatory scoring uses full `n=1,319` GSM8K, `n=100` `carry_add_sub`, `n=100` `synthetic_ood_test`, retention, and `10,000`-resample hierarchical bootstrap clustering by session and item.
+
+---
+
+## 12. Stage 2 Multi-Pair Scaling Confirmatory Freeze Addendum (`D017`, 2026-12-22)
+
+Following completion and archival of Stage 4A blinded validation ([`results/stage2_blinded_validation.json`](../results/stage2_blinded_validation.json), commit `cb6197d`), this addendum **freezes all 20 Stage 2 recipient models, 24 3-seed `C5` controls, endpoints, decoding parameters, and statistical tests prior to any access to `/Users/kaiwendu/.awst_isolated_eval/` for Stage 4B**. Zero hyperparameter tuning, script edits, or candidate re-selection are permitted after this commit.
+
+- **Frozen Recipient Arm Matrix (`20` main arms across `2` new same-family pairs, zero gradient steps):**
+  - **Stage 2A (`Qwen/Qwen3.5-9B -> Qwen/Qwen3.5-0.8B`, `873,438,784` params, `153` frozen vision tensors):**
+    - `9b_08b_C0_raw` (`04b1c301231d`), `9b_08b_C3` (`fb6cea46bcdb`), `9b_08b_C4_weights` (`9d24d0739763`), `9b_08b_C4_act` (`b8552888ce65`),
+    - `9b_08b_N006_C1` (`d8eb46e3174f`), `9b_08b_H015_C1` (`0013e7a90363`),
+    - `9b_08b_N006_T1` (`dc5243b9e5c2`), `9b_08b_H015_T1` (`dffa108f35d5`),
+    - `9b_08b_N005_T2` (`macOS 6f5cfc2c09d2` / `Linux x86_64 1b0b025682ed`, cross-arch BLAS diff `8.94e-8`), `9b_08b_H014_T2` (`ffdc2a666661`).
+  - **Stage 2B (`Qwen/Qwen3.5-9B -> Qwen/Qwen3.5-2B`, `2,274,069,824` params, `297` frozen vision tensors):**
+    - `9b_2b_C0_raw` (`aa33250c4fc6`), `9b_2b_C3` (`f1c989a448ba`), `9b_2b_C4_weights` (`9b2b90c7a375`), `9b_2b_C4_act` (`1320692eb739`),
+    - `9b_2b_N008_C1` (`macOS 44038c3be6ff` / `Linux x86_64 9662f606631a`, diff `2.01e-6`), `9b_2b_H017_C1` (`e006d4c0bb2a`),
+    - `9b_2b_N008_T1` (`macOS b3d72a936ce7` / `Linux x86_64 042d9df8ed27`, diff `1.47e-7`), `9b_2b_H017_T1` (`b43d478b7620`),
+    - `9b_2b_N007_T2` (`macOS dc78274779d6` / `Linux x86_64 9616e6e1c848`, diff `3.66e-7`), `9b_2b_H016_T2` (`14ccc13a79a0`).
+  - **Frozen 3-Seed `C5` Controls (`24` checkpoints):** Seeds `{42, 43, 44}` applied via deterministic norm-preserving flat entry-wise permutation (`permute_donor_bundle_tensors`) across all `8` donor-using AWST arms (`N006_T1`, `H015_T1`, `N005_T2`, `H014_T2`, `N008_T1`, `H017_T1`, `N007_T2`, `H016_T2`).
+  - **Upper-Bound Donor Reference (`9b_ref`):** Unmodified pinned `Qwen/Qwen3.5-9B` (`c202236235762e1c871ad0ccb60c8ee5ba337b9a`).
+- **Frozen Isolated Confirmatory Endpoints & Decoding Protocol (`batch_size=1`, `enable_thinking=False`, greedy, `bfloat16`):**
+  - `confirmatory_main` (`20` arms) & `confirmatory_9b` (`9b_ref`): `gsm8k_test` (`n=1,319`, `1024` tok, `numeric`), `carry_add_sub_test` (`n=100`, `1024` tok, `numeric`), `synthetic_hard_test` (`n=300`: `100` each `carry_hard`/`mult_hard`/`word_hard`, `1024` tok, `numeric`), `ood_hard_test` (`n=100`, `1024` tok, `numeric`), `math500_test` (`n=500`, **`2048` tok**, zero-`eval()` SymPy `symbolic` grader with `math.isfinite` overflow fix), `ret_ifeval` (`n=30`), and `prose_ppl` (`10` passages).
+  - `confirmatory_c5` (`24` checkpoints): `gsm8k_test_m3` (`[:200]`, `1024` tok, `numeric`), `carry_hard_test` (`n=100`, `1024` tok, `numeric`), and `math500_test_100` (`[::5]` deterministic stride slice, `n=100`, `2048` tok, `symbolic`).
+- **Hardware Parity, Statistical Inference, & Isolation:**
+  - All `44` recipient checkpoints execute strictly on matched SCU Engineering Lab `NVIDIA RTX 3070` (`8 GB` VRAM, CUDA `13.0`, `bfloat16`) workstations from compact portable bundles (`hf_cache/stage2_bundles/`); unmodified `9b_ref` executes once on local Apple M4 Max MPS `bfloat16` as a footnoted upper bound and is never mixed into paired CUDA statistical tests.
+  - Primary inference via [`src/evaluation/analyze_stage2_results.py`](../src/evaluation/analyze_stage2_results.py): strictly unpooled `T1_all` (`N=2`) vs. `T2_all` (`N=2`) per pair, paired exact McNemar + Holm-Bonferroni correction, `10,000`-resample two-stage hierarchical bootstrap, between-editor (`GPT-6.3 Astra` − `Gemini 4 Neon`) contrasts, Connor (1987) achieved power at Holm $\alpha=0.025$ for `+5.0 pp`, and `Protocol v0.3` 7-criterion pass/fail checks.
+  - Isolated test files reside strictly outside the repository (`chmod 700 ~/.awst_isolated_eval/` on SCU NFS); raw per-item logs stay strictly outside the repository (`chmod 700 /tmp/awst_kdu/logs_confirmatory_*`); repo JSONs enforce `assert_no_isolated_text` (`0` prompts, answers, or model generations).
